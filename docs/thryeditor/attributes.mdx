@@ -46,6 +46,22 @@ The optional argument sets the color space the gradient is baked in, defaults to
 [Gradient] _ToonRamp ("Lighting Ramp", 2D) = "white" {}
 ```
 
+### ThryHDR
+
+- `Type`: **Drawer**, 2D
+  - `[ThryHDR]`
+
+Gives a Color property an HDR picker with an Intensity slider, so values can go above 1 without adding ShaderLab’s `[HDR]` flag. The value is saved exactly as shown.
+
+:::warning
+Don’t swap an existing `[HDR]` for `[ThryHDR]`, because existing materials saved values would be read differently.
+:::
+
+*Example:*
+```hlsl
+[ThryHDR] _EmissionColor ("Emission Color", Color) = (1,1,1,1)
+```
+
 ### Curve
 
 - `Type`: **Drawer**, 2D
@@ -515,6 +531,13 @@ Thickness and padding are optional, and padding can be set once for both sides o
 ```hlsl
 [ThrySeperator(444444, 1, 8, 4)] _Next ("Next Section", Float) = 0
 ```
+
+### Thry Hide In Inspector
+
+- `Type`: **Decorator**, Any
+  - `[ThryHideInInspector]`
+
+ThryEditor hides the property, but Unity still treats it as visible, unlike `[HideInInspector]`.
 
 ### Thry Header Label
 

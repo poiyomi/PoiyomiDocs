@@ -8,36 +8,87 @@ keywords: [thry, editor, thryeditor, thryrallo, settings, ui, configuration, con
 The Settings window can be opened via the Gear <FAIcon icon="fa-solid fa-gear"/> icon in the top left corner of a material inspector. Or using the menu item of the top bar `Thry -> Shader UI -> Settings`.
 
 <a>
-<img src="/img/thryeditor/ThryEditorSettingsLocation.png" alt="ThryEditor Settings" width="800px"/>
+<img src="/img/thryeditor/ThryUI_Settings.png" alt="ThryEditor Settings" width="800px"/>
 </a>
 
-## Thumbnail
+## Theme
 
-*The Thumbnail changes from time to time and is fed images from this website. The context of the Thumbnail has nothing to do with ThryEditor whatsoever. It's just there for fun.*
+### Use shared appearance on this computer
 
-## Language
+- `Setting`: **Toggle**
+  - Default: `On`
 
-- `Setting`: **Dropdown**, Options: `English`/`German`/`Japanese`/`Spanish`/`Pirate`/`UwU`/`Binary`/`Chinese`
+When enabled, saves the theme as a persistent value that will be shared across Unity Projects utilizing ThryEditor.
 
-Changes the language of the UI. If a shader supports localization, it's language will be changed too.
+### Inspector Theme
 
-The languages are loaded from `thry_editor_locale.csv`. If you would like to contribute, you can edit the file and create a pull request on [GitHub](https://github.com/Thryrallo/ThryEditor).
+- `Setting`: **Dropdown**
+  - Default: `Default`
 
-## Shader UI Design
+Sets a custom Unity Stylesheet to use for ThryEditor, if any exist in the project. Only themes with the extension `.thrytheme.uss` are valid.
 
-### Default Texture Display
+### Dark Gray
 
-- `Setting`: **Dropdown**, Options: `Small`/`Big`
-  - Default: `Small`
+- `Setting`: **Float**, Range: `-20 - 20`
+  - Default: `0`
 
-Changes the size of Texture Slots in the Material UI.
+Sets the contrast level of the Dark Gray-colored elements in the theme.
+
+### Medium Gray
+
+- `Setting`: **Float**, Range: `-20 - 20`
+  - Default: `0`
+
+Sets the contrast level of the Medium Gray-colored elements in the theme.
+
+### Light Gray
+
+- `Setting`: **Float**, Range: `-20 - 20`
+  - Default: `0`
+
+Sets the contrast level of the Light Gray-colored elements in the theme.
+
+### Text Size
+
+- `Setting`: **Dropdown**, Options: `Default (12 px)`/`Small (11 px)`/`Large (13 px)`/`Larger (14 px)`
+  - Default: `Default (12 px)`
+
+Sets the text size in the overall UI as an accessibility preference.
+
+### Property Height
+
+- `Setting`: **Dropdown**, Options: `Default (18 px)`/`20 px`/`22 px`
+  - Default: `Default (18 px)`
+
+Sets the gap between each material property presented in the UI.
+
+### Header Height
+
+- `Setting`: **Dropdown**, Options: `18 px`/`20 px`/`Default (22 px)`/`24 px`
+  - Default: `Default (22 px)`
+
+### High Contrast
+
+- `Setting`: **Toggle**
+  - Default: `Off`
+
+Changes the color contrast in the UI to tell certain elements apart. This can be useful for users who are color blind.
+
+### Default Texture Preview
+
+- `Setting`: **Dropdown**, Options: `RGB`/`RGBA`
+  - Default: `RGB`
+
+Changes the preview channel used in the texture preview on all texture slots.
+
+## Appearance
 
 ### Show Render Queue
 
 - `Setting`: **Toggle**
   - Default: `On`
 
-Shows the `Render Queue` field on the bottom of the Material UI. This Toggle checkbox gives you the option to hide it if you wish.
+Shows the `Render Queue` field on the top of the Material UI. This Toggle checkbox gives you the option to hide it if you wish.
 
 ### Show Colorspace Warnings
 
@@ -51,16 +102,30 @@ Shows in-field warnings on specified Textures in various Texture Slots that aren
 - `Setting`: **Toggle**
   - Default: `On`
 
-Shows an asterisk (`*`) on any property that has deviated away from it's default value. Useful for seeing which values are not at it's default, and can assist with debugging.
+Shows a dot (`•`) on any property that has deviated away from it's default value. Useful for seeing which values are not at it's default, and can assist with debugging.
 
-### Show animated tagged dots on headers
+### Show animated tagged dot on headers
 
 - `Setting`: **Toggle**
   - Default: `On`
 
 Shows a colored dot (`•`) on the Section Header that has detected child properties currently tagged as `A` or `RA`. Useful for debugging.
 
-## Shader UI Features
+### Allow Notes in material headers
+
+- `Setting`: **Toggle**
+  - Default: `On`
+
+Allows setting and displaying of Notes on Section Headers in the shader UI. Can be helpful for users who wish to remember what section they're using the feature for.
+
+### Staggering Row Colors
+
+- `Setting`: **Toggle**
+  - Default: `Off`
+
+Changes each row drawn on each property to have an alternative tint of background color every other row, respective of the current Unity theme.
+
+## Editing & Animation
 
 ### Automatically mark animated properties
 
@@ -76,19 +141,12 @@ Enabled by default, ThryEditor will attempt to automatically mark properties as 
 
 Allows a custom suffix to be used on properties that are marked Renamed Animated (`RA`), overriding the default naming as outlined [here](/general/locking.mdx#rename-animated).
 
-### Gradient Save File Names
-
-- `Setting`: **Text Field**
-  - Default: `gradient_<hash>.png`
-
-Defines the naming scheme to use when auto-saving generated Gradients used in the Material UI.
-
-### Allow Notes 
+### Use Unity's Color Picker
 
 - `Setting`: **Toggle**
-  - Default: `On`
+  - Default: `Off`
 
-Allows setting and displaying of Notes on Section Headers in the shader UI. Can be helpful for users who wish to remember what section they're using the feature for.
+Reverts all color pickers used in the shader to use Unity's default instead.
 
 ## Avatar Fixes
 
@@ -98,7 +156,6 @@ Allows setting and displaying of Notes on Section Headers in the shader UI. Can 
   - Default: `On`
 
 If enabled, this option automatically fills empty Anchor Overrides slots of Mesh and Skinned Mesh Renderers on Avatar upload. This happens during avatar upload and only affects a copy of your avatar. Your original avatar remains untouched.
-
 
 <details>
 <summary><b>Explanation of the Anchor Override</b></summary>
@@ -141,7 +198,7 @@ The Bone to use as the Anchor Override if the GameObject Anchor Name doesn't exi
 
 The name of which Anchor Override that ThryEditor should use. If there's no matching GameObject of the defined name, it will use the Humanoid Bone specified above.
 
-## Textures Compression
+## Textures & Gradients
 
 ### Texture Packer Compression | Textures With Alpha
 
@@ -164,7 +221,14 @@ Configures the compression algorithm to use on the generated Texture used in the
 
 Configures the compression algorithm to use on generated Gradients in the Material UI.
 
-## Inline Texture Packer
+### Gradient Save File Names
+
+- `Setting`: **Text Field**
+  - Default: `gradient_<hash>.png`
+
+Defines the naming scheme to use when auto-saving generated Gradients used in the Material UI.
+
+## Texture Packing
 
 ### Enable Crunch Compression
 
@@ -180,7 +244,14 @@ Enables Crunch Compression on generated packed Textures in the Material UI. Disa
 
 Defines the save location of merged textures generated from the Inline Texture Packer in the Material UI.
 
-## Technical Settings
+### Custom Save Path
+
+- `Setting`: **Text Field**
+  - Default: `Assets/Textures/Packed`
+
+If Save Location is set to `Custom`, this will override the custom path for saved textures in the project and determines where packed textures will go in.
+
+## Shader Optimization
 
 ### Force Async Compilation In Preview
 
@@ -203,7 +274,21 @@ Prevents cyan thumbnails when using Async Compilation.
 
 Automatically fixes certain locking errors relating to keywords being missing. This should remain enabled at all times.
 
-## Developer Settings
+### Global Locked Shader Cache
+
+- `Setting`: **Toggle**
+  - Default: `Off`
+
+Enabling this setting will change the location of locked shaders to a central folder located in `Assets/_LockedShaderCache`.
+
+### Shader Cache Budget (MB)
+
+- `Setting`: **Text Field**
+  - Default: `2048`
+
+Sets the budget on how long each locked material is cached in the Project until it is deleted. Locked shaders are cached for faster loading.
+
+## Developer
 
 The settings below is only intended for Thryrallo. Use these settings at your own risk.
 
@@ -216,18 +301,16 @@ Sets the `ThryLogger` level in the scripts across Thry Editor. For the most part
 
 Tech-savvy users who wish to know what the scripts are doing may set this to `Detailed` or `Stack Traced`, although this will cause the Log files to get very large!
 
-### Show Manual Reload Button
-
-- `Setting`: **Toggle**
-
-Shows a button that forces the Material UI to reload on command.
-
 ### Developer Mode
 
 - `Setting`: **Toggle**
 
 Enables Developer Mode, exposing additional (and possibly risky settings) that should only be used for debugging purposes.
 
-## VRChat Asset Installer
+## Editor Language
 
-Optional asset that allows you to easily find and install assets for VRChat into you Project. It has various community prefabs and tools available for one-click installations. **It is not an alternative to VCC, but an addition as it uses Unity Packages and UPM instead of VPM.**
+- `Setting`: **Dropdown**, Options: `English`/`German`/`Japanese`/`Spanish`/`Pirate`/`UwU`/`Binary`/`Chinese`
+
+Changes the language of the UI. If a shader supports localization, it's language will be changed too.
+
+The languages are loaded from `thry_editor_locale.csv`. If you would like to contribute, you can edit the file and create a pull request on [GitHub](https://github.com/poiyomi/ThryEditor).
