@@ -123,6 +123,22 @@
   }
 }
 
+/* ---------- Back to top ---------- */
+
+/* The round button at the bottom right that scrolls back to the top: filled with the primary color, with a soft glow
+   and an up arrow, and it lifts a little under the mouse. Same look as the filled buttons (buttons.css).
+   DEV NOTE: Docusaurus shows and hides it by animating its opacity and scale, so leave `transform` and `transition`
+   alone here. The lift uses `translate`, a separate property. */
+.theme-back-to-top-button {
+  @apply size-11 rounded-full bg-primary text-on-primary shadow-lg ring-1 shadow-primary/30 ring-white/20 ring-inset;
+  @apply hover:-translate-y-0.5 hover:bg-primary-lighter focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+/* The arrow, drawn with a mask in the button's text color. */
+.theme-back-to-top-button::after {
+  @apply absolute inset-0 m-auto size-5 bg-current;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 17a.75.75 0 0 1-.75-.75V5.612L5.29 9.77a.75.75 0 0 1-1.08-1.04l5.25-5.5a.75.75 0 0 1 1.08 0l5.25 5.5a.75.75 0 1 1-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0 1 10 17Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 /* Breadcrumbs above the doc title, as small pills. */
 .breadcrumbs__link {
   @apply rounded-full px-3 py-1 text-sm transition-colors duration-150;
