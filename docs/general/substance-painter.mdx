@@ -15,17 +15,11 @@ To ensure you are using whichever one you prefer, click `Window -> Views -> Shad
 
 Most, if not all Shaders in Substance Painter, should work when previewing the Material. However, if you plan to use `Opacity` to control levels of transparency, choose a version that supports it. If you are painting areas for things such as Glass, you would want to use something like `pbr-metal-rough-with-alpha-blending` or similar. *In Substance Painter v9.1.0 and newer versions, `asm-metal-rough` added support for transparency, which can be enabled in the Shading settings by toggling `Enable alpha test` or `Enable alpha blending`.*
 
-:::danger[11.0 Export Templates Coming Soon]
-Export templates for Poiyomi 11.0 are not quite ready yet!
-
-However, our 10.0 Export Templates are still compatible! Find the most recent 10.0 Export Templates below.
-:::
-
 ## Export Presets
 
-<a class="button button--lg button--success" href="/assets/substance/Unity Poiyomi v10.0 r2026-3-11.spexp"><FAIcon icon="fa-solid fa-circle-down"/> Download v10.0 Export Template</a>&nbsp;
+<a class="button button--lg button--success" href="/assets/substance/Unity Poiyomi v11.0 r2026-10-20.spexp"><FAIcon icon="fa-solid fa-circle-down"/> Download v11.0 Export Template</a>&nbsp;
 
-<a class="button button--lg button--success" href="/assets/substance/Unity Poiyomi v10.0 ExtraMaps r2026-3-11.spexp"><FAIcon icon="fa-solid fa-circle-down"/> Download v10.0 Export Template with Extra Maps</a>&nbsp;
+<a class="button button--lg button--success" href="/assets/substance/Unity Poiyomi v11.0 ExtraMaps r2026-10-20.spexp"><FAIcon icon="fa-solid fa-circle-down"/> Download v11.0 Export Template with Extra Maps</a>&nbsp;
 
 To use these presets, download them and add them to your substance project either by navigating to `File -> Import Resources` and adding them, or dragging them onto the shelf (which will open the same interface with the presets pre-selected)
 
@@ -50,13 +44,8 @@ Textures have specific naming calls when used: `t_$textureSet_Yourtexture(.$udim
 - `t_$textureSet_AmbientOcclusion(.$udim)`: Place in the [`AO`](/shading/light-data.mdx#ao-maps) texture slot in [Light Data](/shading/light-data.mdx). Make sure to **uncheck sRGB** in the texture import settings.
   - Three AO maps are encoded in the texture. This includes `Input AO`, `Mixed AO`, and `User3` for flexibility. `User3` is used for Customized AO mapping. Poiyomi Shaders supports exposing these maps through the sliders in their AO Slots.
 - `t_$textureSet_MetallicSmoothnessMaps(.$udim)`: Place in the [`Packed Maps`](/shading/reflections-and-specular.mdx#packed-maps) texture slot in [Reflections & Specular](/shading/reflections-and-specular.mdx). Make sure to **uncheck sRGB** in the texture import settings, and that all of your sliders are set to 1.0, which uses the map's value. Note that this uses `User0` and `User1` channels in Substance Painter for the Reflection and Specular masks respectively, which can be hand-authored to control the amount of reflection and specular.
+- `t_$textureSet_PBRMaps(.$udim)`: Place in the `Packed Maps` slot in PBR Shadows mode in the [main section](/shading/main.mdx). Make sure to **uncheck sRGB** in the texture import settings, and that all of your sliders are set to 1.0, which uses the map's value. Channels are packed as `R = Metallic`, `G = AO` and `A = Glossiness` to line up with PBR Shadows mode.
 - `t_$textureSet_EmissionMap(.$udim)`: Place in the [`Emission Map`](/special-fx/emission.mdx#emission-map) texture slot in [`Emission`](/special-fx/emission.mdx).
-
-<a target="_blank" href="/img/general/substance_texturelocations.png">
-<img src="/img/general/substance_texturelocations.png" alt="v10 Export Texture Locations"/>
-</a>
-
-*v10 Export Texture Locations (click to zoom)*
 
 ### Usage Notes
 
@@ -74,7 +63,7 @@ PBR shading relies on the world lighting being well-defined and correct. In worl
 
 When using the `ExtraMaps` preset, additional textures are exported:
 
-- All textures from the [v10 preset](#textures).
+- All textures from the [v11 preset](#textures).
 - `t_$textureSet_GlobalMask(.$udim)`: Place in one of the Global Mask texture slots in [`Global Mask`](/modifiers/global-masks.mdx). Make sure to **uncheck sRGB** in the texture import settings. Note that this uses the custom **User channels** in Substance for your Masks. This Template is programmed to use `User10` for the `R` channel, `User11` for the `G` channel, `User12` for the `B` channel, and `User13` for the `A` channel.
 - `t_$textureSet_ToonStandardSpecular(.$udim)`: Slightly different version of the Metallic Smoothness Map made specifically for setups requiring minimal VRAM, such as VRChat's Toon Standard.
   - The channels are intentionally mapped to reduce VRAM, which is different than Standard PBR mapping. Use the Channel Mapping in Toon Standard to line them up.
