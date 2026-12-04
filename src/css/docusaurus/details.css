@@ -1,0 +1,29 @@
+/*
+ * Collapsible boxes: <details><summary>Question</summary>Answer</details> in docs, like the FAQ.
+ * Docusaurus renders them as <details class="alert alert--info ...">, so they're restyled here as a plain card.
+ *
+ * DEV NOTE: Docusaurus draws the arrow and the line under the summary with --docusaurus-details-decoration-color.
+ * custom.css lines the arrow up with headings used as summaries.
+ */
+
+details.alert {
+  --docusaurus-details-decoration-color: var(--ifm-color-emphasis-500);
+  @apply rounded-xl border border-emphasis-200 bg-surface px-5 py-3 text-content shadow-sm;
+}
+/* The arrow turns primary while the box is open. */
+details.alert[data-collapsed='false'] {
+  --docusaurus-details-decoration-color: var(--ifm-color-primary);
+}
+
+details.alert > summary {
+  @apply font-semibold transition-colors duration-150;
+}
+details.alert > summary:hover,
+details.alert > summary:hover > :is(h2, h3, h4, h5, h6) {
+  @apply text-primary;
+}
+
+/* The line between the summary and the content stays gray. */
+details.alert > div > div {
+  @apply border-t-emphasis-200;
+}

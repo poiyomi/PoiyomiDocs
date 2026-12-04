@@ -3,7 +3,6 @@ import clsx from 'clsx';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye } from '@fortawesome/free-solid-svg-icons';
 import PropertyIcon from '@site/src/components/PropertyIcon';
-import styles from './styles.module.css';
 
 // Every `type` a <Property> can have. `icon` is a PropertyIcon name; types without one show just the label.
 const TYPES: Record<string, { label: string; icon?: string }> = {
@@ -84,12 +83,19 @@ type PropertyProps = {
 
 const format = (value: Scalar) => (typeof value === 'boolean' ? (value ? 'On' : 'Off') : String(value));
 
+// One value, in a monospace chip.
+const chip = 'inline-flex items-center gap-[0.4em] whitespace-nowrap rounded-[0.3rem] border border-emphasis-300 bg-emphasis-100 px-[0.45em] font-mono text-[0.8rem] leading-[1.6]';
+// Small gray label: the X/Y/Z/W of an axis, or the button of a vector toggle.
+const axis = 'font-bold text-emphasis-600';
+
 const isHexColor = (value: Scalar) => typeof value === 'string' && /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value);
 
 function Value({ value }: { value: Scalar }) {
     return (
-        <span className={styles.chip}>
-            {isHexColor(value) && <span className={styles.swatch} style={{ backgroundColor: String(value) }} />}
+        <span className={chip}>
+            {isHexColor(value) && (
+                <span className="size-[0.8em] rounded-[0.2em] border border-emphasis-500" style={{ backgroundColor: String(value) }} />
+            )}
             {format(value)}
         </span>
     );
@@ -109,9 +115,9 @@ function DefaultValue({ value, empty }: { value: Scalar | Scalar[] | Record<stri
     }
     return (
         <>
-            {Object.entries(value).map(([axis, axisValue]) => (
-                <span key={axis} className={styles.chip}>
-                    <span className={styles.axis}>{axis}</span>
+            {Object.entries(value).map(([axisName, axisValue]) => (
+                <span key={axisName} className={chip}>
+                    <span className={axis}>{axisName}</span>
                     {format(axisValue)}
                 </span>
             ))}
@@ -135,26 +141,46 @@ export default function Property({ type, label, options, min, max, default: defa
     const defaultInOptions = options !== undefined && defaults.length > 0 && defaults.every((d) => options.includes(d));
     const showDefault = defaultValue !== undefined && !defaultInOptions;
 
-    const row = (term: ReactNode, content: ReactNode, className?: string) => (
-        <div className={clsx(styles.row, className)}>
-            <dt>{term}</dt>
-            <dd>{content}</dd>
+    // Each label/value pair spans both columns of the box (a subgrid), so every label lines up.
+    // On phones, each label goes above its value so the values get the whole width.
+    const row = (
+        term: ReactNode,
+        content: ReactNode,
+        { className = 'items-baseline', valueClassName = 'flex flex-wrap items-center gap-[0.3rem]' }: { className?: string; valueClassName?: string } = {},
+    ) => (
+        <div
+            className={clsx(
+                'col-span-full grid grid-cols-subgrid gap-x-4 px-3 py-[0.4rem] max-[480px]:gap-y-[0.2rem]',
+                // A line above every row but the first. `border-0` keeps the other sides at zero: Tailwind's reset
+                // isn't loaded, so a border style (like the dashed one below) would draw them at the browser's 3px.
+                'border-0 not-first:border-t not-first:border-emphasis-200',
+                className,
+            )}>
+            <dt className="m-0 flex items-center gap-[0.4rem] text-[0.6875rem] font-medium tracking-[0.06em] whitespace-nowrap text-emphasis-600 uppercase">
+                {term}
+            </dt>
+            <dd className={clsx('m-0', valueClassName)}>{content}</dd>
         </div>
     );
 
     return (
-        <dl className={styles.property}>
+        <dl
+            className={clsx(
+                'mx-0 mt-0 mb-(--ifm-leading) grid w-fit max-w-full min-w-[min(100%,20rem)] grid-cols-[max-content_minmax(0,1fr)] overflow-hidden',
+                'rounded-(--ifm-global-radius) border border-emphasis-300 bg-surface text-sm/normal',
+                'max-[480px]:w-auto max-[480px]:grid-cols-1',
+            )}>
             {row(
                 'Type',
                 <>
                     {info?.icon && (
-                        <span className={styles.icon} aria-hidden="true">
+                        <span className="inline-flex shrink-0" aria-hidden="true">
                             <PropertyIcon name={info.icon} size="1.25rem" style={{ marginRight: 0 }} />
                         </span>
                     )}
-                    <span className={styles.typeName}>{label ?? info?.label ?? type}</span>
+                    <span className="font-bold">{label ?? info?.label ?? type}</span>
                 </>,
-                styles.typeRow,
+                { className: 'items-center bg-emphasis-100', valueClassName: 'flex flex-wrap items-center gap-2' },
             )}
             {options &&
                 row(
@@ -162,11 +188,15 @@ export default function Property({ type, label, options, min, max, default: defa
                     options.map((option, i) => {
                         const isDefault = defaultInOptions && defaults.includes(option);
                         return (
-                            <span key={option} className={clsx(styles.chip, isDefault && styles.chipDefault)}>
+                            <span key={option} className={clsx(chip, isDefault && 'border-primary bg-primary/12')}>
                                 {/* Each button writes to its own component of the vector. */}
-                                {isToggles && i < 4 && <span className={styles.axis}>{'XYZW'[i]}</span>}
+                                {isToggles && i < 4 && <span className={axis}>{'XYZW'[i]}</span>}
                                 {option}
-                                {isDefault && <span className={styles.defaultTag}>{isToggles ? 'on' : 'default'}</span>}
+                                {isDefault && (
+                                    <span className="font-sans text-[0.625rem] font-bold tracking-[0.06em] text-primary uppercase">
+                                        {isToggles ? 'on' : 'default'}
+                                    </span>
+                                )}
                             </span>
                         );
                     }),
@@ -176,7 +206,7 @@ export default function Property({ type, label, options, min, max, default: defa
                     'Range',
                     <>
                         <Value value={min ?? '−∞'} />
-                        <span className={styles.rangeTo}>to</span>
+                        <span className="text-[0.75rem] text-emphasis-600">to</span>
                         <Value value={max ?? '∞'} />
                     </>,
                 )}
@@ -192,11 +222,12 @@ export default function Property({ type, label, options, min, max, default: defa
             {children &&
                 row(
                     <>
-                        <FontAwesomeIcon icon={faEye} className={styles.conditionIcon} />
+                        <FontAwesomeIcon icon={faEye} className="text-[0.8rem]" />
                         Shown when
                     </>,
                     children,
-                    styles.conditionRow,
+                    // The condition is a sentence of Markdown, so it flows as text instead of a row of chips.
+                    { className: 'items-baseline not-first:border-dashed', valueClassName: 'block [&>p]:m-0 [&>p]:inline' },
                 )}
         </dl>
     );

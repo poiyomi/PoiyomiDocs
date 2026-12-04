@@ -217,3 +217,18 @@ Write numbers as strings (`min="0.0"`) to keep their decimals, since `{0.0}` sho
 ### Other Static Assets
 
 Read the official Docusaurus documentation on [Static Assets](https://docusaurus.io/docs/static-assets).
+
+## Styling with Tailwind CSS
+
+The site's own components and pages are styled with [Tailwind CSS](https://tailwindcss.com/docs) classes, on top of Docusaurus' built-in Infima styles. The setup lives in `src/css/tailwind.css`.
+
+- Tailwind only reads the files under `src/` (components, theme overrides and pages). **Tailwind classes written straight into a doc, blog post or changelog do nothing.** To style something in the docs, make (or reuse) a component in `src/components/` and use it in the doc.
+- The site colors are Tailwind colors too, and they follow light and dark mode on their own: `bg-primary`, `text-primary`, `text-on-primary` (text on a primary background), `bg-surface` (cards and boxes), `bg-page`, `text-content`, and the grays `emphasis-0` to `emphasis-1000`, like `border-emphasis-200`. The logo colors are `brand-cyan` and `brand-pink`.
+- Status colors (tips, warnings, success buttons...) come from Tailwind's own palette: `emerald`, `sky`, `amber` and `red`, like `bg-amber-400/10`.
+- Fonts: `font-sans` (Inter), `font-display` (Mona Sans, used for headings) and `font-mono` (JetBrains Mono).
+- Docusaurus' own elements are restyled with Tailwind too, so plain Markdown needs no classes. Buttons, Markdown (links, code, tables, quotes...), tabs, `<details>` boxes and the navbar, sidebar and footer each have a file in `src/css/docusaurus/`. Admonitions (`:::tip` and the rest) are drawn by `src/theme/Admonition/Layout/index.tsx`.
+- Ready-made components for docs: `<Button>` (`variant`, `size`, `outline`, `block`, `icon`), `<Card>` with `<CardHeader>`, `<CardImage>`, `<CardBody>` and `<CardFooter>`, and `<Columns>` with `<Column>`.
+
+```
+<Button link="/download" size="lg" icon="fa-solid fa-circle-down">Download & Install</Button>
+```

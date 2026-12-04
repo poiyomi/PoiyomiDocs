@@ -11,6 +11,8 @@ import {
   type GlobalVersion,
 } from '@docusaurus/plugin-content-docs/client';
 import DocVersionBanner from '@theme-original/DocVersionBanner';
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
+import {faShieldHalved} from '@fortawesome/free-solid-svg-icons';
 
 // Docs versions that are still on Long-Term Support. Use the version name from versions.json.
 // DEV NOTE: Docusaurus labels every version older than `lastVersion` as "no longer actively maintained".
@@ -33,21 +35,28 @@ function LtsVersionBanner({className, versionLabel}: Props & {versionLabel: stri
 
   return (
     <div
-      className={clsx(className, ThemeClassNames.docs.docVersionBanner, 'alert alert--info margin-bottom--md')}
+      className={clsx(
+        className,
+        ThemeClassNames.docs.docVersionBanner,
+        'mb-4 flex gap-3 rounded-xl border border-sky-500/30 bg-sky-500/10 px-5 py-4 text-content',
+      )}
       role="alert">
+      <FontAwesomeIcon icon={faShieldHalved} className="mt-1 shrink-0 text-lg text-sky-700 dark:text-sky-300" />
       <div>
-        This is documentation for {siteTitle} <b>{versionLabel}</b>, which is on Long-Term Support (LTS) release.
-      </div>
-      <div className="margin-top--md">
-        For the newest features, see the{' '}
-        <b>
-          <Link
-            to={latestVersionSuggestedDoc.path}
-            onClick={() => savePreferredVersionName(latestVersionSuggestion.name)}>
-            latest version
-          </Link>
-        </b>{' '}
-        ({latestVersionSuggestion.label}).
+        <p className="m-0">
+          This is documentation for {siteTitle} <b>{versionLabel}</b>, which is on Long-Term Support (LTS) release.
+        </p>
+        <p className="mt-2 mb-0">
+          For the newest features, see the{' '}
+          <b>
+            <Link
+              to={latestVersionSuggestedDoc.path}
+              onClick={() => savePreferredVersionName(latestVersionSuggestion.name)}>
+              latest version
+            </Link>
+          </b>{' '}
+          ({latestVersionSuggestion.label}).
+        </p>
       </div>
     </div>
   );

@@ -1,0 +1,163 @@
+/*
+ * The frame around the docs: navbar and its dropdowns, sidebar, breadcrumbs, page navigation, badges and footer.
+ * Their markup belongs to Docusaurus and carries Infima's class names, so they're restyled here with @apply.
+ */
+
+/* Frosted-glass navbar: see-through, with the page blurred behind it.
+   DEV NOTE: the blur sits on ::before, not on .navbar. A backdrop-filter on .navbar itself would trap the mobile menu
+   (which is position: fixed, inside the navbar) in the navbar's box. */
+.navbar {
+  @apply border-b border-emphasis-200 shadow-none;
+  background-color: color-mix(in srgb, var(--ifm-navbar-background-color) 75%, transparent);
+}
+.navbar::before {
+  @apply pointer-events-none absolute inset-0 -z-10 backdrop-blur-lg content-[''];
+}
+
+/* Dropdown menus in the navbar (Blog & Updates, the version picker, Community): a rounded panel with a thin ring and
+   a soft shadow. The open page's entry is tinted with the primary color. */
+.dropdown__menu {
+  @apply min-w-48 rounded-xl border-0 bg-surface p-1.5 shadow-xl ring-1 shadow-black/10 ring-emphasis-1000/10;
+  @apply dark:shadow-black/40;
+}
+.dropdown__link {
+  @apply mt-0 rounded-lg px-3 py-1.5 text-sm/6 font-medium text-emphasis-800 transition-colors duration-150;
+  @apply hover:bg-emphasis-1000/5 hover:text-emphasis-1000;
+}
+.dropdown__menu > li + li {
+  @apply mt-0.5;
+}
+.dropdown__link--active {
+  @apply bg-primary/10 font-semibold text-primary hover:bg-primary/15 hover:text-primary;
+}
+
+/* ---------- Sidebar (the docs sidebar, and the menu in the mobile drawer) ---------- */
+
+/* Same padding on both sides of the desktop sidebar.
+   DEV NOTE: Docusaurus drops the right padding and keeps room for the scrollbar there instead, so where the browser
+   hides scrollbars the highlights ran into the edge. `both-edges` keeps the same room on the left, so the two sides
+   match whether the scrollbar shows or not. */
+.theme-doc-sidebar-container nav.menu {
+  @apply px-2 py-4;
+  scrollbar-gutter: stable both-edges;
+}
+
+/* Every row the same height and text size: pages, categories, and the pages inside them. */
+.menu__list-item:not(:first-child) {
+  @apply mt-0.5;
+}
+.menu__link {
+  @apply rounded-lg px-3 py-1.5 text-sm/6 font-medium transition-colors duration-150 hover:text-emphasis-1000;
+}
+.menu__list-item-collapsible {
+  @apply rounded-lg transition-colors duration-150;
+}
+/* The open page: tinted with the primary color. */
+.menu__link--active {
+  @apply text-primary hover:text-primary;
+}
+.menu__link--active:not(.menu__link--sublist) {
+  @apply bg-primary/10 font-semibold hover:bg-primary/15;
+}
+
+/* Pages inside a category hang off a thin line, like a file tree. */
+.menu__list .menu__list {
+  @apply mt-0.5 ml-3 border-l border-emphasis-200 pl-2;
+}
+
+/* The arrow that opens a category: a separate button when the category has its own page. Same side padding as a
+   row, so its arrow lines up with the arrows of categories without a page. */
+.menu__caret {
+  @apply rounded-lg px-3;
+}
+/* The arrow itself, smaller and in the text color (drawn with a mask). Same glyph as Infima's, so its turn when a
+   category opens or closes still works. */
+.menu__link--sublist-caret::after,
+.menu__caret::before {
+  @apply size-4 min-w-4 bg-current opacity-50;
+  background-image: none;
+  filter: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M14.78 11.78a.75.75 0 0 1-1.06 0L10 8.06l-3.72 3.72a.75.75 0 1 1-1.06-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Hiding the sidebar (desktop) ---------- */
+
+/* The button that hides the sidebar, and the one that brings it back: round, with a double arrow, in the same spot at
+   the bottom left. While the sidebar is hidden, nothing else of it shows: no strip down the side of the page, only an
+   empty margin (--doc-sidebar-hidden-width, in custom.css) so the floating button doesn't cover the text.
+   DEV NOTE: these are Docusaurus' CollapseButton and ExpandButton, which aren't safe to swizzle, so they're restyled
+   here through their CSS-module class names. */
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container button[class*="collapseSidebarButton"],
+  .theme-doc-sidebar-container [class*="expandButton"] {
+    @apply size-9 shrink-0 cursor-pointer rounded-full border-0 bg-surface p-0 text-emphasis-600 shadow-sm ring-1 ring-emphasis-1000/10 transition-colors duration-150;
+    @apply hover:bg-emphasis-100 hover:text-emphasis-1000 focus-visible:bg-emphasis-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
+  /* Hide: at the bottom of the sidebar, below the menu. */
+  .theme-doc-sidebar-container button[class*="collapseSidebarButton"] {
+    @apply sticky bottom-4 mt-2 mb-4 ml-4 self-start;
+  }
+  /* Show: floats at the bottom left of the window while the sidebar is hidden. */
+  .theme-doc-sidebar-container [class*="expandButton"] {
+    @apply absolute top-auto right-auto bottom-4 left-4 z-10 shadow-md;
+  }
+  /* The sidebar is clipped while it slides shut. Once it's hidden, the clip would hide the floating button too. */
+  .theme-doc-sidebar-container:has([class*="expandButton"]) {
+    @apply border-r-0;
+    clip-path: none;
+  }
+
+  /* The double arrow, drawn with a mask in the text color. It points left to hide and right to show.
+     DEV NOTE: it's centered with absolute positioning (both buttons are positioned). Docusaurus forces
+     `display: block !important` on the hide button from its CSS layer, which no rule here can override, so flexbox
+     centering isn't an option. */
+  .theme-doc-sidebar-container :is(button[class*="collapseSidebarButton"], [class*="expandButton"]) svg {
+    display: none;
+  }
+  .theme-doc-sidebar-container :is(button[class*="collapseSidebarButton"], [class*="expandButton"])::after {
+    @apply absolute inset-0 m-auto size-4 bg-current content-[''];
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M4.72 9.47a.75.75 0 0 0 0 1.06l4.25 4.25a.75.75 0 1 0 1.06-1.06L6.31 10l3.72-3.72a.75.75 0 1 0-1.06-1.06L4.72 9.47Zm9.25-4.25L9.72 9.47a.75.75 0 0 0 0 1.06l4.25 4.25a.75.75 0 1 0 1.06-1.06L11.31 10l3.72-3.72a.75.75 0 0 0-1.06-1.06Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .theme-doc-sidebar-container [class*="expandButton"]::after {
+    @apply rotate-180;
+  }
+}
+
+/* Breadcrumbs above the doc title, as small pills. */
+.breadcrumbs__link {
+  @apply rounded-full px-3 py-1 text-sm transition-colors duration-150;
+}
+.breadcrumbs__item--active .breadcrumbs__link {
+  @apply bg-primary/10 font-semibold text-primary;
+}
+
+/* Small labels, like "Version: 11.0" at the top of versioned docs. */
+.badge {
+  @apply rounded-full px-2.5 py-1 text-xs font-semibold;
+}
+
+/* Previous / Next page cards at the bottom of docs. */
+.pagination-nav__link {
+  @apply rounded-xl border-emphasis-200 bg-surface transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md;
+}
+
+/* Infima alerts, like the "no longer actively maintained" banner on old doc versions. Same colors as admonitions. */
+.alert {
+  @apply rounded-xl border border-emphasis-300 bg-emphasis-1000/[0.03] px-5 py-4 text-content shadow-none;
+}
+.alert--success {
+  @apply border-emerald-500/30 bg-emerald-500/10;
+}
+.alert--info {
+  @apply border-sky-500/30 bg-sky-500/10;
+}
+.alert--warning {
+  @apply border-amber-500/40 bg-amber-400/10;
+}
+.alert--danger {
+  @apply border-red-500/30 bg-red-500/10;
+}
+
+.footer {
+  @apply border-t border-emphasis-200;
+}

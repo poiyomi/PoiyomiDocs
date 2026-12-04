@@ -32,6 +32,7 @@
     "@fortawesome/react-fontawesome": "3.5.0",
     "@iconify/react": "^6.0.2",
     "@mdx-js/react": "^3.1.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "autoprefixer": "^10.5.3",
@@ -43,7 +44,8 @@
     "react-dom": "^19.2.8",
     "react-player": "3.4.0",
     "rehype-katex": "7.0.1",
-    "remark-math": "6.0.0"
+    "remark-math": "6.0.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
