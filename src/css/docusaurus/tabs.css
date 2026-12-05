@@ -1,0 +1,31 @@
+/*
+ * Tabs (<Tabs> and <TabItem>). Docusaurus renders the tab list as <ul class="tabs"> with one <li class="tabs__item">
+ * per tab, and adds .tabs__item--active to the open one.
+ * The look follows BluWizard LABS Docs: a segmented control. The tabs sit on a tinted track, and the open tab is a
+ * raised pill in the card color (a lighter gray in dark mode).
+ *
+ * DEV NOTE: the tinted colors use the text color at a few percent (emphasis-1000/5), so they work in both themes.
+ */
+
+.tabs {
+  @apply inline-flex max-w-full gap-1 rounded-xl bg-emphasis-1000/5 p-1 inset-ring inset-ring-emphasis-1000/5;
+}
+/* <Tabs block>: the track fills the width, and the tabs share it equally. */
+.tabs.tabs--block {
+  @apply flex w-full;
+}
+.tabs.tabs--block .tabs__item {
+  @apply flex-1 justify-center;
+}
+
+.tabs .tabs__item {
+  @apply rounded-lg border-0 px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-emphasis-700 transition duration-150;
+  @apply hover:bg-surface/60 hover:text-emphasis-1000 dark:hover:bg-white/5;
+}
+.tabs .tabs__item--active {
+  @apply bg-surface text-emphasis-1000 shadow-sm ring-1 ring-emphasis-1000/10;
+  @apply hover:bg-surface dark:bg-emphasis-200 dark:hover:bg-emphasis-200;
+}
+
+/* DEV NOTE: the Rim Lighting pages still pass <Tabs className="rounded-tabs">. That class has no style of its own
+   anymore: those tabs look like all the others. */

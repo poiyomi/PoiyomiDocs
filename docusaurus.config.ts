@@ -3,6 +3,7 @@ import type { Config } from '@docusaurus/types';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkHeadingIds, { parseFrontMatter } from './src/remark/heading-ids';
+import tailwindcss from '@tailwindcss/postcss';
 import pkg from './package.json';
 
 const config: Config = {
@@ -46,6 +47,14 @@ const config: Config = {
   ],
 
   plugins: [
+    // Tailwind CSS v4. Its setup (theme, dark mode, which files it scans) lives in src/css/tailwind.css.
+    () => ({
+      name: 'tailwindcss',
+      configurePostCss(postcssOptions) {
+        postcssOptions.plugins.unshift(tailwindcss());
+        return postcssOptions;
+      },
+    }),
     [
       '@docusaurus/plugin-client-redirects',
       {
@@ -223,7 +232,8 @@ const config: Config = {
         },
 
         theme: {
-          customCss: "./src/css/custom.css",
+          // tailwind.css goes last, so Tailwind's utility classes win over the rules before them.
+          customCss: ["./src/css/custom.css", "./src/css/tailwind.css"],
         },
 
         // Inline SVGs share one page, so the `.cls-1` / `id` names Illustrator gives every export would clash
@@ -345,6 +355,7 @@ const config: Config = {
       content: '<b>Both VCC Repositories and the Poiyomi Pro website are back online and 100% safe to use!</b> Please make sure you clear your browser data to ensure authentication works again.'
     },
     */
+   /*
     announcementBar: {
       id: '10-release',
       backgroundColor: '#33ccff',
@@ -352,6 +363,7 @@ const config: Config = {
       isCloseable: true,
       content: '<b>10.0 is now available to the public!</b> Read the <a target="_blank" href="/blog/poiyomi-10-release">Blog post</a> to learn more.'
     },
+    */
     navbar: {
       title: "",
       logo: {

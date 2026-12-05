@@ -1,0 +1,124 @@
+/*
+ * Blog and changelog: post cards on list pages, post titles, authors, tags, the "Read more" button and the
+ * "All Posts" sidebar. The look follows BluWizard LABS Docs.
+ * Docusaurus puts the page type on <html> (blog-list-page, blog-post-page...), which is what these selectors hang off.
+ * Which posts show a preview instead of the whole post is decided in src/theme/BlogPostItems.
+ */
+
+/* ---------- Post cards on list pages (the blog itself, tag pages, author pages) ---------- */
+
+:is(html.blog-list-page, html.blog-tags-post-list-page, html.blog-authors-posts-page) main article {
+  @apply relative rounded-2xl bg-surface p-6 shadow-xs ring-1 ring-emphasis-1000/10 transition duration-300 sm:p-8;
+}
+/* DEV NOTE: each card has Infima's margin-bottom--xl (5rem, !important), which can't be overridden. The next card is
+   pulled up with a negative margin instead: the two margins add up to a 1.5rem gap. */
+:is(html.blog-list-page, html.blog-tags-post-list-page, html.blog-authors-posts-page) main article + article {
+  @apply -mt-14;
+}
+
+/* Tips & Tricks cards are previews, so the whole card opens the post: the title link covers the card, and the card
+   lifts under the mouse. The other links in the card (authors, tags, Read more) sit above it and still work.
+   DEV NOTE: only for this blog (plugin-id-default). Changelog cards hold the whole post, and a link over them would
+   block selecting text and opening collapsible boxes. */
+html.plugin-id-default:is(.blog-list-page, .blog-tags-post-list-page, .blog-authors-posts-page) main article {
+  @apply hover:-translate-y-0.5 hover:shadow-xl hover:ring-primary/40;
+}
+html.plugin-id-default:is(.blog-list-page, .blog-tags-post-list-page, .blog-authors-posts-page) main article header h2 a::after {
+  @apply absolute inset-0 rounded-2xl content-[''];
+}
+html.plugin-id-default:is(.blog-list-page, .blog-tags-post-list-page, .blog-authors-posts-page) main article :is(a, button):not(header h2 a) {
+  @apply relative z-10;
+}
+
+/* ---------- Titles, date and reading time ---------- */
+
+html.blog-wrapper main article header h2 {
+  @apply mb-0 font-display text-2xl/tight font-bold tracking-tight text-balance text-emphasis-1000 sm:text-3xl/tight;
+}
+html.blog-wrapper main article header h2 a {
+  @apply text-inherit no-underline transition-colors hover:text-primary;
+}
+html.blog-post-page main header h1 {
+  @apply font-display text-4xl/tight font-bold tracking-tight text-balance sm:text-5xl/tight;
+}
+
+/* "September 14, 2026 · 19 min read" */
+html.blog-wrapper main header :has(> time) {
+  @apply font-mono text-xs font-medium tracking-wide text-emphasis-600 uppercase;
+}
+
+/* ---------- Authors ---------- */
+
+html.blog-wrapper .avatar__photo {
+  @apply size-10 shadow-sm ring-2 ring-surface;
+}
+html.blog-wrapper .avatar__name {
+  @apply text-sm font-semibold text-emphasis-900;
+}
+html.blog-wrapper .avatar__name a {
+  @apply text-inherit transition-colors hover:text-primary hover:no-underline;
+}
+html.blog-wrapper .avatar__intro small {
+  @apply text-xs text-emphasis-600;
+}
+html.blog-wrapper [class*="authorSocialLink"] {
+  @apply opacity-60 transition-opacity hover:opacity-100;
+}
+
+/* ---------- Post footer: tags and Read more ---------- */
+
+/* The "Tags:" label. `:not(a) >` keeps it off the <b> inside the Read more link. */
+html.blog-wrapper main article footer :not(a) > b {
+  @apply text-xs font-semibold text-emphasis-600;
+}
+
+/* Read more: a small primary button with an arrow that nudges right under the mouse. */
+html.blog-wrapper a[aria-label^="Read more"] {
+  @apply inline-flex items-center gap-1 rounded-lg bg-primary px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-on-primary no-underline shadow-sm shadow-primary/20 transition-colors;
+  @apply hover:bg-primary-lighter hover:text-on-primary hover:no-underline;
+}
+html.blog-wrapper a[aria-label^="Read more"]::after {
+  @apply inline-block transition-transform content-['→'];
+}
+html.blog-wrapper a[aria-label^="Read more"]:hover::after {
+  @apply translate-x-0.5;
+}
+
+/* Tag pills, in posts and on the tag pages (docs tags too). Docusaurus only gives these CSS-module class names. */
+a[class*="tagRegular"],
+a[class*="tagWithCount"] {
+  @apply rounded-full border-0 bg-emphasis-1000/5 px-2.5 py-0.5 text-xs font-medium text-emphasis-700 ring-1 ring-emphasis-1000/5 transition-colors;
+  @apply hover:bg-primary/10 hover:text-primary hover:no-underline hover:ring-primary/25;
+}
+/* On the tags page, each tag shows its post count in a small bubble. */
+a[class*="tagWithCount"] {
+  @apply inline-flex items-center gap-1.5 py-1 ps-3 pe-1.5;
+}
+a[class*="tagWithCount"]::before,
+a[class*="tagWithCount"]::after {
+  display: none;
+}
+a[class*="tagWithCount"] span {
+  @apply rounded-full bg-emphasis-1000/10 px-1.5 text-[11px] text-emphasis-700;
+}
+
+/* ---------- "All Posts" sidebar ---------- */
+
+html.blog-wrapper aside nav > div:first-child {
+  @apply mb-3 ps-3 font-mono text-[11px] font-semibold tracking-widest text-emphasis-900 uppercase;
+}
+/* Year headings. */
+html.blog-wrapper aside nav h3 {
+  @apply mt-5 mb-1 ps-3 text-xs font-semibold text-emphasis-500;
+}
+html.blog-wrapper aside nav li {
+  @apply mt-0.5;
+}
+html.blog-wrapper aside nav a {
+  @apply block rounded-lg px-3 py-1.5 text-sm/6 text-emphasis-700 transition-colors;
+  @apply hover:bg-emphasis-1000/5 hover:text-emphasis-1000 hover:no-underline;
+}
+/* The open post. Docusaurus already colors it primary (with !important). */
+html.blog-wrapper aside nav a[aria-current="page"] {
+  @apply bg-primary/10 font-semibold;
+}

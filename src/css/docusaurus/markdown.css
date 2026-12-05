@@ -1,0 +1,84 @@
+/*
+ * Doc and blog content: everything Markdown turns into HTML. Docusaurus wraps it in <div class="markdown">.
+ *
+ * DEV NOTE: Faint fills use the text color at a few percent (bg-emphasis-1000/5). That's a faint gray in both themes,
+ * and it still shows on the tinted background of admonitions.
+ */
+
+/* ---------- Headings ---------- */
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+  @apply tracking-tight;
+}
+
+/* A thin line above each section. Not above the first heading of a page, which sits right under the title. */
+.markdown > h2:not(header + h2, :first-child) {
+  @apply border-t border-emphasis-200 pt-8;
+}
+
+/* ---------- Text ---------- */
+
+/* Links in the text. Buttons, heading anchors (#) and linked pictures keep their own look. */
+.markdown a:not(:where(.button, .hash-link, :has(> img:only-child))) {
+  @apply font-medium text-(--ifm-link-color) underline decoration-primary/30 decoration-1 underline-offset-[0.2em] transition-colors duration-150;
+  @apply hover:text-(--ifm-link-hover-color) hover:decoration-current hover:decoration-2;
+}
+
+.markdown :is(ul, ol) {
+  @apply marker:text-emphasis-500;
+}
+
+.markdown hr {
+  @apply my-10 h-px border-0 bg-emphasis-200;
+}
+
+.markdown blockquote {
+  @apply rounded-r-lg border-l-4 border-l-primary/50 bg-emphasis-1000/[0.03] px-5 py-3 text-emphasis-800 shadow-none;
+}
+
+.markdown kbd {
+  @apply rounded-md border border-b-2 border-emphasis-300 bg-surface px-1.5 py-0.5 font-mono text-[0.8em] text-content shadow-none;
+}
+
+/* ---------- Code ---------- */
+
+/* Inline `code`. */
+.markdown :not(pre) > code {
+  @apply rounded-md border border-emphasis-1000/10 bg-emphasis-1000/5 px-1.5 py-0.5 text-[0.875em];
+}
+
+/* Code blocks. */
+.markdown .theme-code-block {
+  @apply overflow-hidden rounded-xl border border-emphasis-200 shadow-sm;
+}
+
+/* ---------- Pictures ---------- */
+
+.markdown img:not(.icon, .svg-inline--fa) {
+  @apply rounded-lg;
+}
+
+/* ---------- Tables ---------- */
+
+/* Rounded, white (or dark gray) box with a tinted header row and lines between rows. Wide tables scroll sideways.
+   DEV NOTE: Infima draws its table with collapsed borders and zebra stripes. Separate borders let the corners round,
+   and the stripes and row borders are switched off. */
+.markdown table {
+  @apply w-fit max-w-full border-separate border-spacing-0 rounded-xl border border-emphasis-200 bg-surface text-sm;
+}
+.markdown table tr {
+  @apply border-0 bg-transparent transition-colors duration-150;
+}
+.markdown table tbody tr {
+  @apply hover:bg-emphasis-1000/[0.03];
+}
+.markdown table :is(th, td) {
+  @apply border-0 border-t border-emphasis-200 px-4 py-2.5;
+}
+.markdown table th {
+  @apply border-t-0 bg-emphasis-1000/5 text-left font-semibold text-content;
+}
+/* Lines go between rows, so a table without a header row has no line above its first row. */
+.markdown table > :first-child > tr:first-child > td {
+  @apply border-t-0;
+}

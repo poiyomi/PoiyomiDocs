@@ -15,11 +15,35 @@
   --ifm-color-primary-dark: #00779e;
   --ifm-color-primary-darker: #007096;
   --ifm-color-primary-darkest: #005c7b;
-  --ifm-background-surface-color: var(--ifm-color-content-inverse);
-  --ifm-background-color: #f5f5f5;
-  --ifm-footer-background-color: #eeeeee;
+
+  /* Soft grays instead of pure white, like Unity's light skin: the page is Unity's button gray, and cards, boxes,
+     code blocks and the navbar are its text-field gray. */
+  --ifm-background-color: #e4e4e4;
+  --ifm-background-surface-color: #f0f0f0;
+  --ifm-footer-background-color: #d9d9d9;
   --ifm-hover-overlay: rgba(0, 0, 0, 0.1);
+
+  /* Links in text: a step darker than the primary color, so they stay easy to read on the gray page. */
+  --ifm-link-color: #00668a;
+  --ifm-link-hover-color: var(--ifm-color-primary-darkest);
+
+  /* Infima's grays (borders, faint fills, muted text), as neutral grays tuned for the gray page.
+     DEV NOTE: Infima's own grays are tinted blue and meant for a white page; on gray, its lightest ones vanish. */
+  --ifm-color-emphasis-100: #e6e6e6;
+  --ifm-color-emphasis-200: #d6d6d6;
+  --ifm-color-emphasis-300: #c6c6c6;
+  --ifm-color-emphasis-400: #b4b4b4;
+  --ifm-color-emphasis-500: #a0a0a0;
+  --ifm-color-emphasis-600: #6b6b6b;
+  --ifm-color-emphasis-700: #555555;
+  --ifm-color-emphasis-800: #3d3d3d;
+  --ifm-color-emphasis-900: #1e1e1e;
+
   --ifm-code-font-size: 93%;
+
+  /* A hidden docs sidebar leaves an empty margin, just wide enough for its round show button to float in without
+     covering the page (Docusaurus draws a 30px strip there instead). See src/css/docusaurus/layout.css. */
+  --doc-sidebar-hidden-width: 4rem;
 }
 
 /* DARK MODE */
@@ -32,10 +56,38 @@
   --ifm-color-primary-dark: #14c4ff;
   --ifm-color-primary-darker: #05c1ff;
   --ifm-color-primary-darkest: #00a1d6;
-  --ifm-background-surface-color: #272727;
-  --ifm-background-color: #1b1b1b;
-  --ifm-footer-background-color: #212121;
-  --ifm-hover-overlay: rgba(255, 255, 255, 0.07)
+
+  /* Near black: the page, then slightly lighter cards, boxes, code blocks and navbar. */
+  --ifm-background-color: #0b0b0b;
+  --ifm-background-surface-color: #161616;
+  --ifm-footer-background-color: #111111;
+  --ifm-hover-overlay: rgba(255, 255, 255, 0.07);
+
+  /* Links: back to the primary color (the light mode values above would apply here too). */
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: var(--ifm-color-primary-dark);
+
+  /* Infima's grays as neutral grays, darker at the low end to sit on the near-black page. 100 is a faint fill, 200 the
+     border color, and the higher steps are muted text. */
+  --ifm-color-emphasis-100: #1a1a1a;
+  --ifm-color-emphasis-200: #2e2e2e;
+  --ifm-color-emphasis-300: #474747;
+  --ifm-color-emphasis-400: #6e6e6e;
+  --ifm-color-emphasis-500: #999999;
+  --ifm-color-emphasis-600: #b3b3b3;
+  --ifm-color-emphasis-700: #cccccc;
+  --ifm-color-emphasis-800: #e0e0e0;
+  --ifm-color-emphasis-900: #ebebeb;
+}
+
+/* Code blocks take the card color instead of their Prism theme's background (pure white in light mode).
+   DEV NOTE: Docusaurus writes the theme's background into inline styles, on the block and on its <pre>, hence
+   !important. */
+.theme-code-block {
+  --prism-background-color: var(--ifm-background-surface-color) !important;
+}
+.theme-code-block pre {
+  background-color: var(--prism-background-color) !important;
 }
 
 .docusaurus-highlight-code-line {
@@ -203,28 +255,6 @@ img.icon {
   height: 1.5em;
   vertical-align: middle;
   margin-right: 0.25em;
-}
-
-/* Rounded-rectangle tab style. Apply with <Tabs className="rounded-tabs"> */
-.rounded-tabs .tabs {
-  gap: 0.5rem;
-}
-
-.rounded-tabs .tabs__item {
-  border-bottom: none;
-  border-radius: var(--ifm-global-radius);
-  transition: background-color var(--ifm-transition-fast) ease;
-}
-
-.rounded-tabs .tabs__item:hover {
-  background-color: var(--ifm-color-emphasis-200);
-}
-
-.rounded-tabs .tabs__item--active,
-.rounded-tabs .tabs__item--active:hover {
-  background-color: var(--ifm-color-primary);
-  color: var(--ifm-color-white, #fff);
-  border-bottom: none;
 }
 
 /* Headings used as the <summary> of a <details> box, e.g. FAQ questions (see CONTRIBUTING.md). */

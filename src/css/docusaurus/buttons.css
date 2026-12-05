@@ -1,0 +1,100 @@
+/*
+ * Buttons. One style for all of them: the <Button> component and the Infima buttons written straight into docs
+ * (<a class="button button--primary button--lg">) both use these class names.
+ * The look follows BluWizard LABS Docs: rounded, small semibold text, a soft glow in the button's own color,
+ * and a lighter color under the mouse.
+ *
+ *   .button                      the base, always there
+ *   .button--primary             the color: primary, secondary, success, info, warning or danger
+ *   .button--outline             a thin ring instead of a fill
+ *   .button--sm / .button--lg    smaller or bigger (medium by default)
+ *   .button--block               fills the width of its parent
+ *   .disabled                    faded and not clickable
+ *
+ * DEV NOTE: Infima styles these class names too. The rules here repeat a class (.button.button--sm) or combine two
+ * where needed, so they're more specific than Infima's and win. Borders are off: the edges are rings (box-shadows),
+ * so a ring never changes the size of a button.
+ */
+
+.button {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border-0 px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition duration-150 select-none;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
+/* Filled buttons: a glow in their own color (set per color below), and a faint light edge inside. */
+.button:not(.button--outline) {
+  @apply shadow-md inset-ring inset-ring-white/15;
+}
+.button.button--outline {
+  @apply bg-transparent shadow-none ring-1;
+}
+
+.button.button--sm {
+  @apply gap-1.5 rounded-md px-2.5 py-1.5 text-xs;
+}
+.button.button--lg {
+  @apply rounded-xl px-5 py-3;
+}
+.button.button--lg:not(.button--outline) {
+  @apply shadow-lg;
+}
+.button.button--block {
+  @apply flex w-full;
+}
+.button:is(.disabled, :disabled, [disabled]) {
+  @apply pointer-events-none opacity-50 shadow-none;
+}
+
+/* ---------- Colors. Each one has a filled and an outlined version. ---------- */
+
+.button--primary:not(.button--outline) {
+  @apply bg-primary text-on-primary shadow-primary/30 hover:bg-primary-lighter;
+}
+.button--primary.button--outline {
+  @apply text-primary ring-primary/40 hover:bg-primary/10 hover:ring-primary/60;
+}
+
+/* Secondary: the card color (see-through gray in dark mode) with a thin ring. Its icon takes the primary color. */
+.button--secondary:not(.button--outline) {
+  @apply bg-surface/80 text-emphasis-900 shadow-sm ring-1 ring-emphasis-1000/10 backdrop-blur-sm inset-ring-0;
+  @apply hover:bg-surface hover:ring-emphasis-1000/20;
+  @apply dark:bg-white/5 dark:text-white dark:ring-white/15 dark:hover:bg-white/10;
+}
+.button--secondary.button--outline {
+  @apply text-content ring-emphasis-1000/15 hover:bg-emphasis-1000/5 hover:ring-emphasis-1000/25;
+}
+.button--secondary svg {
+  @apply text-primary;
+}
+
+.button--success:not(.button--outline) {
+  @apply bg-emerald-600 text-white shadow-emerald-600/30 hover:bg-emerald-500;
+}
+.button--success.button--outline {
+  @apply text-emerald-700 ring-emerald-600/40 hover:bg-emerald-500/10 hover:ring-emerald-600/60;
+  @apply dark:text-emerald-400 dark:ring-emerald-400/40;
+}
+
+.button--info:not(.button--outline) {
+  @apply bg-sky-600 text-white shadow-sky-600/30 hover:bg-sky-500;
+}
+.button--info.button--outline {
+  @apply text-sky-700 ring-sky-600/40 hover:bg-sky-500/10 hover:ring-sky-600/60;
+  @apply dark:text-sky-300 dark:ring-sky-400/40;
+}
+
+.button--warning:not(.button--outline) {
+  @apply bg-amber-400 text-amber-950 shadow-amber-500/30 hover:bg-amber-300;
+}
+.button--warning.button--outline {
+  @apply text-amber-700 ring-amber-500/50 hover:bg-amber-400/10 hover:ring-amber-500/70;
+  @apply dark:text-amber-300 dark:ring-amber-400/40;
+}
+
+.button--danger:not(.button--outline) {
+  @apply bg-red-600 text-white shadow-red-600/30 hover:bg-red-500;
+}
+.button--danger.button--outline {
+  @apply text-red-700 ring-red-600/40 hover:bg-red-500/10 hover:ring-red-600/60;
+  @apply dark:text-red-400 dark:ring-red-400/40;
+}

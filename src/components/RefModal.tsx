@@ -1,6 +1,7 @@
 import React from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import { useLocation } from '@docusaurus/router';
+import { buttonClasses } from '@site/src/components/Button';
 
 type RefSpec = {
     label: string;
@@ -39,27 +40,11 @@ function Modal({
             role="dialog"
             aria-modal="true"
             aria-label="Referral modal"
-            style={{
-                position: 'fixed',
-                inset: 0,
-                display: 'grid',
-                placeItems: 'center',
-                background: 'rgba(0,0,0,0.5)',
-                zIndex: 9999,
-            }}>
-            <div
-                style={{
-                    maxWidth: 620,
-                    width: '92%',
-                    background: 'var(--ifm-background-surface-color)',
-                    color: 'var(--ifm-font-color-base)',
-                    borderRadius: 12,
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.25)',
-                    padding: '1.25rem 1.25rem 1rem',
-                }}>
+            className="fixed inset-0 z-[9999] grid place-items-center bg-black/50 p-4 backdrop-blur-sm">
+            <div className="w-full max-w-[620px] rounded-2xl border border-emphasis-200 bg-surface p-6 text-content shadow-2xl">
                 {children}
-                <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 16 }}>
-                    <button onClick={onClose} className="button button--secondary button--outline" type="button">
+                <div className="mt-4 flex justify-end gap-2">
+                    <button onClick={onClose} className={buttonClasses({ variant: 'secondary', outline: true })} type="button">
                         Dismiss
                     </button>
                 </div>
@@ -68,56 +53,56 @@ function Modal({
     );
 }
 
-export default function RefModal() {
+// Hooks have to live in a component of their own: BrowserOnly renders its fallback (no hooks) on the server and
+// during hydration, then this, so calling them straight from BrowserOnly's callback changes the order of hooks.
+function RefModalContent() {
+    const location = useLocation();
+
+    // Capture Ref on first mount
+    const [capturedRef] = React.useState<string | null>(() => {
+        const params = new URLSearchParams(location.search);
+        return params.get('ref');
+    });
+
+    // Spec never depends on Live URL
+    const spec = capturedRef ? REF_MAP[capturedRef] : undefined;
+
+    // Open logic
+    const storageKey = spec ? `ref_seen_${capturedRef}` : '';
+    const [open, setOpen] = React.useState<boolean>(() => {
+        if (!spec) return false;
+        return ALWAYS_SHOW_ON_REF ? true : sessionStorage.getItem(storageKey) !== '1';
+    });
+
+    // In dev mode, keep it open whenever a ref was captured (no URL dependency)
+    React.useEffect(() => {
+        if (ALWAYS_SHOW_ON_REF && spec) setOpen(true);
+    }, [spec]);
+
+    // Mark as seen
+    React.useEffect(() => {
+        if (!ALWAYS_SHOW_ON_REF && spec && open) {
+            sessionStorage.setItem(storageKey, '1');
+        }
+    }, [spec, open, storageKey]);
+
+    if (!spec) return null;
+
     return (
-        <BrowserOnly>
-            {() => {
-                const location = useLocation();
-
-                // Capture Ref on first mount
-                const [capturedRef] = React.useState<string | null>(() => {
-                    const params = new URLSearchParams(location.search);
-                    return params.get('ref');
-                });
-
-                // Spec never depends on Live URL
-                const spec = capturedRef ? REF_MAP[capturedRef] : undefined;
-
-                // Open logic
-                const storageKey = spec ? `ref_seen_${capturedRef}` : '';
-                const [open, setOpen] = React.useState<boolean>(() => {
-                    if (!spec) return false;
-                    return ALWAYS_SHOW_ON_REF ? true : sessionStorage.getItem(storageKey) !== '1';
-                });
-
-                // In dev mode, keep it open whenever a ref was captured (no URL dependency)
-                React.useEffect(() => {
-                    if (ALWAYS_SHOW_ON_REF && spec) setOpen(true);
-                }, [spec]);
-
-                // Mark as seen
-                React.useEffect(() => {
-                    if (!ALWAYS_SHOW_ON_REF && spec && open) {
-                        sessionStorage.setItem(storageKey, '1');
-                    }
-                }, [spec, open, storageKey]);
-
-                if (!spec) return null;
-
-                return (
-                    <Modal open={open} onClose={() => setOpen(false)}>
-                        <div style={{ display: 'grid', gap: 8 }}>
-                            <strong style={{ fontSize: 20 }}>Welcome, {spec.label} Customers!</strong>
-                            <p style={{ margin: 0, whiteSpace: 'pre-line' }}>{spec.message}</p>
-                            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 8 }}>
-                                <a className="button button--primary button--lg" href={spec.href}>
-                                    {spec.cta}
-                                </a>
-                            </div>
-                        </div>
-                    </Modal>
-                );
-            }}
-        </BrowserOnly>
+        <Modal open={open} onClose={() => setOpen(false)}>
+            <div className="grid gap-3">
+                <strong className="font-display text-xl">Welcome, {spec.label} Customers!</strong>
+                <p className="m-0 whitespace-pre-line text-emphasis-800">{spec.message}</p>
+                <div className="mt-2 flex justify-end gap-2">
+                    <a className={buttonClasses({ size: 'lg' })} href={spec.href}>
+                        {spec.cta}
+                    </a>
+                </div>
+            </div>
+        </Modal>
     );
+}
+
+export default function RefModal() {
+    return <BrowserOnly>{() => <RefModalContent />}</BrowserOnly>;
 }

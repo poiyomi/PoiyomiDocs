@@ -9,128 +9,177 @@ hide_table_of_contents: true
 ---
 import PoiyomiText from '@site/static/img/PoiyomiTextFull.svg';
 import Heading from '@theme/Heading';
+import FeatureCard from '@site/src/components/FeatureCard';
 
-{/* ![Poiyomi Shaders Text](/img/PoiyomiTextFull@2x.png) */}
+{/* This page is laid out with Tailwind CSS classes. See src/css/tailwind.css. */}
 
-<div style={{textAlign: 'center', marginTop: '20px', marginBottom: '20px', marginLeft: '70px', marginRight: '70px'}}>
-<PoiyomiText />
-</div>
+<div className="mx-auto max-w-6xl">
 
-<h2 style={{textAlign: 'center', fontSize: '35px', margin: '2px', fontWeight: 'bold'}}>
-*"<SplashText src="splashes" />"*
-</h2>
+{/* ---------- Hero ---------- */}
+<section className="relative isolate pt-6 pb-14 text-center sm:pt-12">
+  {/* Soft cyan and pink glow behind the logo, in the logo's colors. */}
+  <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-24 -z-10 flex h-[30rem] justify-center overflow-hidden blur-3xl">
+    <div className="mt-10 h-72 w-[34rem] shrink-0 translate-x-1/4 rounded-full bg-brand-cyan/25" />
+    <div className="mt-24 h-64 w-[26rem] shrink-0 -translate-x-1/4 rounded-full bg-brand-pink/15" />
+  </div>
 
-<p style={{textAlign: 'center', fontSize: '15px', margin: '10px', fontWeight: 'normal'}}>
-{/* MDX is weird and stupid, will throw warnings if the text below contained in multi-space paragraph is not surrounded by <> and </> on each. e.g. <>your text here</> */}
-<>Toon | </>
-<>Realistic | </>
-<>Stylized Shading | </>
-<>PBR Features | </>
-<>Global Masking | </>
-<>AudioLink Support | </>
-<>LTCGI Support | </>
-<>Light Volumes Support | </>
-<>and more!</>
-</p>
+  {/* The logo is the page title. The <h1> is for screen readers and search engines. */}
+  <h1 className="sr-only">Poiyomi Shaders</h1>
+  <PoiyomiText aria-hidden="true" className="mx-auto block h-auto w-full max-w-4xl px-2 sm:px-16" />
 
-<div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px', marginTop: '30px', marginBottom: '10px'}}>
-<a class="button button--primary button--lg" href="vcc://vpm/addRepo?url=https%3A%2F%2Fpoiyomi.github.io/vpm/index.json"><FAIcon icon="fa-solid fa-square-arrow-up-right"/> Add to VCC</a>
-<a class="button button--primary button--lg" href="vcc://vpm/addRepo?url=https%3A%2F%2Fpoiyomi.github.io/vpm/index.json"><FAIcon icon="fa-solid fa-square-arrow-up-right"/> Add to ALCOM</a>
-<a class="button button--primary button--lg" href="https://github.com/poiyomi/PoiyomiToonShader/releases/latest" target="_blank"><FAIcon icon="fa-brands fa-github"/> GitHub</a>
-<a class="button button--primary button--lg" href="https://poiyomi.booth.pm/items/4841309" target="_blank"><FAIcon icon="fa-solid fa-circle-down"/> BOOTH</a>
-<a class="button button--warning button--lg" href="https://www.patreon.com/poiyomi" target="_blank"><FAIcon icon="fa-brands fa-patreon"/> Poiyomi Pro</a>
-</div>
+  {/* Keep this on one line: MDX wraps text on lines of their own in another <p>. */}
+  <p className="mt-8 mb-0 font-display text-2xl font-bold tracking-tight italic sm:text-4xl">"<SplashText src="splashes" />"</p>
 
-<Columns style={{marginTop: '50px', marginBottom: '50px'}}> 
-  <Column className='text--center'>
-    <Card>
+  <ul className="mx-auto mt-6 mb-0 flex max-w-3xl list-none flex-wrap items-center justify-center gap-2 p-0">
+    {['Toon', 'Realistic', 'Stylized Shading', 'PBR Features', 'Global Masking', 'AudioLink Support', 'LTCGI Support', 'Light Volumes Support'].map((tag) => (
+      <li key={tag} className="m-0 rounded-full border border-emphasis-300 bg-surface/70 px-3 py-1 text-sm font-medium text-emphasis-800 backdrop-blur">
+        {tag}
+      </li>
+    ))}
+    <li className="m-0 px-1 text-sm text-emphasis-600">and more!</li>
+  </ul>
+
+  <div className="mt-10 flex flex-wrap justify-center gap-3">
+    <Button size="lg" icon="fa-solid fa-square-arrow-up-right" link="vcc://vpm/addRepo?url=https%3A%2F%2Fpoiyomi.github.io/vpm/index.json">Add to VCC</Button>
+    <Button size="lg" icon="fa-solid fa-square-arrow-up-right" link="vcc://vpm/addRepo?url=https%3A%2F%2Fpoiyomi.github.io/vpm/index.json">Add to ALCOM</Button>
+    <Button size="lg" variant="secondary" icon="fa-brands fa-github" link="https://github.com/poiyomi/PoiyomiToonShader/releases/latest">GitHub</Button>
+    <Button size="lg" variant="secondary" icon="fa-solid fa-circle-down" link="https://poiyomi.booth.pm/items/4841309">BOOTH</Button>
+    <Button size="lg" icon="fa-brands fa-patreon" variant="warning" link="https://www.patreon.com/poiyomi">Poiyomi Pro</Button>
+  </div>
+</section>
+
+{/* ---------- Where to go next ---------- */}
+<Columns className="mt-0 mb-24">
+  <Column>
+    <Card className="group text-center transition duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl">
       <CardHeader>
-        <h2>Documentation</h2>
+        <h2 className="font-display text-2xl">Documentation</h2>
       </CardHeader>
-      <CardImage cardImageUrl='/img/custom-icons/Icon_Books.png'/>
-      <CardBody>
+      <CardImage cardImageUrl='/img/custom-icons/Icon_Books.png' alt='' className="mx-auto mt-4 w-44 transition duration-300 group-hover:scale-105" />
+      <CardBody className="text-emphasis-800">
         Fully detailed documentation of all the features currently available in Poiyomi Shaders.
       </CardBody>
       <CardFooter>
-        <a class="button button--block button--primary" href="/intro">Open Docs</a>
+        <Button block link="/intro">Open Docs</Button>
       </CardFooter>
     </Card>
   </Column>
-  <Column className='text--center'>
-    <Card>
+  <Column>
+    <Card className="group text-center transition duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl">
       <CardHeader>
-        <h2>Download & Install</h2>
+        <h2 className="font-display text-2xl">Download & Install</h2>
       </CardHeader>
-      <CardImage cardImageUrl='/img/custom-icons/Icon_Download.png'/>
-      <CardBody>
+      <CardImage cardImageUrl='/img/custom-icons/Icon_Download.png' alt='' className="mx-auto mt-4 w-44 transition duration-300 group-hover:scale-105" />
+      <CardBody className="text-emphasis-800">
         Learn how to download the shader and install it into your Unity project.
       </CardBody>
-      <CardFooter>
-        <div className='button-group button-group--block'>
-          <a class="button button--block button--primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fpoiyomi.github.io/vpm/index.json">VCC / ALCOM</a>
-          <a class="button button--block button--primary" href="https://github.com/poiyomi/PoiyomiToonShader/releases/latest">GitHub</a>
-        </div>
+      <CardFooter className="grid grid-cols-2 gap-2">
+        <Button block link="vcc://vpm/addRepo?url=https%3A%2F%2Fpoiyomi.github.io/vpm/index.json">VCC / ALCOM</Button>
+        <Button block link="https://github.com/poiyomi/PoiyomiToonShader/releases/latest">GitHub</Button>
       </CardFooter>
     </Card>
   </Column>
-  <Column className='text--center'>
-    <Card>
+  <Column>
+    <Card className="group text-center transition duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl">
       <CardHeader>
-        <h2>Blog</h2>
+        <h2 className="font-display text-2xl">Blog</h2>
       </CardHeader>
-      <CardImage cardImageUrl='/img/custom-icons/Icon_News.png'/>
-      <CardBody>
+      <CardImage cardImageUrl='/img/custom-icons/Icon_News.png' alt='' className="mx-auto mt-4 w-44 transition duration-300 group-hover:scale-105" />
+      <CardBody className="text-emphasis-800">
         Stay up-to-date on our latest changes, upcoming features, and tips from our devs.
       </CardBody>
-      <CardFooter>
-        <div className='button-group button-group--block'>
-          <a class="button button--block button--primary" href="/blog">Tips & Tricks</a>
-          <a class="button button--block button--primary" href="/changelog">Changelogs</a>
-        </div>
+      <CardFooter className="grid grid-cols-2 gap-2">
+        <Button block link="/blog">Tips & Tricks</Button>
+        <Button block link="/changelog">Changelogs</Button>
       </CardFooter>
     </Card>
   </Column>
 </Columns>
 
-## Feature Highlights
-- **Various Shading Styles**
-  - Stylized Toon Shading presets with customizable options, such as Texture Ramp, Multilayer Math, and ShadeMap.
-  - Realistic Shading presets, such as Wrapped, Skin, Realistic, and Cloth.
-  - Sophisticated Light Data settings for changing how the lighting and shading is influenced on the Material.
-  - Outline features for adding cartoon-style outer stencils to your Model, using the inverse-hull effect.
-  - Grab Pass features, available as a separate shader variant.
-- **Easy to Use**
-  - User Interface with sophisticated organization and layout that sets it apart from other Toon shaders.
-- **Fun, Decorative, and Powerful Features**
-  - Up to 4 Decals, for fun and unique ways to decorate an Avatar with logos, shapes, stickers, and patterns.
-  - Details, allowing you to apply (often tiled textures) to the Base Color and Normals.
-  - Up to 4 Matcaps for creating fast and approximate looks from a spherical texture, can often add to a shading style.
-  - UV Tile Discard support.
-  - Cubemaps, for simulating reflections and other effects using an HDR cubemap texture.
-  - Flipbooks, providing support for Texture Arrays that can be played as an animation on the Material.
-  - Up to 4 Emission Slots, each with independent unique options for adding highlights or glow effects.
-  - Dissolve effects with various transition styles. Also supports UV Tile Discarding using Dissolve.
-  - Glitter, providing voronoi-based sparkles to the color of the mesh that can create glittery surfaces with specular lighting.
-  - Various UV options such as support for UV0, UV1, UV2, UV3, Distortion, Panosphere, and Polar UV.
-- **PBR Features**
-  - Reflections & Specular, for metallics and reflective surfaces.
-  - Clear Coat, creating glossy appearances that can be compared to automotive paint or carbon fiber composite.
-  - Up to 2 Rim Lighting effects, allowing for fresnel-like highlights or glows around the edges of a Material.
-  - Environmental Rim, simulating low-angle reflections from the surrounding environment.
-- **Advanced Masking Features**
-  - Vertex Colors support and various masking support for advanced customization.
-  - RGBA Color Masking for applying different color tints, textures, and normal maps with the main color.
-  - Signature Global Masking support, allowing for up to 16 Color Channels to use from up to 4 Global Masks across the Material.
-- **The most advanced Material User Interface**
-  - Integrated Texture Packers for merging Masks and Color Channels in various features.
-  - Use Presets to easily apply features from a Material onto another Material.
-  - Search functionality, allowing ease of access to common features.
-  - Cross-Shader Editor for editing multiple Materials using Poiyomi Shaders, all at once.
-  - All features of ThryEditor.
-- **Full AudioLink Support**
-  - Over 10+ modules in Poiyomi Shaders supporting various AudioLink effects!
-  - AL Spectrum, projecting a waveform-like effect that react to the World's music onto the UV.
-- **LTCGI Support**
-  - Supports receiving LTCGI diffuse and specular lighting from Worlds actively producing LTCGI.
-- **Light Volumes Support**
-  - Supports receiving volumetric and balanced lighting from Worlds baked with VRC Light Volumes.
+{/* ---------- Feature Highlights ---------- */}
+<Heading as="h2" id="feature-highlights" className="mb-10 text-center font-display text-3xl sm:text-4xl">Feature Highlights</Heading>
+
+{/* Cards flow down in columns (like masonry), so short and long lists pack together without gaps.
+    DEV NOTE: the order keeps the three columns about the same height. Check the balance after adding or removing a card. */}
+<div className="mb-12 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5 [&>*]:break-inside-avoid">
+
+<FeatureCard title="Various Shading Styles" icon="fa-solid fa-palette">
+
+- Stylized Toon Shading presets with customizable options, such as Texture Ramp, Multilayer Math, and ShadeMap.
+- Realistic Shading presets, such as Wrapped, Skin, Realistic, and Cloth.
+- Sophisticated Light Data settings for changing how the lighting and shading is influenced on the Material.
+- Outline features for adding cartoon-style outer stencils to your Model, using the inverse-hull effect.
+- Grab Pass features, available as a separate shader variant.
+
+</FeatureCard>
+
+<FeatureCard title="Easy to Use" icon="fa-solid fa-wand-magic-sparkles">
+
+- User Interface with sophisticated organization and layout that sets it apart from other Toon shaders.
+
+</FeatureCard>
+
+<FeatureCard title="PBR Features" icon="fa-solid fa-gem">
+
+- Reflections & Specular, for metallics and reflective surfaces.
+- Clear Coat, creating glossy appearances that can be compared to automotive paint or carbon fiber composite.
+- Up to 2 Rim Lighting effects, allowing for fresnel-like highlights or glows around the edges of a Material.
+- Environmental Rim, simulating low-angle reflections from the surrounding environment.
+
+</FeatureCard>
+
+<FeatureCard title="Fun, Decorative, and Powerful Features" icon="fa-solid fa-star">
+
+- Up to 4 Decals, for fun and unique ways to decorate an Avatar with logos, shapes, stickers, and patterns.
+- Details, allowing you to apply (often tiled textures) to the Base Color and Normals.
+- Up to 4 Matcaps for creating fast and approximate looks from a spherical texture, can often add to a shading style.
+- UV Tile Discard support.
+- Cubemaps, for simulating reflections and other effects using an HDR cubemap texture.
+- Flipbooks, providing support for Texture Arrays that can be played as an animation on the Material.
+- Up to 4 Emission Slots, each with independent unique options for adding highlights or glow effects.
+- Dissolve effects with various transition styles. Also supports UV Tile Discarding using Dissolve.
+- Glitter, providing voronoi-based sparkles to the color of the mesh that can create glittery surfaces with specular lighting.
+- Various UV options such as support for UV0, UV1, UV2, UV3, Distortion, Panosphere, and Polar UV.
+
+</FeatureCard>
+
+<FeatureCard title="Full AudioLink Support" icon="fa-solid fa-music">
+
+- Over 10+ modules in Poiyomi Shaders supporting various AudioLink effects!
+- AL Spectrum, projecting a waveform-like effect that react to the World's music onto the UV.
+
+</FeatureCard>
+
+<FeatureCard title="Advanced Masking Features" icon="fa-solid fa-layer-group">
+
+- Vertex Colors support and various masking support for advanced customization.
+- RGBA Color Masking for applying different color tints, textures, and normal maps with the main color.
+- Signature Global Masking support, allowing for up to 16 Color Channels to use from up to 4 Global Masks across the Material.
+
+</FeatureCard>
+
+<FeatureCard title="The most advanced Material User Interface" icon="fa-solid fa-sliders">
+
+- Integrated Texture Packers for merging Masks and Color Channels in various features.
+- Use Presets to easily apply features from a Material onto another Material.
+- Search functionality, allowing ease of access to common features.
+- Cross-Shader Editor for editing multiple Materials using Poiyomi Shaders, all at once.
+- All features of ThryEditor.
+
+</FeatureCard>
+
+<FeatureCard title="LTCGI Support" icon="fa-solid fa-tv">
+
+- Supports receiving LTCGI diffuse and specular lighting from Worlds actively producing LTCGI.
+
+</FeatureCard>
+
+<FeatureCard title="Light Volumes Support" icon="fa-solid fa-cube">
+
+- Supports receiving volumetric and balanced lighting from Worlds baked with VRC Light Volumes.
+
+</FeatureCard>
+
+</div>
+
+</div>

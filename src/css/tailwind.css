@@ -1,0 +1,82 @@
+/**
+ * Tailwind CSS v4.
+ *
+ * Docusaurus still ships Infima, the CSS framework behind its navbar, sidebar and so on. So this file leaves out
+ * Tailwind's Preflight reset (Infima has its own) and adds Tailwind's theme and utility classes, plus the files in
+ * docusaurus/ that restyle Docusaurus' own elements with Tailwind.
+ *
+ * DEV NOTE: Tailwind only scans the files under src/ (components, theme overrides and pages), not the docs.
+ * Doc prose is full of words that are also class names, and Tailwind would generate CSS for every one of them.
+ * Put Tailwind classes in components and pages, and use those components in the docs.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+
+/* Docusaurus' own elements (navbar, buttons, Markdown, tabs...), restyled with Tailwind's @apply. They come before
+   the utilities, so a utility class on one of these elements still wins.
+   Admonitions are styled in their component instead: src/theme/Admonition/Layout. */
+@import "./docusaurus/layout.css";
+@import "./docusaurus/buttons.css";
+@import "./docusaurus/markdown.css";
+@import "./docusaurus/tabs.css";
+@import "./docusaurus/details.css";
+@import "./docusaurus/blog.css";
+
+/* Unlayered on purpose. Infima is unlayered, and unlayered CSS beats any @layer, so layered utilities would lose
+   even to Infima's plain element rules like `a { color: ... }`. Since this file loads after Infima, utilities win. */
+@import "tailwindcss/utilities.css" source(none);
+
+@source "../components";
+@source "../theme";
+@source "../pages";
+
+/* Classes that Infima uses for something else. Never let Tailwind generate its own version of them. */
+@source not inline("container table collapse");
+
+/* Docusaurus switches themes with <html data-theme="dark">, not with prefers-color-scheme. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/*
+ * Theme tokens. The colors point at Infima's variables (set in custom.css), so every utility built from them
+ * follows the light and dark palettes: `bg-primary`, `text-content`, `border-emphasis-200`, `bg-primary/10`...
+ * Status colors (tips, warnings, success buttons...) use Tailwind's own palette: emerald, sky, amber and red.
+ */
+@theme inline {
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Mona Sans", sans-serif;
+  --font-mono: "JetBrains Mono", var(--ifm-font-family-monospace);
+
+  /* The two colors of the Poiyomi logo. Same in both themes. */
+  --color-brand-cyan: #33ccff;
+  --color-brand-pink: #ff3399;
+
+  --color-primary: var(--ifm-color-primary);
+  --color-primary-light: var(--ifm-color-primary-light);
+  --color-primary-lighter: var(--ifm-color-primary-lighter);
+  --color-primary-lightest: var(--ifm-color-primary-lightest);
+  --color-primary-dark: var(--ifm-color-primary-dark);
+  --color-primary-darker: var(--ifm-color-primary-darker);
+  --color-primary-darkest: var(--ifm-color-primary-darkest);
+  /* Text on a primary background: white in light mode, black in dark mode. */
+  --color-on-primary: var(--ifm-font-color-base-inverse);
+
+  /* Page background, and the lighter background of cards and boxes on it. */
+  --color-page: var(--ifm-background-color);
+  --color-surface: var(--ifm-background-surface-color);
+
+  /* Body text. */
+  --color-content: var(--ifm-color-content);
+  --color-content-secondary: var(--ifm-color-content-secondary);
+
+  /* Grays that flip with the theme: 0 is the page color, 1000 is the text color. */
+  --color-emphasis-0: var(--ifm-color-emphasis-0);
+  --color-emphasis-100: var(--ifm-color-emphasis-100);
+  --color-emphasis-200: var(--ifm-color-emphasis-200);
+  --color-emphasis-300: var(--ifm-color-emphasis-300);
+  --color-emphasis-400: var(--ifm-color-emphasis-400);
+  --color-emphasis-500: var(--ifm-color-emphasis-500);
+  --color-emphasis-600: var(--ifm-color-emphasis-600);
+  --color-emphasis-700: var(--ifm-color-emphasis-700);
+  --color-emphasis-800: var(--ifm-color-emphasis-800);
+  --color-emphasis-900: var(--ifm-color-emphasis-900);
+  --color-emphasis-1000: var(--ifm-color-emphasis-1000);
+}

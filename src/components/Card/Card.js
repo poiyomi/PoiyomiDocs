@@ -1,14 +1,23 @@
-import React, { CSSProperties } from 'react'; // CSSProperties allows inline styling with better type checking.
-import clsx from 'clsx'; // clsx helps manage conditional className names in a clean and concise manner.
+import React from 'react';
+import clsx from 'clsx';
+
+// `shadow` values, from the Infima names this component used to take.
+const SHADOWS = { lw: 'shadow-sm', md: 'shadow-md', tl: 'shadow-xl' };
+
 const Card = ({
-  className, // Custom classes for the container card
-  style, // Custom styles for the container card
-  children, // Content to be included within the card
-  shadow, // Used to add shadow under your card. Expected values are: low (lw), medium (md), tall (tl)
+  className, // More classes for the card
+  style, // Inline styles for the card
+  children, // Content of the card: usually <CardHeader>, <CardImage>, <CardBody> and <CardFooter>
+  shadow = 'lw', // Shadow under the card: 'lw' (low), 'md' (medium) or 'tl' (tall)
 }) => {
-  const cardShadow = shadow ? `item shadow--${shadow}` : '';
   return (
-    <div className={clsx('card', className, cardShadow)} style={style}>
+    <div
+      className={clsx(
+        'flex h-full flex-col overflow-hidden rounded-2xl border border-emphasis-200 bg-surface',
+        SHADOWS[shadow],
+        className,
+      )}
+      style={style}>
       {children}
     </div>
   );

@@ -1,44 +1,16 @@
-import React,  { CSSProperties } from 'react';
+import React from 'react';
 import clsx from 'clsx';
-const CardBody = ({
-  className, // classNamees for the container card
-  style, // Custom styles for the container card
-  children, // Content to be included within the card 
-  textAlign, 
-  variant,
-  italic = false , 
-  noDecoration = false, 
-  transform, 
-  breakWord = false, 
-  truncate = false, 
-  weight,
-}) => {   
-  const text = textAlign ? `text--${textAlign}` :'';
-  const textColor = variant ? `text--${variant}` : '';
-  const textItalic = italic ? 'text--italic' : '';
-  const textDecoration = noDecoration ? 'text-no-decoration' : '';
-  const textType = transform ? `text--${transform}` : '';
-  const textBreak = breakWord ? 'text--break' : '';
-  const textTruncate = truncate ? 'text--truncate' : '';
-  const textWeight = weight ? `text--${weight}` : '';
+import textClasses from './textClasses';
+
+// Main text of a <Card>. It grows to fill the card, so footers line up across a row of cards.
+// Text options: textAlign, variant, italic, noDecoration, transform, breakWord, truncate, weight.
+const CardBody = ({ className, style, children, ...text }) => {
   return (
     <div
-      className={clsx(
-        'card__body',
-        className,
-        text,
-        textType,
-        textColor,
-        textItalic,
-        textDecoration,
-        textBreak,
-        textTruncate,
-        textWeight
-      )}
-      style={style}
-    >
+      className={clsx('grow px-6 py-4 first:pt-6 last:pb-6 [&>:last-child]:mb-0', textClasses(text), className)}
+      style={style}>
       {children}
     </div>
   );
-}
+};
 export default CardBody;
