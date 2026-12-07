@@ -1,11 +1,11 @@
 ---
 sidebar_position: 7
-title: Triplanar Projection
+title: Projection
 description: Projects a texture onto the mesh from three directions, covering the surface without using UV coordinates.
 keywords: [triplanar, tri-planar, projection, special effect, special fx]
 ---
 
-Triplanar Projection is a feature that projects a texture onto the mesh from three directions, on the X, Y, and Z axes, to cover the entire surface without using UV coordinates. The projected textures are blended together based on the mesh's normals, which can assist in reducing visible seams between the projected sides.
+Projection is a feature that projects a texture onto the mesh from three directions, on the X, Y, and Z axes, to cover the entire surface without using UV coordinates. The projected textures are blended together based on the mesh's normals, which can assist in reducing visible seams between the projected sides.
 
 {/* POIYOMI PRO LABEL */}
 <a target="_blank" href="https://www.patreon.com/poiyomi">
@@ -13,11 +13,11 @@ Triplanar Projection is a feature that projects a texture onto the mesh from thr
 </a>
 
 :::danger
-Triplanar Projection is expensive. It samples texture three times and can be especially heavy with normals, masks, lighting, or extra features enabled. Use it conservatively!
+Projection is expensive. It samples texture three times and can be especially heavy with normals, masks, lighting, or extra features enabled. Use it conservatively!
 :::
 
 :::warning[Requires Depth Buffer]
-In order to use Triplanar Projection, you will need to place the `DepthGet` Prefab found in the `Assets/_PoiyomiShaders/Prefabs` on your avatar.
+In order to use Projection, you will need to place the `DepthGet` Prefab found in `Assets/_PoiyomiShaders/Prefabs` on your avatar.
 :::
 
 ## Type
