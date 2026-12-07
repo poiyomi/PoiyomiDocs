@@ -57,7 +57,11 @@ It is always recommended to use the latest version of the Shader. If an Avatar B
 
 Many Operating Systems, including Windows, has a limit on how long your file path can be located relative to the system root. If your materials are located too far nested into your disk drive (inside LOTS of sub-folders), the OS will outright refuse to create them when attempting to lock your materials.
 
-To fix this issue, move your materials closer to the root of your `Assets` folder. Consider also moving your Unity Project's folder closer to the root of the drive it's located on so that you have more headroom for organization.
+**To quickly fix this issue, move your materials closer to the beginning of your `Assets` folder.**
+
+Consider also moving your Unity Project's folder closer to the root of the storage drive it's located on so that you have more headroom for organization.
+
+[Further Reading <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://support.microsoft.com/en-us/onedrive/what-are-file-path-length-limits)
 
 </details>
 
@@ -320,6 +324,8 @@ The usage of perceptual color space is desirable when using the Color Adjust fea
 
 </details>
 
+## Poiyomi Pro / Patreon
+
 <details>
 <summary>
 
@@ -331,9 +337,25 @@ Content Blockers, whether that be from the computer or from your Web Browser, ar
 
 To ensure authentication works properly, please ensure the following items are checked:
 
-- You are subscribed to the $10 Tier on Patreon.
+- You are subscribed to the $10 Tier or higher on Patreon. ($5 Tier does NOT grant access).
 - Your Firewalls are not blocking connections between Unity Editor and your Web Browser.
 - Your Antivirus software (including Windows Defender) isn't mistakenly blocking Unity Editor and/or your Web Browser from using scripts.
+- **Your Web Browser is allowed to open and handle external applications through URL protocol handlers.**
+
+We have tested our authentication services to fully work on modern versions of Firefox, Google Chrome, and Edge. Other web browsers are untested and will entirely depend on their default configuration.
+
+</details>
+
+<details>
+<summary>
+
+### I've previously installed Toon in the project, but why is "Poiyomi Pro" not listed in my VCC? I only see Toon..." {/* #pro-not-listed */}
+
+</summary>
+
+We use a trick in the VCC's package.json to ensure both Toon and Pro packages cannot be installed at the same time. This is done intentionally to prevent projects from breaking.
+
+**If you are switching from Toon to Pro for the first time, you must first uninstall Toon from the project** in order to see Poiyomi Pro available in your project management.
 
 </details>
 
@@ -346,11 +368,9 @@ To ensure authentication works properly, please ensure the following items are c
 
 </summary>
 
-You may be encountering the so-called "64 Crash" issue. This refers to a longtime Unity issue where if you reach or exceed 64 Texture Slots, the Editor will outright crash regardless if there's a texture or not in the slots.
+You may be encountering the so-called "64 Crash" issue. This refers to a longtime Unity issue where if you reach or exceed 64 Texture Slots, the Editor will outright crash regardless if there's a texture or not in the slots. This can happen when you have a large number of materials using Poiyomi while unlocked with many different sections enabled.
 
-This can happen when you have a large number of materials using Poiyomi while unlocked, with many different sections enabled.
-
-To circumvent this issue, you can lock materials when not in use, as that will generate unique shaders for each material.
+To circumvent this issue, you can lock materials when not in use as that will generate unique shaders for each material.
 
 More information documented [here](/general/textures-64-texture-slot-crash.mdx).
 
@@ -386,22 +406,24 @@ Thry Editor will run this automatic fix to you if there's no Anchor Override set
 
 **You can only use the VRChat mobile shaders that come with the SDK on your Quest/Android/iOS Avatars!**
 
-Quest, Android, and iOS hardware is underpowered and doesn't support features that Poiyomi Shaders need to work properly. Even if you managed to upload an avatar with unsupported shaders on it, the VRChat client will override them at runtime.
+Quest, Android, and iOS hardware is underpowered and doesn't support features that Poiyomi Shaders need to work properly. Even if you managed to upload an avatar with unsupported shaders on it, the VRChat client will automatically override them at runtime from their server-side checks.
 
-VRChat's Toon Standard shader has some of the basic functionality for Toon-based shading on Quest and is our recommended alternative for Quest Avatars. To use it, ensure you use VRChat SDK 3.8.1 or newer, select `VRChat/Mobile/Toon Standard` shader and customize it to your needs.
+VRChat's Toon Standard shader has some of the basic functionality for Toon-based shading on Quest and is our recommended alternative for Quest Avatars. To use it, ensure you use VRChat SDK 3.8.1 or newer, select the shader `VRChat/Mobile/Toon Standard` and customize it to your needs.
 
 </details>
 
 <details>
 <summary>
 
-### Why can't I use Poiyomi Shaders on Unity 2019? {/* #why-cant-i-use-poiyomi-shaders-on-unity-2019 */}
+### Why can't I use Poiyomi Shaders on Unity 2019 or 2021? {/* #why-cant-i-use-poiyomi-shaders-on-unity-2019 */}
 
 </summary>
 
-As of recent versions, support for Unity 2019 was dropped. If you are attempting to use Poiyomi Shaders with VRM-based SDKs such as VSeeFace that only works in Unity 2019, only Poiyomi versions 9.2.42 or older currently work in Unity 2019.
+As of recent versions, support for Unity 2019 and 2021 was dropped. This is because our UI in Poiyomi 11.0 and newer requires modern UIToolkit frameworks that only exist in Unity 2022 and newer.
 
-In order to user newer versions of Poiyomi for this purpose, we recommend some modern systems instead such as [Warudo <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://warudo.app/), which supports newer Unity versions.
+If you are attempting to use Poiyomi Shaders with VRM-based SDKs such as VSeeFace that only works in Unity 2019, only Poiyomi versions 9.2.42 or older currently work in Unity 2019.
+
+For Warudo users requiring Unity 2021, please wait until they upgrade their Unity engine version (consider pestering them to do so). Only Poiyomi versions 10.0 and older are compatible with Unity 2021.
 
 </details>
 
@@ -415,6 +437,25 @@ In order to user newer versions of Poiyomi for this purpose, we recommend some m
 On Linux, the Unity Editor tries to run on OpenGL by default, which is unsupported.
 
 **To fix this, you must open the Unity Editor using Vulkan**. In ALCOM, add `-force-vulkan` to the Unity Command-Line Arguments. This will force Vulkan whenever Unity Editor is opened from ALCOM.
+
+:::warning
+Vulkan support is highly experimental and may have bugs! For this reason, please message us on Discord if anything unusual happens preventing you from using Vulkan on Linux.
+:::
+
+</details>
+
+<details>
+<summary>
+
+### [macOS] Why are some features in Poiyomi Shaders unsupported? {/* macos-unsupported */}
+
+</summary>
+
+We do not support macOS whatsoever.
+
+The Metal Graphics API used on macOS does not support geometry shader stages. This means you cannot use Fur, Geom, Geometric Dissolve, ShatterWave, Particle, etc., on macOS. You are strictly limited to what Metal supports.
+
+Until Apple adds support for geometry shader stages in Metal or Unity allows usage of Vulkan on macOS, there is nothing we can do. We apologize for this inconvenience.
 
 </details>
 
