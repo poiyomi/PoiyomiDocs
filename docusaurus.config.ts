@@ -21,6 +21,35 @@ const config: Config = {
   onBrokenLinks: "throw",
   onBrokenAnchors: "warn",
   favicon: "img/favicon.ico",
+  headTags: [
+    // Place global <link> tags here!
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect', // Hints to Browsers to preload resources from the origin during search.
+        href: 'https://www.poiyomi.com',
+      },
+    },
+    // DEV NOTE: DO NOT add a global rel="canonical" here. Docusaurus already emits a correct
+    // per-page canonical (siteUrl + page path) when generated. A hardcoded site-wide
+    // canonical link makes every page claim to be a duplicate of the homepage, which
+    // Bing and DuckDuckGO honors literally and can de-index inner pages. -BluWizard10
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'apple-touch-icon', // Used for Apple Devices because Apple is very petty with their WebKit.
+        sizes: '180x180',
+        href: '/img/apple-touch-icon.png',
+      }
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'manifest', // Used for Favicon Manifest. Common on Android.
+        href: '/img/site.webmanifest',
+      },
+    },
+  ],
   organizationName: "poiyomi", // Usually your GitHub org/user name.
   projectName: "PoiyomiDocs", // Usually your repo name.
   markdown: {
@@ -303,34 +332,6 @@ const config: Config = {
       { name: 'twitter:card', content: 'summary_large_image' }, // Used for Twitter Cards.
       { name: 'apple-mobile-web-app-title', content: 'Poiyomi' }, // Used for Apple Devices.
     ],
-    headTags: [
-      // Place global <link> tags here!
-      {
-        tagName: 'link',
-        attributes: {
-          rel: 'preconnect', // Hints to Browsers to preload resources from the origin during search.
-          href: 'https://www.poiyomi.com',
-        },
-      },
-      // DEV NOTE: DO NOT add a global rel="canonical" here. Docusaurus already emits a correct
-      // per-page canonical (siteUrl + page path) when generated. A hardcoded site-wide
-      // canonical link makes every page claim to be a duplicate of the homepage, which
-      // Bing and DuckDuckGO honors literally and can de-index inner pages. -BluWizard10
-      {
-        tagName: 'link',
-        attributes: {
-          rel: 'apple-touch-icon', // Used for Apple Devices because Apple is very petty with their WebKit.
-          href: '/img/apple-touch-icon.png',
-        }
-      },
-      {
-        tagName: 'link',
-        attributes: {
-          rel: 'manifest', // Used for Favicon Manifest. Common on Android.
-          href: '/img/site.webmanifest',
-        },
-      },
-    ],
     docs: {
       sidebar: {
         hideable: true,
@@ -448,10 +449,9 @@ const config: Config = {
     },
     footer: {
       logo: {
-        alt: "Poiyomi Icon",
-        src: "img/PoiyomiIcon.svg",
-        width: 80,
-        height: 80,
+        alt: "Poiyomi Labs",
+        src: "img/PoiyomiLabsText.svg",
+        width: 256,
       },
       links: [
         {
