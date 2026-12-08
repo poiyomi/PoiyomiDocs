@@ -102,11 +102,29 @@ While models with Overlapping UVs are becoming less and less common, there are s
 
 This setting will divide the UV down the Center (at `X = 0.5`) and puts the Decal on Both Sides of the Symmetry, like a mirror. This only works on models that have a perfectly symmetrized UV layout.
 
+### Flip in Mirror
+
+<Property type="toggle" />
+
+Makes the Decal's image render in reverse in Mirrors so that it reads the right way.
+
+### MSDF Texture
+
+<Property type="toggle" />
+
+When enabled, reads the texture as a multi-channel distance field so its edges stay sharp at any angle.
+
 ### Tiled
 
 <Property type="toggle" default="Off" />
 
 Whether or not the decal texture should be tiled. By default, decals are not tiled.
+
+### Smooth Border
+
+<Property type="toggle" />
+
+Fades the decal's outer border over one pixel instead of cutting it sharp.
 
 ## Color
 
@@ -322,6 +340,58 @@ If enabled, will show ONLY the Video on the Decal.
 <Property type="range" min="0" max="20" default="0" />
 
 Adjusts the Emissive effect of the Video Texture. Higher values will yield a bloom-like effect in some Worlds.
+
+## Sprite Sheet
+
+<Property type="toggle" />
+
+When enabled, will read the Decal as a Sprite Sheet. Use the settings below to configure how many Columns and Rows the Sprite Sheet contains so that the shader can animate it.
+
+### Columns
+
+<Property type="float" />
+
+Amount of Columns (Left -> Right) on the Sprite Sheet.
+
+### Rows
+
+<Property type="toggle" />
+
+Amount of Rows (Top -> Bottom) on the Sprite Sheet.
+
+### Total Frames
+
+<Property type="float" />
+
+Tells the shader how many frames to use in the sprite sheet. If set to `0`, it will be calculated as `Columns × Rows = Frames`.
+
+### FPS
+
+<Property type="float" />
+
+Sets the frames per second (or the speed) of the Sprite Sheet animation.
+
+### Start Frame
+
+<Property type="float" />
+
+Sets which frame to start the animation from. Typically this should be `0` for the first sprite in the first Row and Column.
+
+:::tip
+If you set [FPS](#fps) to `0`, you can animate this property to control which frame is shown if you wish.
+:::
+
+### Used Area
+
+<Property type="float2" />
+
+Sets how much of the texture the frames cover for sheets padded out to a power of two ratio.
+
+### Frame Inset
+
+<Property type="range" min="0" max="1" />
+
+Shrinks each frame towards its center, ensuring the next frame doesn't bleed in at edges.
 
 ## Chromatic Aberration
 
