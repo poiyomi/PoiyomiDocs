@@ -29,3 +29,45 @@ How much to blend vertex colors with the base color. Colors are blended multipli
 <Property type="range" min="0" max="1" />
 
 How much to blend vertex alpha with the base alpha. Alpha is blended multiplicative with the base alpha.
+
+## Hue Shift
+
+<Property type="toggle" />
+
+Enable Hue Shifting of Vertex Colors.
+
+### Color Space
+
+<Property type="dropdown" options={['OKLab', 'HSV']} />
+
+Choice of Color Space to use for the Hue Shift. By default, it will be set to `OKLab`.
+
+Learn about the difference of Color Spaces as documented here in [Color Adjust](/color-and-normals/color-adjust.mdx#oklab-vs-hsv).
+
+### Select or Shift
+
+<Property type="dropdown" options={['Hue Select', 'Hue Shift']} default="Hue Shift" />
+
+This dropdown allows you to select how the Color Adjustment should behave when the Hue Shift is used. By default, this will be set to `Hue Shift`.
+
+<details>
+<summary><b>Select or Shift Options</b></summary>
+
+- `Hue Select`: Directly applies the selected Hue as an override to the entire color.
+- `Hue Shift`: Only tints the color based on the lerped value. This is the default behavior.
+
+</details>
+
+### Hue Shift
+
+<Property type="range" min="0" max="1" />
+
+How much to shift the color around the hue circle.
+
+This value is circular, and will have the same result at `0` and `1`.
+
+#### Hue Shift Speed
+
+<Property type="float" />
+
+How much to constantly shift the hue with time. A value of `1` will result in a full hue shift cycle every 20 seconds.

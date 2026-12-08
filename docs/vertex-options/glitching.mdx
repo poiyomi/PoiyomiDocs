@@ -16,6 +16,12 @@ Vertex Options can cause nasty Z-fighting when seen against projection-based sha
 <ReactVideo src='/vid/color-and-normals/VertexGlitchingDemo.webm'/>
 <em>Demonstration of the Vertex Glitching shader effect.</em>
 
+## Glitch Mask
+
+<Property type="texture" texture="data" />
+
+RGBA mask texture slot to use to isolate glitching to only influence the specified areas in the mask. 
+
 ## Glitch Interval
 
 <Property type="float" />
@@ -66,7 +72,9 @@ Enables the ability to control the visibility of the glitching in mirrors.
 
 ### Show in Mirror
 
-<Property type="dropdown" options={['Show In Both', 'Show Only in Mirror', "Don't Show in Mirror"]} />
+<Property type="dropdown" options={['Show In Both', 'Show Only in Mirror', "Hide in Mirror"]} />
+
+Filters where the glitching effect should show in mirrors or not.
 
 ## Audio Link
 

@@ -16,6 +16,24 @@ Vertex Options can cause nasty Z-fighting when seen against projection-based sha
 <ReactVideo src='/vid/color-and-normals/VertexOptionsDemo.webm'/>
 <em>Demonstration of two Material Spheres being manipulated by various settings.</em>
 
+## Fit Bounds
+
+This button will tell all Skinned Mesh Renderers using this material to enlarge it's Bounds to cover it's movement area, ensuring the material does not disappear near the screen edge.
+
+## RGBA Effects Mask
+
+<Property type="texture" texture="data" />
+
+RGBA mask texture slot to use to isolate certain effects to only influence the specified areas in the mask.
+
+Expand this texture slot to see the integrated Texture Packer, as well as options to specify which UV to use.
+
+## Basics Mask Channel
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A', 'Vert Col R', 'Vert Col G', 'Vert Col B', 'Vert Col A']} />
+
+Sets the [RGBA Effects Mask](#rgba-effects-mask) channel to use for the Basics.
+
 ## Local Translation
 
 <Property type="vector3" />
@@ -50,11 +68,17 @@ How much constant rotation speed to apply to the vertices of the mesh, on a per-
 
 ## Height Map
 
-### Height Map
+### Height Map Texture
 
 <Property type="texture" texture="data" />
 
 A texture used to modify the vertex height adjustment. This represents the low and high points to be used for vertex modification.
+
+### Mask Channel {/* #height-mask-channel */}
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A', 'Vert Col R', 'Vert Col G', 'Vert Col B', 'Vert Col A']} />
+
+Sets the [RGBA Effects Mask](#rgba-effects-mask) channel to use for Height Map.
 
 ### Height
 
@@ -79,6 +103,12 @@ Vertex Rounding snaps vertices to specific intervals in the world coordinate sys
 <ReactVideo src='/vid/color-and-normals/VertexOptionsPS1Mode.webm'/>
 <em>Example of how adjusting the Rounding Interval can influence how many pixelation is performed.</em>
 
+### Mask Channel {/* #vertex-rounding-mask-channel */}
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A', 'Vert Col R', 'Vert Col G', 'Vert Col B', 'Vert Col A']} />
+
+Sets the [RGBA Effects Mask](#rgba-effects-mask) channel to use for Vertex Rounding.
+
 ### Rounding Space
 
 <Property type="dropdown" options={['Local', 'World']} />
@@ -101,6 +131,12 @@ Barrel Distortion allows the vertices to snap and morph the mesh into a cylinder
 
 <ReactVideo src='/vid/color-and-normals/VertexOptionsBarrelAMOGUS.webm'/>
 <em>Example of what Barrel Distortion will do to the mesh. Notice how it makes it shape close to a cylinder.</em>
+
+### Mask Channel {/* #barrel-mask-channel */}
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A', 'Vert Col R', 'Vert Col G', 'Vert Col B', 'Vert Col A']} />
+
+Sets the [RGBA Effects Mask](#rgba-effects-mask) channel to use for Barrel Distortion.
 
 ### Barrel Width
 
@@ -130,6 +166,12 @@ Enables the ability to snap and morph the mesh into a spherical shape and form.
 
 <ReactVideo src='/vid/color-and-normals/VertexOptionsSphere.webm'/>
 <em>Example of Sphere Distortion. Notice how adjusting the settings can make it morph closer to an actual Sphere, based on the Sphere Center defined.</em>
+
+### Mask Channel {/* #sphere-mask-channel */}
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A', 'Vert Col R', 'Vert Col G', 'Vert Col B', 'Vert Col A']} />
+
+Sets the [RGBA Effects Mask](#rgba-effects-mask) channel to use for Sphere Distortion.
 
 ### Sphere Radius
 
@@ -170,6 +212,12 @@ The location of the [Top Height](#top-height) and [Bottom Height](#bottom-height
 <ReactVideo src='/vid/color-and-normals/VertexOptionsTornado.webm'/>
 <em>Example of the swirling funnel effect created by the Tornado function.</em>
 
+### Mask Channel {/* #tornado-mask-channel */}
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A', 'Vert Col R', 'Vert Col G', 'Vert Col B', 'Vert Col A']} />
+
+Sets the [RGBA Effects Mask](#rgba-effects-mask) channel to use for Tornado.
+
 ### Radius
 
 <Property type="float" />
@@ -201,6 +249,90 @@ Determines the top height of the funnel.
 Determines the bottom lower height of the funnel.
 
 {/* Audio Link Section */}
+
+## Wind / Flag
+
+<Property type="toggle" />
+
+Enables an effect where it simulates its reaction to air and wind.
+
+### Mask Channel {/* #wind-mask-channel */}
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A', 'Vert Col R', 'Vert Col G', 'Vert Col B', 'Vert Col A']} />
+
+Sets the [RGBA Effects Mask](#rgba-effects-mask) channel to use for Wind.
+
+### Primary Wave
+
+#### Direction {/* #primary-direction */}
+
+<Property type="float4" />
+
+Sets the primary direction of the wave.
+
+#### Amplitude {/* #primary-amplitude */}
+
+<Property type="float" />
+
+Sets the amplitude of the wave.
+
+#### Speed {/* #primary-speed */}
+
+<Property type="float" />
+
+Sets how fast the wave simulates.
+
+#### Frequency {/* #primary-frequency */}
+
+<Property type="float" />
+
+Defines the frequency of the wind.
+
+### Detail Wave
+
+#### Direction {/* #detail-direction */}
+
+<Property type="float4" />
+
+Sets the detail direction of the wave.
+
+#### Amplitude {/* #detail-amplitude */}
+
+<Property type="float" />
+
+Sets the detailed amplitude of the wave.
+
+#### Speed {/* #detail-speed */}
+
+<Property type="float" />
+
+Sets how fast the wave simulates in the detail.
+
+#### Frequency {/* #detail-frequency */}
+
+<Property type="float" />
+
+Defines the detail frequency of the wind.
+
+### Turbulence
+
+#### Noise Channel
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A']} />
+
+Sets which channel from [RGBA Effects Mask](#rgba-effects-mask) to use as the noise.
+
+#### Noise Scale
+
+<Property type="float" />
+
+Sets the total scale of the noise.
+
+#### Noise SPeed
+
+<Property type="float" />
+
+Sets the total speed of the noise.
 
 ## Audio Link
 
