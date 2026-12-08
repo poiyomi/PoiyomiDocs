@@ -23,19 +23,11 @@ This dropdown replaces the [Rendering Preset](/general/render-preset.mdx) menu i
 Any Grab Pass material that has a Render Queue that is way too low (less than `3000`) will cause the Grab Pass to get run earlier than it should, breaking every subsequent use of the Grab Pass in of itself!
 :::
 
-## Mask Type
-
-<Property type="dropdown" options={['Texture', 'Vertex Color']} default="Texture" />
-
-If using Masking for Grab Pass effects, Texture will be used. Otherwise, this can be set to have the Masking be sample from your mesh's Vertex Colors.
-
 ## Masks {/* #masks-texture */}
 
-<Property type="texture" texture="data">
-[Mask Type](#mask-type) is set to `Texture`
-</Property>
+<Property type="texture" texture="data" />
 
-Sets the masks to use for Grab Pass.
+Sets the masks to use for Grab Pass. Expand the texture slot to see more options, including the option to use Vertex Colors.
 
 ## Refraction
 
@@ -47,7 +39,7 @@ Refraction is a special effect that makes the Grab Pass appear to be refracted b
 
 ### Refraction
 
-<Property type="range" min="0" max="3" default="1" />
+<Property type="range" min="0" max="3" default="1.33333" />
 
 How much refraction to add. This is equivalent to the [refractive index](https://en.wikipedia.org/wiki/Refractive_index) of the material. A value of 1.0 means no refraction. Some common physical values include:
 
@@ -115,21 +107,27 @@ How much blur to apply. The higher this value is, the blurrier the transparency 
 
 ### Blur Quality
 
-<Property type="int" min="1" max="20" />
+<Property type="int" min="1" max="20" default="10" />
 
 How many samples to draw for the blur. The higher this number, the more accurate the blur, but the more expensive it is to render. Good compromise values for quality are between 3 and 6, with higher values being more necessary for higher **Blur Distance**.
 
-### Blur Directions
+### Distance Scaling
 
-<Property type="int" min="1" max="10" />
+<Property type="float" min="0" max="1" />
 
-How many directions to sample for the blur. The higher this number, the more accurate the blur, but the more expensive it is to render. Good compromise values for quality are between 4 and 8, with higher values being more necessary for higher **Blur Distance**.
+Controls how much the Blur changes over distance.
 
 ### Use Smoothness
 
 <Property type="range" min="0" max="1" />
 
 Applies a Smoothness modifier to the Blur.
+
+### Fresnel Power
+
+<Property type="range" min="0" max="10" />
+
+Controls the distortion of the Blur.
 
 ### Center Importance
 
@@ -313,31 +311,31 @@ If enabled, inverts the value of the selected Mask above.
 
 ### Color
 
-<Property type="color" />
+<Property type="color" default="#FFFFFF" />
 
 Color used for multiplicative and additive brightness of the Grab Pass
 
 ### Multiplicative Brightness
 
-<Property type="float" />
+<Property type="float" default="1" />
 
 Controls the multiplication value of the Grab Pass Color.
 
 ### Additive Brightness
 
-<Property type="float" />
+<Property type="float" default="0" />
 
 Controls the additive of additional brightness of the Grab Pass Color.
 
 ### Saturation
 
-<Property type="range" min="-1" max="3" />
+<Property type="range" min="-1" max="3" default="1" />
 
 Sets the saturation of the Color.
 
 ### Vibrance
 
-<Property type="range" min="-1" max="1" />
+<Property type="range" min="-1" max="1" default="0" />
 
 Sets how vibrant the Color should appear.
 
@@ -410,6 +408,12 @@ If enabled, inverts the value of the selected Mask above.
 <Property type="range" min="0" max="1" />
 
 Scaler for the blend amount. The Grab Pass color is blended with the base color by this amount. If a blend map is used, this should generally be set to 1.0.
+
+### Use Material Alpha
+
+<Property type="toggle" default="On" />
+
+If enabled, will use the alpha from the Base Color of the material in [Colors & Normals](/color-and-normals/color-and-normals.mdx).
 
 ### Source/Destination Blend
 
