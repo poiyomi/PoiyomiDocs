@@ -1,0 +1,12 @@
+---
+sidebar_position: 10
+title: Outline Early
+description: The Outline Early Shader renders the Outline before rendering the main Mesh as opposed to normal Outline, which renders afterwards.
+keywords: [outlines, outline, early, outline early, poiyomi, shader]
+---
+
+The Outline Early Shader renders the Outline before rendering the main Mesh as opposed to normal Outline, which renders afterwards. This can be useful for certain situations where you want the Outline to be prioritized in the rendering pass.
+
+As Outline Early renders the Outline twice, it can have a slight performance impact.
+
+To use Outline Early, select the shader variant `.poiyomi/Poiyomi {Toon or Pro} Outline Early`. There are no additional configuration options available as the early outline pass is handled automatically by the shader.

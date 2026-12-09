@@ -1,0 +1,21 @@
+---
+sidebar_position: 11
+title: Self Grab
+description: Self Grab Pass Transparency takes a screenshot of the scene every frame to create special effects on itself.
+keywords: [self grab, self, grab, pass, grabpass, transparency, refraction, blur, poiyomi, shader]
+---
+
+Much like it's sister shader [Grab Pass](/extended-features/grabpass.mdx), the **Self Grab** shader is a special version of Grab Pass that creates an outlined offset around the mesh and uses itself as the Grab Pass. When this happens, all Grab Pass effects get rendered all over the model the material it's placed on. **Think of this as like [Outlines](/outlines/outlines.mdx) but instead, <u>the Outline itself IS the Grab Pass!</u>**
+
+{/* POIYOMI PRO LABEL */}
+<a target="_blank" href="https://www.patreon.com/poiyomi">
+<img src="/img/Poiyomi-Pro-Label.png" alt="Pro Feature" width="600px"/>
+</a>
+
+To use this special version of Grab Pass, set the shader variant `.poiyomi/Poiyomi Pro Self Grab`. All settings available will be the exact same as documented in [Grab Pass](/extended-features/self-grab.mdx), so make sure you read it.
+
+Keep in mind that the depth buffer may be needed on certain features in order to control the Outline'd Grab Pass effect on both the model and the surrounding environment.
+
+:::warning[Performance Warning]
+Because it's the same Grab Pass rendered on the outline, it is an expensive feature - it has to take a screenshot every frame. This will always cause some amount of performance hit, so use it judiciously!
+:::
