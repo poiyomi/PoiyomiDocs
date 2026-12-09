@@ -134,18 +134,3 @@ You can test how the Fallback Shader setting behaves in-game by toggling a setti
 
 To do this, open the Action Menu, go to `Tools -> Avatar` and toggle the `Fallback Shaders` to preview. Make sure to turn this off when you're done!
 :::
-
-## Render Queue
-
-<Property type="dropdown" options={['From Shader', 'Geometry', 'AlphaTest', 'Transparent']} />
-<Property type="int" />
-
-The Render Queue tells Unity to set the sorting behavior within the Rendering Pipeline, as Unity must sort and draw objects within the Scene so that it can be show to the Camera as requested by the Render Queue. This plays a vital part on how the shader is rendered in-game.
-
-:::danger
-**This setting is automatically set by the [Rendering Preset](/general/render-preset.mdx) and should not be touched!**
-
-Only modify this value if you *absolutely* know what you are doing.
-:::
-
-For more information on Render Queues and the Sorting Behaviors in the Built-in Rendering Pipeline, see the [Unity Documentation <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://docs.unity3d.com/Manual/built-in-rendering-order.html).

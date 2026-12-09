@@ -11,6 +11,7 @@ const TYPES: Record<string, { label: string; icon?: string }> = {
     float: { label: 'Float', icon: 'float' },
     range: { label: 'Range', icon: 'floatrange' },
     int: { label: 'Integer', icon: 'int' },
+    digit: { label: 'Integer', icon: 'float' },
     clamped: { label: 'Clamped Slider', icon: 'floatclamped' },
     float2: { label: 'Float2', icon: 'float2' },
     float3: { label: 'Float3', icon: 'float3' },

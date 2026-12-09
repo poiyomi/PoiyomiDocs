@@ -1,11 +1,11 @@
 ---
-sidebar_position: 2
-title: Rendering Preset
+sidebar_position: 1
+title: Rendering Preset & Queue
 description: Rendering options in Poiyomi Shaders, such as Opaque, Cutout, and various Transparent Presets.
-keywords: [render, rendering, preset, opaque, cutout, transparent, transclipping, fade, additive, soft, multiplicative, blending, poiyomi, shader]
+keywords: [render, queue, rendering, preset, opaque, cutout, transparent, transclipping, fade, additive, soft, multiplicative, blending, poiyomi, shader]
 ---
 
-At the top of the shader, there is a dropdown that may be labeled with something like `Opaque`, `Cutout`, `Transparent`, or something similar. It's located on the bottom-right from the Material Lock/Unlock button.
+At the top of the shader, there is a dropdown that may be labeled with something like `Opaque`, `Cutout`, `Transparent`, or something similar. It's located on the left-side opposite from the Material Lock/Unlock button.
 
 <Property type="dropdown" options={['Opaque', 'Cutout', 'TransClipping', 'Fade', 'Transparent', 'Additive', 'Soft Additive', 'Multiplicative', '2x Multiplicative']} default="Opaque" />
 
@@ -17,7 +17,22 @@ When you click on this, the dropdown will show the options that are documented o
 
 This setting is critical to determining how a material will render, and it's important to know what options are available. **This is always the most important step in your Avatar creation journey!**
 
+## Render Queue
+
+<Property type="dropdown" options={['From Shader', 'Geometry', 'AlphaTest', 'Transparent', 'Overlay']} />
+<Property type="digit" />
+
+The Render Queue tells Unity to set the sorting behavior within the Rendering Pipeline, as Unity must sort and draw objects within the Scene so that it can be show to the Camera as requested by the Render Queue. This plays a vital part on how the shader is rendered in-game.
+
+:::warning
+**This value is automatically set by the Rendering Preset!** Only modify this value if you *absolutely* know what you are doing.
+:::
+
+For more information on Render Queues and the Sorting Behaviors in the Built-in Rendering Pipeline, see the [Unity Documentation <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://docs.unity3d.com/Manual/built-in-rendering-order.html).
+
 ## Base Presets
+
+These are normal presets that will be the most common for objects that shall be rendered solid, have little to no transparency, and always write to the depth buffer. These will set a Render Queue of at least `2000`.
 
 ### Opaque
 
@@ -25,6 +40,8 @@ This setting is critical to determining how a material will render, and it's imp
 - ZWrite: `On`
 
 The default rendering mode in Unity, typically recommended for general usage. Commonly used for objects with no transparency at all, such as concrete, wood, solid plastic, human skin, etc.
+
+This Rendering Mode will be the most common choice among Avatars on the market.
 
 ### Cutout
 
@@ -34,13 +51,15 @@ The default rendering mode in Unity, typically recommended for general usage. Co
 
 Similar to Opaque, but allows a yes/no for whether a pixel should be rendered. This is suitable for objects with general transparency, like clothing with holes in it, hair using hair cards, etc.
 
-By default, cutout is binary: it either renders or it doesn't. You can use certain options to improve partially transparent areas and edges:
+By default, Cutout is binary: it either renders or it doesn't. You can use certain options to improve partially transparent areas and edges:
 
 - [Dithering](/color-and-normals/alpha-options.mdx#dithering) uses a technique that introduces noise in order to provide a perceptually smoother transition between two sharp differences in alpha.
-- [Alpha to Coverage](/color-and-normals/alpha-options.mdx#alpha-to-coverage) uses partial transparency values to provide variable transparency levels when the viewer is using Multi-Sampled Anti-Aliasing (MSAA). The number of transparency levels is equal to the MSAA level (x2, x4, x8, etc). VRChat allows users to select the number of MSAA levels they want to use through the in-game Graphics Settings, so it's best to make your material still look good even with no MSAA.
+- [Alpha to Coverage](/color-and-normals/alpha-options.mdx#alpha-to-coverage) uses partial transparency values to provide variable transparency levels when the viewer is using Multi-Sampled Anti-Aliasing (MSAA).
+
+The number of transparency levels is equal to the MSAA level (x2, x4, x8, etc). VRChat allows users to select the number of MSAA levels they want to use through the in-game Graphics Settings, so it's best to make your material still look good even with no MSAA.
 
 :::tip
-You can enable MSAA in your Unity project by going to `Edit > Project Settings > Quality` and find the **Anti Aliasing** options. Use a starting level of `MSAA x4` and feel free to adjust to see how they appear with different MSAA levels.
+You can enable MSAA in your Unity project by going to `Edit > Project Settings > Quality` and find the **Anti-Aliasing** options. Use a starting level of `MSAA x4` and feel free to adjust to see how they appear with different MSAA levels.
 
 Alternatively, [VRWorldToolkit](https://github.com/oneVR/VRWorldToolkit) can set up post-processing for you, which enables MSAA, even in avatar projects!
 :::

@@ -197,7 +197,8 @@ Anything between `<Property>` and `</Property>` is the condition for the propert
 | `toggles` | Vector Toggles | `options`: the buttons, like `{['Base', 'Red', 'Green', 'Blue']}`. Each one is labelled with the component it sets (X, Y, Z, W). |
 | `float` | Float | |
 | `range` | Range | `min`, `max` |
-| `int` | Integer | `min`, `max` (optional) |
+| `int` | Integer | `min`, `max` (optional). Shows the slider icon. |
+| `digit` | Integer | For integers typed in as a number instead of set with a slider, like the Render Queue. Shows the Float icon. |
 | `clamped` | Clamped Slider | `min`, `max` |
 | `float2`, `float3`, `float4` | Float2, Float3, Float4 | |
 | `vector2`, `vector3`, `vector4` | Vector2, Vector3, Vector4 | |
