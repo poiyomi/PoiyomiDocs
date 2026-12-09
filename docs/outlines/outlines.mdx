@@ -19,17 +19,7 @@ Outlines are known for it's distinctive "lines" traced around characters and obj
 
 *Example of the inverted hull Outline technique on two Material Spheres.*
 
-## Bake Outline UVs
-
-This button allows baking the Outlines to the UVs.
-
-## Outline Curvature Data
-
-<Property type="texture" texture="data" />
-
-When the Outline UVs are baked, the Curvature Map should be assigned to this slot.
-
-### RGBA Outline Mask
+## RGBA Outline Mask
 
 <Property type="texture" texture="data" />
 
@@ -44,6 +34,14 @@ Examples:
 This determines the Outline Width *per-vertex*, not per-pixel.
 :::
 
+## Smooth Thin Outlines
+
+<Property type="toggle" />
+
+Sets it so that Outlines thinner than a pixel are drawn one pixel wide and faded to their real width. This makes them fade out with distance instead of breaking into specks.
+
+This effect looks the smoothest with MSAA enabled in the game engine.
+
 ## Outline Size
 
 <Property type="float" />
@@ -51,7 +49,7 @@ This determines the Outline Width *per-vertex*, not per-pixel.
 Thickness of the Outline, in Unity base units (scaled down by 100).
 
 :::tip
-Animate this Float value if you're planning to create toggles for Outline visibility on this Material. Animating the [Section Header](/general/locking.mdx#section-header-checkboxes) will not work!
+Animate this Float value if you're planning on creating toggles for Outline visibility on this Material. Animating the [Section Header](/general/locking.mdx#section-header-checkboxes) will not work!
 :::
 
 ## Size Mask
@@ -66,11 +64,29 @@ Select which mask from [RGBA Outline Mask](#rgba-outline-mask) to use for the Ou
 
 Base Color of the Outline. Can be mixed in various ways depending on the [Mode](#mode) settings.
 
+## Color Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which mask from the [RGBA Outline Mask](#rgba-outline-mask) to use as the Color Mask.
+
+## Alpha Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which mask from the [RGBA Outline Mask](#rgba-outline-mask) to use as the Alpha Mask.
+
 ## Edge Fade
 
 <Property type="range" min="0" max="1" />
 
 Sets how much to fade the edges of the Outline color.
+
+## Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Sets which [Global Mask](/modifiers/global-masks.mdx) to use as the Outline Mask.
 
 ## Mode
 
@@ -127,6 +143,30 @@ How much to blend between the base color and the direct light color as the tint 
 
 Controls how gradually the outline changes between the lit and dark sides.
 
+## Size Follows Light
+
+<Property type="range" min="0" max="1">
+[Mode](#mode) is set to `Rim Light`
+</Property>
+
+How much the outline size thins out away from the light. At `0`, the size is even all around.
+
+## Light Side Thickness
+
+<Property type="float">
+[Mode](#mode) is set to `Rim Light`
+</Property>
+
+Adds thickness on the side facing the light. Uses the same units as the Outline Size.
+
+## Dark Side Thickness
+
+<Property type="float">
+[Mode](#mode) is set to `Rim Light`
+</Property>
+
+Adds thickness on the side facing away from the light. Uses the same units as the Outline Size.
+
 ## Directional Offset
 
 <Property type="vector2">
@@ -160,6 +200,12 @@ How much the [Outline Color](#color) should be blended with your Texture.
 <Property type="toggle" />
 
 Determines if you want the Outlines to blend in a way that is similar to Unity-Chan Toon Shader 2 (UTS2).
+
+## Texture Blend Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for the Outline Texture's blending.
 
 {/*-------- Emission Section --------*/}
 
@@ -232,6 +278,12 @@ Sets how much to blur the border of the Highlight.
 <Property type="toggle" />
 
 If enabled, will allow the Highlight to receive shadows.
+
+### Highlight Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for the Highlight mask.
 
 {/*-------- Color Adjust Section --------*/}
 
@@ -318,6 +370,12 @@ Adjusts the brightness value of the Outlines on top, without regard for it's Hue
 
 Lerps the brightness of the Outlines in regards to it's hue or tone.
 
+### Color Adjust Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for the Color Adjust.
+
 {/*-------- Distance Alpha Section --------*/}
 
 ## Distance Alpha
@@ -363,6 +421,12 @@ The distance (in meters) at which the [Min Distance Alpha](#min-distance-alpha) 
 
 The distance (in meters) at which the [Max Distance Alpha](#max-distance-alpha) multiplier will be applied.
 
+### Distance Fade Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for the Distance Fade.
+
 {/*-------- Fixed Size Over Distance Section --------*/}
 
 ## Fixed Size Over Distance
@@ -387,6 +451,12 @@ How far away from the model to use the fixed size outlines in Unity Base Units. 
 Keep your Max Distance value at a small number in order to ensure they scale correctly without blocking your Avatar's visibility when viewed at a far distance!
 :::
 
+### Fixed Size Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for the Fixed Size Over Distance.
+
 {/*-------- Lighting Section --------*/}
 
 ## Lighting
@@ -400,6 +470,12 @@ Enables lighting for the Outline. This darkens the outline color in shadowed are
 <Property type="range" min="0" max="1" />
 
 Shadow intensity of the Outlines.
+
+### Lighting Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for the Lighting.
 
 {/*-------- Vertex Color Section --------*/}
 
@@ -417,6 +493,18 @@ Use the vertex colors of the model, if they've been specially prepared. The (smo
 
 Choose which Color channel to use in your Mask for the Vertex Colors.
 
+### VC Mask Strength
+
+<Property type="range" min="0" max="1" />
+
+Sets how strong the mask should influence the VC Mask.
+
+### VC Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which channel to use as the VC Mask.
+
 {/*-------- Audio Link Section --------*/}
 
 ## Audio Link
@@ -427,6 +515,12 @@ The settings in this section will only be visible when [Audio Link](/audio-link/
 
 <ReactVideo src='/vid/outlines/outlineALtest4.mp4'/>
 <em>Demonstration of the Bass Band controlling the Outline Size, Emission, and Color via Audio Link. (Un-mute to hear sound)</em>
+
+### Audio Link Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for Audio Link.
 
 ### Size Band
 
@@ -482,6 +576,43 @@ How much to add to or subtract from the Highlight Emission Intensity with Audio.
 | --- | --- |
 | Min | Amount changed to Highlight Emission with No Audio in Highlight Emission Band |
 | Max | Amount changed to Highlight Emission with Max Audio in Highlight Emission Band |
+
+### UV Offset Band
+
+<Property type="dropdown" options={['Bass', 'Low Mid', 'High Mid', 'Treble', 'Volume']} />
+
+Which Band to use for offsetting the UV in the Outlines.
+
+### UV Offset Mod
+
+<Property type="float4" />
+
+How much to add to or subtract from the UV Offset with Audio.
+
+| Channel | Function |
+| --- | --- |
+| Xmin | Amount Added to X with no audio |
+| Ymin | Amount Added to Y with no audio |
+| Xmax | Amount Added to X with max audio |
+| Ymax | Amount Added to Y with max audio |
+
+### UV Chrono Band
+
+<Property type="dropdown" options={['Bass', 'Low Mid', 'High Mid', 'Treble', 'Volume']} />
+
+Which Band to use for the Outline Chronotensity.
+
+### UV Chrono Motion Type
+
+<Property type="dropdown" options={['Faster When Louder', 'Faster When Louder Smoothed', 'Back and Forth With Intensity', 'Back and Forth With Intensity Smoothed', 'Moves Only When Quiet', 'Moves Only When Quiet Smoothed', 'Reverses When Loud', 'Reverses When Loud Smoothed']} />
+
+Sets which Motion method the Chronotensity should react as.
+
+### UV Chrono Pan Speed
+
+<Property type="float2" />
+
+How much Panning to use for the Chronotensity.
 
 ### Color Override
 
@@ -607,7 +738,7 @@ Which channel to use from the [RGBA Outline Mask](#rgba-outline-mask) to control
 
 Controls the strength of the [Z Offset Mask](#z-offset-mask) used for the Outline Z Offset.
 
-#### Invert Mask Channel
+#### Invert Mask
 
 <Property type="toggle" />
 
