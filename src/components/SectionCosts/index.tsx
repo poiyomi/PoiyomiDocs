@@ -1,7 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import data from './data.json';
 
 type Section = {
@@ -95,7 +94,7 @@ function Segmented<T extends string>({ value, onChange, options, label }: { valu
     );
 }
 
-const ROW_GRID = 'grid grid-cols-[2rem_1fr_auto] items-center gap-x-3 @3xl:grid-cols-[2rem_17rem_1fr_7.5rem]';
+const ROW_GRID = 'grid grid-cols-[1fr_auto] items-center gap-x-3 @3xl:grid-cols-[17rem_1fr_7.5rem]';
 
 export default function SectionCosts() {
     const [group, setGroup] = useState<string>('All');
@@ -104,7 +103,6 @@ export default function SectionCosts() {
     const [query, setQuery] = useState('');
     const [hover, setHover] = useState<{ id: string; x: number; y: number; up: boolean } | null>(null);
     const wrap = useRef<HTMLDivElement>(null);
-    const thumbs = useBaseUrl('/img/general/performance/');
 
     const rows = useMemo(() => {
         const q = query.trim().toLowerCase();
@@ -175,7 +173,6 @@ export default function SectionCosts() {
 
             <div className="rounded-lg border border-emphasis-200 bg-surface p-2 @3xl:p-4">
                 <div className={clsx(ROW_GRID, 'hidden px-2 @3xl:grid')} aria-hidden="true">
-                    <div />
                     <div className="text-xs text-content-secondary">Section</div>
                     <div className="relative h-5 text-xs text-content-secondary">
                         {axis.ticks.map((t, i) => (
@@ -210,14 +207,6 @@ export default function SectionCosts() {
                                     hover?.id === s.id && 'bg-emphasis-100',
                                 )}
                             >
-                                <img
-                                    src={`${thumbs}${s.id}.webp`}
-                                    alt=""
-                                    width={32}
-                                    height={32}
-                                    loading="lazy"
-                                    className="size-8 rounded-full bg-emphasis-200"
-                                />
                                 <div className="min-w-0">
                                     <div className="truncate text-sm font-semibold">
                                         {s.doc ? (
@@ -230,7 +219,7 @@ export default function SectionCosts() {
                                     </div>
                                     {s.use !== 'Default settings' && <div className="text-xs leading-snug text-content-secondary">{s.use}</div>}
                                 </div>
-                                <div className="relative order-4 col-span-3 mt-1.5 h-4 @3xl:order-none @3xl:col-span-1 @3xl:mt-0">
+                                <div className="relative order-4 col-span-2 mt-1.5 h-4 @3xl:order-none @3xl:col-span-1 @3xl:mt-0">
                                     {axis.ticks.map((t) => (
                                         <span
                                             key={t}
@@ -262,14 +251,13 @@ export default function SectionCosts() {
             {hovered && hover && (
                 <div
                     role="tooltip"
-                    className="pointer-events-none absolute z-10 flex w-80 gap-3 rounded-md border border-emphasis-300 bg-page p-3 text-sm shadow-lg"
+                    className="pointer-events-none absolute z-10 flex w-64 gap-3 rounded-md border border-emphasis-300 bg-page p-3 text-sm shadow-lg"
                     style={{
-                        left: Math.max(0, Math.min(hover.x + 16, (wrap.current?.clientWidth ?? 640) - 328)),
+                        left: Math.max(0, Math.min(hover.x + 16, (wrap.current?.clientWidth ?? 640) - 264)),
                         top: hover.up ? hover.y - 14 : hover.y + 18,
                         transform: hover.up ? 'translateY(-100%)' : undefined,
                     }}
                 >
-                    <img src={`${thumbs}${hovered.id}.webp`} alt="" width={72} height={72} className="size-18 shrink-0 rounded-full bg-emphasis-200" />
                     <div className="min-w-0 flex-1">
                         <div className="font-semibold text-content">{hovered.label}</div>
                         <div className="mb-2 text-xs leading-snug text-content-secondary">{hovered.use}</div>
