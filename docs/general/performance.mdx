@@ -1,0 +1,37 @@
+---
+sidebar_position: 2.5
+title: Section Performance
+description: How much GPU time each section of Poiyomi Shaders adds to a locked material, measured against a plain base material.
+keywords: [performance, cost, gpu, frame time, optimization, optimize, sections, benchmark, locked, poiyomi, shader]
+hide_table_of_contents: true
+---
+import SectionCosts from '@site/src/components/SectionCosts';
+
+Every section you turn on adds work for the GPU. This page shows how much, so you can tell which sections are nearly free and which ones are worth a second thought before you stack them.
+
+Each bar is one section set up the way it is normally used, on a [locked](/general/locking.mdx) material. Its length is the extra GPU time compared to a base material that has only a main texture.
+
+<SectionCosts />
+
+## How to read it
+
+- **+50%** means the material took one and a half times as long to draw as the base material. The base is a new Poiyomi Pro material with a main texture and nothing else turned on.
+- Costs roughly add up. A material with three +20% sections draws in about 1.6 times the base time. Sections that share work, like the reflection sections, cost a little less together than their bars suggest.
+- The numbers are for the pixels the material covers. A +100% section on a small accessory matters far less than a +30% section on the body.
+- Sections with several slots (Decals, Matcaps, Emissions, Rim Lighting, Flipbooks, Backlight) are measured once. Each extra slot you turn on costs about the same again.
+- The Lighting Type bars compare each type to Flat, the default.
+- Hover a bar to see the added time and how many shader instructions the section added.
+
+How expensive a section is depends on how you set it up. A slider at zero or an empty texture slot often removes that part of the section when the material is locked, so your own material can be cheaper or more expensive than the bar shown here. The line under each name says what was set up.
+
+## How it was measured
+
+These are GPU timings of Poiyomi Pro 11.0.54 on an RTX 5090 in Direct3D 11. Each material was locked and drawn on a sphere filling a 2560×1440 view, four layers deep, lit by one directional light with shadows. The base material and every section were drawn in the same frames, around 160 times, and the bar is the median difference. The base material took 0.163 ms per frame.
+
+- The world has a reflection to sample and an AudioLink texture, but no Light Volumes and no LTCGI screens.
+- Normal Map 2, Detail Normals and Normal Correct were measured on Multilayer Math lighting, because Flat lighting never reads the normal.
+- Bent Normal Map was measured with Reflections & Specular on, since it only changes reflections and baked light.
+- Global Mask sections only cost something when another section reads the mask. They were measured with one reader, and the reader's own cost was taken out.
+- Depth FX and Depth Bulge were measured with nothing close behind the surface, which is the case for most of an avatar most of the time.
+
+Other GPUs give different absolute times, but which sections are heavy and which are light stays about the same.
