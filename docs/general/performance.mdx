@@ -9,7 +9,7 @@ import SectionCosts from '@site/src/components/SectionCosts';
 
 Every section you turn on adds work for the GPU. This page shows how much, so you can tell which sections are nearly free and which ones are worth a second thought before you stack them.
 
-Each bar is one section set up the way it is normally used, on a [locked](/general/locking.mdx) material. Its length is the extra GPU time compared to a base material that has only a main texture.
+Each bar is one section turned on and left at its default settings, on a [locked](/general/locking.mdx) material. Where the effect needs a texture to show anything, like a matcap or a decal, one was put in the slot. The bar's length is the extra GPU time compared to a base material that has only a main texture.
 
 <SectionCosts />
 
@@ -19,18 +19,20 @@ Each bar is one section set up the way it is normally used, on a [locked](/gener
 - Costs roughly add up. A material with three +20% sections draws in about 1.6 times the base time. Sections that share work, like the reflection sections, cost a little less together than their bars suggest.
 - The numbers are for the pixels the material covers. A +100% section on a small accessory matters far less than a +30% section on the body.
 - Sections with several slots (Decals, Matcaps, Emissions, Rim Lighting, Flipbooks, Backlight) are measured once. Each extra slot you turn on costs about the same again.
+- A line under a section's name says what it was given beyond its defaults.
 - The Lighting Type bars compare each type to Flat, the default.
 - Hover a bar to see the added time and how many shader instructions the section added.
 
-How expensive a section is depends on how you set it up. A slider at zero or an empty texture slot often removes that part of the section when the material is locked, so your own material can be cheaper or more expensive than the bar shown here. The line under each name says what was set up.
+These are the costs at default settings, and your own settings change them. Some sections do nothing until you change a setting, so they show up here as free: Dissolve, Emission, Post Processing, Color Adjust, RGBA Color Masking, UV Tile Discard, Squish and Vertex Colors are the main ones. Other sections get more expensive as you raise a quality or layer setting. Screen Space Ambient Occlusion goes from +140% at its default AO Quality to about +450% at the maximum.
 
 ## How it was measured
 
-These are GPU timings of Poiyomi Pro 11.0.54 on an RTX 5090 in Direct3D 11. Each material was locked and drawn on a sphere filling a 2560×1440 view, four layers deep, lit by one directional light with shadows. The base material and every section were drawn in the same frames, around 160 times, and the bar is the median difference. The base material took 0.163 ms per frame.
+These are GPU timings of Poiyomi Pro 11.0.54 on an RTX 5090 in Direct3D 11. Each material was locked and drawn on a sphere filling a 2560×1440 view, four layers deep, lit by one directional light with shadows. The base material and every section were drawn in the same frames, around 160 times, and the bar is the median difference. The base material took 0.162 ms per frame.
 
 - The world has a reflection to sample and an AudioLink texture, but no Light Volumes and no LTCGI screens.
 - Normal Map 2, Detail Normals and Normal Correct were measured on Multilayer Math lighting, because Flat lighting never reads the normal.
 - Bent Normal Map was measured with Reflections & Specular on, since it only changes reflections and baked light.
+- Distortion UV was measured with the main texture using the distorted UV, and Neutral Surface Emission with Emission on.
 - Global Mask sections only cost something when another section reads the mask. They were measured with one reader, and the reader's own cost was taken out.
 - Depth FX and Depth Bulge were measured with nothing close behind the surface, which is the case for most of an avatar most of the time.
 

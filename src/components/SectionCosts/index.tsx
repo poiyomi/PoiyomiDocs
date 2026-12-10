@@ -176,7 +176,7 @@ export default function SectionCosts() {
             <div className="rounded-lg border border-emphasis-200 bg-surface p-2 @3xl:p-4">
                 <div className={clsx(ROW_GRID, 'hidden px-2 @3xl:grid')} aria-hidden="true">
                     <div />
-                    <div className="text-xs text-content-secondary">Section and how it was set up</div>
+                    <div className="text-xs text-content-secondary">Section</div>
                     <div className="relative h-5 text-xs text-content-secondary">
                         {axis.ticks.map((t, i) => (
                             <span
@@ -228,7 +228,7 @@ export default function SectionCosts() {
                                             <span className="text-content">{s.label}</span>
                                         )}
                                     </div>
-                                    <div className="text-xs leading-snug text-content-secondary">{s.use}</div>
+                                    {s.use !== 'Default settings' && <div className="text-xs leading-snug text-content-secondary">{s.use}</div>}
                                 </div>
                                 <div className="relative order-4 col-span-3 mt-1.5 h-4 @3xl:order-none @3xl:col-span-1 @3xl:mt-0">
                                     {axis.ticks.map((t) => (
