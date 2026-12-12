@@ -44,16 +44,16 @@ Textures have specific naming calls when used: `t_$textureSet_Yourtexture(.$udim
 - `t_$textureSet_AmbientOcclusion(.$udim)`: Place in the [`AO`](/shading/light-data.mdx#ao-maps) texture slot in [Light Data](/shading/light-data.mdx). Make sure to **uncheck sRGB** in the texture import settings.
   - Three AO maps are encoded in the texture. This includes `Input AO`, `Mixed AO`, and `User3` for flexibility. `User3` is used for Customized AO mapping. Poiyomi Shaders supports exposing these maps through the sliders in their AO Slots.
 - `t_$textureSet_MetallicSmoothnessMaps(.$udim)`: Place in the [`Packed Maps`](/shading/reflections-and-specular.mdx#packed-maps) texture slot in [Reflections & Specular](/shading/reflections-and-specular.mdx). Make sure to **uncheck sRGB** in the texture import settings, and that all of your sliders are set to 1.0, which uses the map's value. Note that this uses `User0` and `User1` channels in Substance Painter for the Reflection and Specular masks respectively, which can be hand-authored to control the amount of reflection and specular.
-- `t_$textureSet_PBRMaps(.$udim)`: Place in the `Packed Maps` slot in PBR Shadows mode in the [main section](/shading/main.mdx). Make sure to **uncheck sRGB** in the texture import settings, and that all of your sliders are set to 1.0, which uses the map's value. Channels are packed as `R = Metallic`, `G = AO` and `A = Glossiness` to line up with PBR Shadows mode.
+- `t_$textureSet_PBRMaps(.$udim)`: Place in the `Packed Maps` slot in PBR Shadows mode in the [main section](/shading/main/main.mdx). Make sure to **uncheck sRGB** in the texture import settings, and that all of your sliders are set to 1.0, which uses the map's value. Channels are packed as `R = Metallic`, `G = AO` and `A = Glossiness` to line up with PBR Shadows mode.
 - `t_$textureSet_EmissionMap(.$udim)`: Place in the [`Emission Map`](/special-fx/emission.mdx#emission-map) texture slot in [`Emission`](/special-fx/emission.mdx).
 
 ### Usage Notes
 
-PBR textures look best when paired with realistic lighting. To take best advantage of this, good [Shading](/shading/main.mdx) settings are recommended. Some good starting points include:
+PBR textures look best when paired with realistic lighting. To take best advantage of this, good [Shading](/shading/main/main.mdx) settings are recommended. Some good starting points include:
 
-- [Realistic](/shading/main.mdx#realistic) shading
-- [Multilayer Math](/shading/main.mdx#multilayer-math) shading, using only the first layer with a Border between `0.4` and `0.7` and a Blur of `0.4-0.6`
-- [Wrapped](/shading/main.mdx#wrapped) shading with a wrap of around `1.0` and a normalization of around `0.5`
+- [Realistic](/shading/main/realistic.mdx) shading
+- [Multilayer](/shading/main/multilayer.mdx) shading, using only the first layer with a Border between `0.4` and `0.7` and a Blur of `0.4-0.6`
+- [Wrapped](/shading/main/wrapped.mdx) shading with a wrap of around `1.0` and a normalization of around `0.5`
 
 Matcaps are not recommended, as they don't respond to the lighting environment the way metallics and specular do.
 
