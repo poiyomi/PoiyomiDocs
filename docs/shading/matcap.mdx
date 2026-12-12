@@ -19,7 +19,7 @@ There are a total of 4 Matcap sections (0, 1, 2, 3) available to you, each being
 
 ## UV Mode
 
-<Property type="dropdown" options={['UTS Style', 'Top Pinch', 'Double Sided', 'Gradient']} default="Top Pinch" />
+<Property type="dropdown" options={['UTS Style', 'Top Pinch', 'Double Sided', 'Gradient', 'Upright', 'Object Up']} default="Top Pinch" />
   
 Defines how to apply the UV to the normals of the model.
 
@@ -42,6 +42,14 @@ Allows you to configure a radial gradient to be used as your matcap texture. Cli
 :::tip[For Iridescence Users]
 `Gradient` replicates the effect used in the old Iridescence feature in older versions of Poiyomi Shaders.
 :::
+
+### Upright
+
+Keeps the Matcap level with the world.
+
+### Object Up
+
+Makes the Matcap follow the object's vertical direction.
 
 ## Color
 
