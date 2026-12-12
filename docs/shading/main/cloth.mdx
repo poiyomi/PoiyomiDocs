@@ -1,0 +1,78 @@
+---
+sidebar_position: 8
+title: Cloth
+description: Cloth
+keywords: [poiyomi, shader]
+---
+
+Cloth shading is a physically-based lighting model that draws from the Cloth shading model used in [Google's Filament engine](https://google.github.io/filament/Materials.html#materialmodels/clothmodel). It uses a packed mask to determine physically-based components of the lighting.
+
+:::info[Cloth PBR is Built-In]
+Cloth shading has Reflections & Specular already built-in. Therefore, it's <u>not necessary</u> to use both Cloth shading and [Reflections & Specular](/shading/reflections-and-specular.mdx) at the same time!
+:::
+
+## Shadow Tint
+
+<Property type="color" default="#FFFFFF" />
+
+Shadow Tint will tint the shadow map with a specific color, useful for creating a specific stylized shading effect. This color will be mixed with the Ambient Color (if enabled) to produce the final shading.
+
+## MultScatter Cloth DFG
+
+<Property type="texture" texture="color" default="dfg-multiscatter-cloth.exr" />
+
+This is a built-in data texture that contains a pre-baked lookup table for the cloth model. It cannot be modified.
+
+## Maps
+
+<Property type="texture" texture="data" />
+
+The map texture defines multiple settings of the Cloth lighting across different parts of the material. These maps are *packed* into a single texture, which increases performance and reduces memory usage.
+
+This texture can be exported from programs like Adobe Substance Painter as a pre-packed map, or packed using the inline packing tool included with the Poiyomi Shaders package.
+
+### Metallic Map
+
+The metallic map defines where the material should be metallic, and where it should be non-metallic (dielectric). This should generally be black or white, with few situations requiring in-between values.
+
+### Cloth Mask
+
+The cloth mask defines where there should be standard specular and diffuse lighting, and where the cloth model should be rendered. This should generally be black or white, with white representing the cloth model, and black representing the standard specular and diffuse lighting.
+
+### Reflectance
+
+The reflectance mask defines the reflectivity of the model. Reflectivity is a physically-based-shading parameter that determines how much reflection a non-metallic surface will have. This can often be left white, but can be used to create a more realistic look.
+
+### Smoothness
+
+The Smoothness map defines where the material should be smoother, and where it should be rougher. This value can vary smoothly between `0.0` and `1.0` according to variations and different parts of a material.
+
+## Clothmask Lerp
+
+<Property type="toggle" />
+
+Clothmask Lerp defines whether the cloth mask should lerp (linearally interpolate) between the cloth shading and realistic shading. This should generally be left off.
+
+## Metallic
+
+<Property type="range" min="0" max="1" />
+
+How metallic the material should be. Metallic materials are usually used for (as would be expected) metals. The defining feature of metallic surfaces is that reflections are tinted with the color of the material. For non-metallic materials, the reflections are not tinted.
+
+This value is multiplied with the value of the Metallic Map. If no metallic map is defined, this setting is used directly.
+
+## Reflectance
+
+<Property type="range" min="0.35" max="1"/>
+
+Reflectivity is a physically-based-shading parameter that determines how much reflection a non-metallic surface will have. This heavily influences the look of the cloth shading, and will vary heavily according to different types of cloth.
+
+## Smoothness
+
+<Property type="range" min="0" max="1" />
+
+How smooth the material should be. Smoothness is a value that controls how diffuse, or blurred, highlights and reflections are. A value of `0.0` means that the material is completely diffuse, meaning reflections will be highly blurred, and specular reflections will be large and not very bright. A value of `1.0` means that the material is completely smooth, and will have very small and concentrated specular.
+
+Smoothness is the opposite of Roughness, and they can be converted by inverting the value - `0.2` roughness is `1.0 - 0.2` = `0.8` smoothness, and `0.7` smoothness would be `1.0 - 0.7` = `0.3` roughness.
+
+This value is multiplied with the value of the Smoothness Map. If no smoothness map is defined, this setting is used directly.

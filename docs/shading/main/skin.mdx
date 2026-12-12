@@ -1,0 +1,66 @@
+---
+sidebar_position: 4
+title: Skin
+description: Skin
+keywords: [poiyomi, shader]
+---
+
+Skin lighting is a semi-realistic lighting method that uses a Lookup table (LUT) to determine the lighting level. An example LUT (`SkinLUT.png`) is included in the shader package. The [details of this method](https://www.slideshare.net/leegoonz/penner-preintegrated-skin-rendering-siggraph-2011-advances-in-realtime-rendering-course) are more technical, but using skin lighting is simple. 
+
+Skin lighting is useful for achieving a realistic human skin lighting effect.
+
+:::note
+This lighting mode works best with a [Thickness Map](#thickness-map) set.
+:::
+
+<ReactVideo src='/vid/shading/Shading_Skin.mp4'/>
+
+*Demonstration of Skin Shading and how a Thickness Map is used with it.*
+
+### Shadow Tint
+
+<Property type="color" default="#FFFFFF" />
+
+Shadow Tint will tint the shadow with a specific color, useful for creating a specific stylized shading effect. This color will be mixed with the Ambient Color (if enabled) to produce the final shading.
+
+### LUT
+
+<Property type="texture" texture="color" default="SkinLUT.png" />
+
+The LUT is used to determine the lighting ramp at various scales. This texture consists of a series of RGB values, with the horizontal axis representing the light level, and the vertical axis representing the thickness of the skin.
+
+### Scale
+
+<Property type="range" min="0" max="1" default="1" />
+
+Scales the Subsurface Scattering (SSS) effect. A value of `0.0` will disable the SSS effect, and a value of `1.0` will apply the SSS effect at full strength.
+
+### Thickness Map
+
+<Property type="texture" texture="data" />
+
+Specifies a texture map to use for the skin thickness.
+
+### Thickness Power
+
+<Property type="range" min="0" max="3" default="1" />
+
+Modifies the amount of influence the Thickness Map has on the LUT.
+
+### Bump Blur
+
+<Property type="range" min="0" max="1" default="0.7" />
+
+Sets how much to blur the Bumps from the Thickness Map.
+
+### Shadow Strength
+
+<Property type="range" min="0" max="1" default="1" />
+
+Determines how strong of a shadow is applied. A value of `0.0` will not apply any shadow, and a value of `1.0` will apply a full shadow.
+
+### Ignore Indirect Shadow Color
+
+<Property type="range" min="0" max="1" default="1" />
+
+Determines whether or not to incorporate the full ambient color into the lighting calculation. A value of `0.0` will fully tint the shadow with the ambient color, and a value of `1.0` will ignore it.

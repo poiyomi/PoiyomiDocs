@@ -1,0 +1,22 @@
+---
+sidebar_position: 6
+title: Flat
+description: Flat
+keywords: [poiyomi, shader]
+---
+
+Flat Lighting is a toon lighting mode that uniformly lights the model at the same level. The direct and indirect lighting data is used to calculate an average across the entire model. It does not incorporate the model normals, or any normal maps, to determine lighting.
+
+Flat Light is useful for creating models that are highly robust to local lighting, but sacrifices detail.
+
+<a target="_blank" href="/img/shading/Shading_Flat.png">
+<img src="/img/shading/Shading_Flat.png" alt="Poiyomi Flat Shading"/>
+</a>
+
+*Flat Shading. Completely life-less.*
+
+## Force Ramped Lightmap
+
+<Property type="toggle" />
+
+Forces a ramped lightmap to be used with Flat shading.

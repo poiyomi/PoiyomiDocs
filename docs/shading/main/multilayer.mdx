@@ -1,0 +1,306 @@
+---
+sidebar_position: 2
+title: Multilayer
+description: Multilayer
+keywords: [shading, shadows, diffuse, lighting, math gradient, multilayer math, multilayer, toon, poiyomi, shader]
+---
+
+Multilayer is a Toon Lighting method that uses mathematically defined gradients to determine the lighting level. These gradients can be edited using the defined settings, and set using colors or textures. Multilayer shares the same behavior as [Lil Toon](https://github.com/lilxyzw/lilToon)'s primary shading feature, known as `Shadows`.
+
+Multilayer shading is useful for creating robust toon shading that performs well in most lighting conditions. On a basic level, Multilayer has three shadow layers, and a border. Not all layers need to be used, nor the border... as the visibility of those shadow layers are controlled by the Shadow Layer's Color Alpha.
+
+<ReactVideo src='/vid/shading/Shading_MultilayerMath.mp4'/>
+
+*Demonstration of Multilayer Shading with the Shadow Layers.*
+
+## Shadow Layers {/* #shadow-layers */}
+
+## Layer 1 {/* #layer1 */}
+
+### Color Tex {/* #layer1-color-tex */}
+
+<Property type="texture" texture="color" />
+
+The Shadow Color texture, if defined, sets the base color of the shadow in different parts of the model. Will be tinted by the Shadow color.
+
+### Color {/* #layer1-color */}
+
+<Property type="color" default="#D1C2D9" />
+
+Defines the basic shadow color for the Multilayer Math shading model. This color must have a non-zero alpha value to take effect.
+
+### Border {/* #layer1-border */}
+
+<Property type="range" min="0" max="1" default="0.5" />
+
+Defines the position on the lightmap of the border between the shadow color and light. In other words, this sets where the edge of the shadow is.
+
+### Blur {/* #layer1-blur */}
+
+<Property type="range" min="0" max="1" default="0.1" />
+
+Defines how much to blur the shadow out from the border position. A value of `0.0` will not blur the shadow, and a value of `1.0` will blur the shadow to the edge of the lightmap.
+
+### Receive Shadow {/* #layer1-receive-shadow */}
+
+<Property type="range" min="0" max="1" default="0" />
+
+How much this shadow layer should receive shadows.
+
+### Normal Blend {/* #layer1-normal-blend */}
+
+<Property type="range" min="0" max="1" default="1" />
+
+Sets how much to blend this Shadow Layer with the Normals.
+
+## Layer 2 {/* #layer2 */}
+
+### Color Tex {/* #layer2-color-tex */}
+
+<Property type="texture" texture="color" />
+
+The Shadow Color texture, if defined, sets the base color of the shadow in different parts of the model. Will be tinted by the Shadow color.
+
+### Color {/* #layer2-color */}
+
+<Property type="color" default="#ADA8C9" />
+
+Defines the basic shadow color for the Multilayer Math shading model. This color must have a non-zero alpha value to take effect.
+
+### Border {/* #layer2-border */}
+
+<Property type="range" min="0" max="1" default="0.15" />
+
+Defines the position on the lightmap of the border between the shadow color and light. In other words, this sets where the edge of the shadow is.
+
+### Blur {/* #layer2-blur */}
+
+<Property type="range" min="0" max="1" default="0.1" />
+
+Defines how much to blur the shadow out from the border position. A value of `0.0` will not blur the shadow, and a value of `1.0` will blur the shadow to the edge of the lightmap.
+
+### Receive Shadow {/* #layer2-receive-shadow */}
+
+<Property type="range" min="0" max="1" default="0" />
+
+How much this shadow layer should receive shadows.
+
+### Normal Blend {/* #layer2-normal-blend */}
+
+<Property type="range" min="0" max="1" default="1" />
+
+Sets how much to blend this Shadow Layer with the Normals.
+
+## Layer 3 {/* #layer3 */}
+
+### Color Tex {/* #layer3-color-tex */}
+
+<Property type="texture" texture="color" />
+
+The Shadow Color texture, if defined, sets the base color of the shadow in different parts of the model. Will be tinted by the Shadow color.
+
+### Color {/* #layer3-color */}
+
+<Property type="color" default="#000000" />
+
+Defines the basic shadow color for the Multilayer Math shading model. This color must have a non-zero alpha value to take effect.
+
+### Border {/* #layer3-border */}
+
+<Property type="range" min="0" max="1" default="0.25" />
+
+Defines the position on the lightmap of the border between the shadow color and light. In other words, this sets where the edge of the shadow is.
+
+### Blur {/* #layer3-blur */}
+
+<Property type="range" min="0" max="1" default="0.1" />
+
+Defines how much to blur the shadow out from the border position. A value of `0.0` will not blur the shadow, and a value of `1.0` will blur the shadow to the edge of the lightmap.
+
+### Receive Shadow {/* #layer3-receive-shadow */}
+
+<Property type="range" min="0" max="1" default="0" />
+
+How much this shadow layer should receive shadows.
+
+### Normal Blend {/* #layer3-normal-blend */}
+
+<Property type="range" min="0" max="1" default="1" />
+
+Sets how much to blend this Shadow Layer with the Normals.
+
+## Border {/* #border */}
+
+### Border Color {/* #border-color */}
+
+<Property type="color" default="#FF1900" />
+
+The Border Color defines the color of a border, which is an extra color applied to the edge of the main shadow. This color must have a non-zero alpha value to take effect.
+
+### Border Range {/* #border-range */}
+
+<Property type="range" min="0" max="1" default="0.08" />
+
+How far off of the border the border color is applied. A value of `0.0` will apply the border color to the edge of the shadow, and a value of `1.0` will apply the border color to the dark edge of the lightmap.
+
+## Shadow Strength {/* #shadow-strength */}
+
+<Property type="range" min="0" max="1" default="1" />
+
+Determines how strong of a shadow is applied. A value of `0.0` will not apply any shadow, and a value of `1.0` will apply a full shadow.
+
+## Ignore Indirect Shadow Color {/* #ignore-indirect-shadow-color */}
+
+<Property type="range" min="0" max="1" default="1" />
+
+Determines whether or not to incorporate the full ambient color into the lighting calculation. A value of `0.0` will fully tint the shadow with the ambient color, and a value of `1.0` will ignore it.
+
+## Shadow Map {/* #shadow-map */}
+
+### Map Type {/* #shadow-map-type */}
+
+<Property type="dropdown" options={['Strength', 'Flat']} />
+
+Choice of what Shadow Map type should be used. `Strength` will go by the strength values determined by the map, while `Flat` will enable customized sliders to determine the appearance.
+
+### Color Tex {/* #shadow-map-color-tex */}
+
+<Property type="texture" texture="color" />
+
+Texture Slot that determines the Shadow Map.
+
+### Border {/* #shadow-map-border */}
+
+<Property type="range" min="-2" max="2" default="1">
+Map Type is set to `Flat`
+</Property>
+
+Border intensity of the shadow map.
+
+### Blur {/* #shadow-map-blur */}
+
+<Property type="range" min="0.001" max="2" default="1">
+Map Type is set to `Flat`
+</Property>
+
+How much to blur the border of the shadow map.
+
+## Shadow Border Map {/* #shadow-map-border-map */}
+
+<Property type="toggle" />
+
+Enables the Shadow Border Map feature, allowing control over AO-style Shadow boundaries on Multilayer Math.
+
+### AO Map {/* #shadow-map-ao-map */}
+
+<Property type="texture" texture="data" />
+
+Defines the AO (Ambient Occlusion) texture to use in Multilayer Math.
+
+### Border Map LOD {/* #shadow-map-border-map-lod */}
+
+<Property type="range" min="0" max="1" />
+
+Amount of Level of Detail to use for the Border Map.
+
+### Ignore Border Properties {/* #shadow-map-ignore-border-properties */}
+
+<Property type="toggle" />
+
+If enabled, ignores the properties set in Border.
+
+### 1st Min {/* #shadow-map-1st-min */}
+
+<Property type="range" min="0" max="1" />
+
+Minimum amount from the Shadow Border to apply to Layer 1.
+
+### 1st Max {/* #shadow-map-1st-max */}
+
+<Property type="range" min="0" max="1" />
+
+Maximum amount from the Shadow Border to apply to Layer 1.
+
+### 2nd Min {/* #shadow-map-2nd-min */}
+
+<Property type="range" min="0" max="1" />
+
+Minimum amount from the Shadow Border to apply to Layer 2.
+
+### 2nd Max {/* #shadow-map-2nd-max */}
+
+<Property type="range" min="0" max="1" />
+
+Maximum amount from the Shadow Border to apply to Layer 2.
+
+### 3rd Min {/* #shadow-map-3rd-min */}
+
+<Property type="range" min="0" max="1" />
+
+Minimum amount from the Shadow Border to apply to Layer 3.
+
+### 3rd Max {/* #shadow-map-3rd-max */}
+
+<Property type="range" min="0" max="1" />
+
+Maximum amount from the Shadow Border to apply to Layer 3.
+
+## Shadow Pattern {/* #shadow-pattern */}
+
+<Property type="toggle" />
+
+Enables customization of the shadow patterns produced by Multilayer, configurable below.
+
+### Line Sets {/* #shadow-pattern-line-sets */}
+
+### Lines to Dots {/* #shadow-pattern-lines-to-dots */}
+
+### Range {/* #shadow-pattern-range */}
+
+### Density {/* #shadow-pattern-density */}
+
+### Angle {/* #shadow-pattern-angle */}
+
+### Build Up {/* #shadow-pattern-build-up */}
+
+### Wobble {/* #shadow-pattern-wobble */}
+
+### Mapping {/* #shadow-pattern-mapping */}
+
+### Uniform UVs {/* #shadow-pattern-uniform-uvs */}
+
+### Turn With Light {/* #shadow-pattern-turn-with-light */}
+
+### Global Mask {/* #shadow-pattern-global-mask */}
+
+## Advanced {/* #advanced */}
+
+### Blur Map {/* #blur-map */}
+
+<Property type="texture" texture="data" />
+
+Texture Slot to define the Blur Map of Multilayer.
+
+### Non Linear Lightmap {/* #non-linear-lightmap */}
+
+<Property type="toggle" />
+
+If enabled, changes the shadow gradient direction to be non-linear.
+
+### Base Color Blend {/* #base-color-blend */}
+
+<Property type="range" min="0" max="1" default="0" />
+
+How much to blend the shadow gradients to the Base Color.
+
+### Env Strength on Shadow Color {/* #env-strength-on-shadow-color */}
+
+<Property type="range" min="0" max="1" default="0" />
+
+Determines how strong the environmental influences the shadow color.
+
+### Force Shadow on Back Face {/* #force-shadow-on-back-face */}
+
+<Property type="range" min="0" max="1" default="0" />
+
+This will force rendering the shadow on the back face, provided that Culling is off.

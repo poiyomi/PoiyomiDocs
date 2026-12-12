@@ -1,0 +1,96 @@
+---
+sidebar_position: 0
+title: Shadows
+description: The Shadows section determines the primary base shading of the Material, controlling how the Material reflects light diffuse and how it is affected by other lighting.
+keywords: [shading, shadows, diffuse, lighting, base, style, stylized, base pass, add pass, texture ramp, math gradient, multilayer math, wrapped, skin, shademap, flat, realistic, cloth, toon, poiyomi, shader]
+toc_max_heading_level: 3
+---
+
+The **Shadows** section defines the base shading of the material. It controls how the material reflects light diffuse and how it is affected by other lighting. Options in the [Light Data](/shading/light-data.mdx) section heavily affect how the overall shading is performed.
+
+This section configures the primary shading style to use on the material, as this section controls how stylized shadows are performed on the mesh.
+
+<a>
+<img src="/img/shading/Shading_All.png" alt="Various Shading Styles on multiple Material Spheres."/>
+</a>
+
+*Various Shading Styles applied on these multiple Material Spheres.*
+
+:::tip[Some Terminology To Know]
+We use some terminology often interchangeably on the documentation...
+- **Lighting** and **Shading** are both talking about how the material is affected by light. Both control how **Shadows** appear on the mesh when lighting is occluded.
+- **Ramp** and **Gradient** are both terms for a 1-dimensional function, using one input and producing one output.
+:::
+
+## Lighting Type
+
+<Property type="dropdown" options={['TextureRamp', 'Multilayer', 'Wrapped', 'Skin', 'ShadeMap', 'Flat', 'Realistic', 'Cloth', 'SDF', 'PBR']} default="Flat" />
+
+Lighting mode to use. Each of these models uses the same lighting data in different ways to produce different lighting effects.
+
+:::info
+Many sets of properties will be exposed dependent of which Lighting Type you choose. **Please refer to their Documentation Pages for extended information:**
+- [Texture Ramp](/shading/main/texture-ramp.mdx)
+- [Multilayer](/shading/main/multilayer.mdx)
+- [Wrapped](/shading/main/wrapped.mdx)
+- [Skin](/shading/main/skin.mdx)
+- [Shade Map](/shading/main/shademap.mdx)
+- [Flat](/shading/main/flat.mdx)
+- [Realistic](/shading/main/realistic.mdx)
+- [Cloth](/shading/main/cloth.mdx)
+- [SDF](/shading/main/signed-distance-field.mdx)
+- [PBR](/shading/main/pbr.mdx)
+:::
+
+## Add Pass (Point & Spot Lights)
+
+These options affect how shading is performed in the Add pass. This pass is used for realtime lights like Point, Spot, and Directional lights.
+
+### Lighting Type {/* #add-pass-lighting-type */}
+
+<Property type="dropdown" options={['Toon', 'Realistic', 'Same as Base Pass']} default="Same as Base Pass" />
+
+Which lighting model to use for the Add pass.
+
+### Toon
+
+Toon add pass lighting behaves somewhat like the Multilayer Math lighting mode. It uses gradient settings to determine the start and end points of the added lighting. This is the most common Add Pass to use for Toon-based shading.
+
+<details>
+<summary><b>Toon Options (Add Pass)</b></summary>
+
+#### Gradient Start
+
+<Property type="range" min="0" max="1" default="0" />
+
+Start point of the ramp gradient. Any lighting below this point will be set to maximum lighting.
+
+#### Gradient End
+
+<Property type="range" min="0" max="1" default="0.5" />
+
+End point of the ramp gradient. Any lighting above this point will be set to minimum lighting.
+
+</details>
+
+### Realistic
+
+Realistic add pass lighting uses a physically-based lighting model to determine the added lighting. It is appropriate for most non-heavily-styled models.
+
+### Same as Base Pass
+
+Makes the Add Pass Lighting match close to your [Lighting Type (Base Pass)](#lighting-type) settings. Be aware that the results of using this option will vary.
+
+## Global Masks
+
+### LightMap to Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+If set, will send the Lighting data to a [Global Mask](/modifiers/global-masks.mdx) of your choice as a mask. This will make the data written to the Global Mask appear based on it's illumination from the environment.
+
+### Inversed LightMap to Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+If set, will send inverted Lighting data to a [Global Mask](/modifiers/global-masks.mdx) of your choice as a mask. This is similar to the above option, but it will invert the data instead.

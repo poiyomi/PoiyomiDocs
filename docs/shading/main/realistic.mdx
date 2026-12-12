@@ -1,0 +1,26 @@
+---
+sidebar_position: 7
+title: Realistic
+description: Realistic
+keywords: [poiyomi, shader]
+---
+
+Realistic lighting is a physically-based lighting model that behaves similar to the lighting found in the Unity Standard shader. It's useful for creating models that are realistic and perform well in many lighting conditions.
+
+<a target="_blank" href="/img/shading/Shading_Realistic.png">
+<img src="/img/shading/Shading_Realistic.png" alt="Poiyomi Realistic Shading"/>
+</a>
+
+*Realistic Shading.*
+
+## Shadow Tint
+
+<Property type="color" default="#FFFFFF" />
+
+Shadow Tint will tint the shadow map with a specific color, useful for creating a specific stylized shading effect. This color will be mixed with the Ambient Color (if enabled) to produce the final shading.
+
+## Shadow Strength
+
+<Property type="range" min="0" max="1" default="1" />
+
+Determines how strong of a shadow is applied. A value of `0.0` will not apply any shadow, and a value of `1.0` will apply a full shadow.

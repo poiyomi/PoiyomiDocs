@@ -1,0 +1,64 @@
+---
+sidebar_position: 3
+title: Wrapped
+description: Wrapped
+keywords: [poiyomi, shader]
+---
+
+Wrapped lighting is a semi-realistic lighting method that uses a mathematical gradient to determine the lighting level, like Multilayer Math. However, it wraps the gradient around the edges of the material. This creates a softer, more realistic lighting effect. Wrapped lighting is useful for creating flexible, realistic lighting that performs well in most lighting conditions.
+
+For technical details of this method, see Jordan Stevens' [Lighting Models In Unity](https://www.jordanstevenstechart.com/lighting-models) (*Half-Lambert (Diffuse Wrap)* section), Stephen Hill's [Righting Wrap](https://blog.selfshadow.com/2011/12/31/righting-wrap-part-1/), or Steve McAuley's [Energy-Conserving Wrapped Diffuse](https://web.archive.org/web/20210228210901/http://blog.stevemcauley.com/2011/12/03/energy-conserving-wrapped-diffuse/).
+
+<ReactVideo src='/vid/shading/Shading_Wrapped.mp4'/>
+
+*Demonstration of Wrapped Shading and the various adjustments.*
+
+## Shadow Tint
+
+<Property type="color" default="#FFFFFF" />
+
+Shadow Tint will tint the shadow map with a specific color, useful for creating a specific stylized shading effect. This color will be mixed with the Ambient Color (if enabled) to produce the final shading.
+
+## LightSide Color
+
+<Property type="color" default="#FFFFFF" />
+
+LightSide Color will tint the color of the side in Lighting.
+
+## Wrap
+
+<Property type="range" min="0" max="2" default="0" />
+
+Determines how much to wrap the gradient around the edges of the model. A value of `0.0` will not wrap the gradient at all, producing a realistic, more aggressive shadow edge. Increase this value to wrap the gradient more significantly, producing a softer, more stylized shadow edge. At a value of `2.0` the gradient will produce an almost flat lit effect.
+
+## Normalization
+
+<Property type="range" min="0" max="1" default="0" />
+
+Normalization is a value that determines how much to darken the wrapped gradient. This is usually kept at `0.5`, but can be adjusted (especially on the fly) to dynamically adjust the model's light level.
+
+How much this value applies depends on the Wrap value. At a Wrap of `0.0`, Normalization will have no effect at all. At increasing Wrap values, Normalization will have an increasingly important effect.
+
+## Gradient Start
+
+<Property type="range" min="0" max="1" default="0" />
+
+Gradient Start controls the start point of the lightmap gradient that the wrap is applied to. Generally, this value is kept between `0.0 - 0.2`, with higher values resulting in more bright areas on the model.
+
+## Gradient End
+
+<Property type="range" min="0" max="1" default="0.5" />
+
+Gradient End controls the end point of the lightmap gradient that the wrap is applied to. Generally, this value is kept between `0.5 - 1.0`, with higher values resulting in less dark areas on the model. A wider range between the Gradient Start and Gradient End will result in a softer gradient, while a narrower range will result in a sharper gradient.
+
+## Shadow Strength
+
+<Property type="range" min="0" max="1" default="1" />
+
+Determines how strong of a shadow is applied. A value of `0.0` will not apply any shadow, and a value of `1.0` will apply a full shadow.
+
+## Ignore Indirect Shadow Color
+
+<Property type="range" min="0" max="1" default="1" />
+
+Determines whether or not to incorporate the full ambient color into the lighting calculation. A value of `0.0` will fully tint the shadow with the ambient color, and a value of `1.0` will ignore it.

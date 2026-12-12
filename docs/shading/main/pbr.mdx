@@ -1,0 +1,284 @@
+---
+sidebar_position: 10
+title: PBR
+description: PBR
+keywords: [poiyomi, shader]
+---
+
+PBR (Physically-Based Rendering) implements the rendering technique that achieves a more lifelike appearance on the material. In this mode, the calibrated Bidrectional Reflectance Distribution Function (BRDF) is enforced.
+
+## Packed Maps
+
+<Property type="texture" texture="data" />
+
+The map texture defines multiple settings of the PBR across different parts of the material. These maps are *packed* into a single texture, which increases performance and reduces memory usage.
+
+## Metallic {/* #metallic */}
+
+<Property type="range" min="0" max="1" />
+
+How metallic the material should be. Metallic materials are usually used for (as would be expected) metals. The defining feature of metallic surfaces is that reflections are tinted with the color of the material. For non-metallic materials, the reflections are not tinted.
+
+This value is multiplied with the value of the Metallic Map. If no metallic map is defined, this setting is used directly.
+
+This setting is equivalent to the `Metallic` setting in the Unity Standard shader.
+
+## Smoothness {/* #smoothness */}
+
+<Property type="range" min="0" max="1" />
+
+How smooth the material should be. Smoothness is a value that controls how diffuse, or blurred, highlights and reflections are. A value of `0.0` means that the material is completely diffuse, meaning reflections will be highly blurred, and specular reflections will be large and not very bright. A value of `1.0` means that the material is completely smooth, and will have very small and concentrated specular.
+
+Smoothness is the opposite of Roughness, and they can be converted by inverting the value - `0.2` roughness is `1.0 - 0.2` = `0.8` smoothness, and `0.7` smoothness would be `1.0 - 0.7` = `0.3` roughness.
+
+This value is multiplied with the value of the Smoothness Map. If no smoothness map is defined, this setting is used directly.
+
+This setting is equivalent to the `Smoothness` setting in the Unity Standard shader.
+
+## Dielectric Reflectance
+
+<Property type="range" min="0" max="1" />
+
+Sets the intensity of the reflection of light.
+
+## Retroreflection
+
+<Property type="toggle" default="Off" />
+
+When enabled, PBR will send highlights and reflections back toward the light, emulating a realistic reflective surface.
+
+## Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Sets the Global Mask to use for the Retroreflection.
+
+## Occlusion Strength
+
+<Property type="range" min="0" max="1" />
+
+Sets the strength and intensity of the PBR occlusion.
+
+## Multi-Bounce Occlusion
+
+<Property type="toggle" default="Off" />
+
+Lets bright colors keep more light in more occluded areas, similar to lights bouncing inside real creases.
+
+## Global Mask
+
+### Metallic {/* #metallic-global-mask */}
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Sets a [Global Mask](/modifiers/global-masks.mdx) to use as the Metallic map instead.
+
+### Occlusion
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Sets a [Global Mask](/modifiers/global-masks.mdx) to use as the Occlusion map instead.
+
+### Smoothness {/* #smoothness-global-mask */}
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Sets a [Global Mask](/modifiers/global-masks.mdx) to use as the Smoothness map instead.
+
+## Clear Coat
+
+### Strength {/* #strength-clear-coat */}
+
+<Property type="range" min="0" max="1" />
+
+Sets the strength of the Clear Coating effect on the PBR.
+
+### Smoothness {/* #smoothness-clear-coat */}
+
+<Property type="range" min="0" max="1" />
+
+Sets the overall smoothness of the Clear Coating effect. This property can only be interacted when the Clear Coat Strength is greater than 0.
+
+## Anisotropy
+
+### Strength {/* #strength-anisotropy */}
+
+<Property type="range" min="-1" max="1" />
+
+Stretches highlights and reflections along the surface as brushed metal. Negative values stretch them the other way.
+
+### Rotation
+
+<Property type="range" min="0" max="360" />
+
+Turns the stretch direction at the intention angle, starting along the texture's U-axis. This property can only be interacted when the Anisotropy strength is greater or less than 0.
+
+## Sheen
+
+### Strength {/* #strength-sheen */}
+
+<Property type="range" min="0" max="1" />
+
+Adds a soft glow at glancing angles, like velvet. Takes its share of light from the base surface.
+
+### Color
+
+<Property type="color" default="FFFFFF" />
+
+Sets a custom color for the sheen. This property can only be interacted when the Sheen strength is greater than 0.
+
+### Smoothness {/* #smoothness-sheen */}
+
+<Property type="range" min="0" max="1" />
+
+Sets the smoothness of the sheen. Higher values keep the glow closer to the edges. This property can only be interacted when the Sheen strength is greater than 0.
+
+## Subsurface Wrap
+
+### Strength {/* #strength-subsurface-wrap */}
+
+<Property type="range" min="0" max="1" />
+
+Lets direct light reach past the shadow edge and softens shadows there as light does after scattering under skin or fur. The total amount of light stay the same.
+
+### Reach per Channel
+
+<Property type="color" default="FF734C" />
+
+Sets a color defining how far each color channel wraps relative to Strength. Skin scatters red farthest.
+
+## Glints
+
+<Property type="toggle" />
+
+Enables Metallic-style Glitter onto the material, creating a sandblasted-like painted metallic style.
+
+### UV
+
+<Property type="dropdown" options={['UV0', 'UV1', 'UV2', 'UV3']} />
+
+Configures which UV to use for the Glints.
+
+### Mask Channel
+
+<Property type="dropdown" options={['R', 'G', 'B', 'A', 'White']} />
+
+Chose which Packed Map channel to use for the Glints. If set to `White`, it will affect everything.
+
+### Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Sets which [Global Mask](/modifiers/global-masks.mdx) to use as the mask for Glints.
+
+### Flake Color
+
+<Property type="color" />
+
+Sets the color of the flakes.
+
+### Use Base Reflectance
+
+<Property type="range" min="0" max="1" />
+
+Sets how much to use the basis Reflectance from the PBR.
+
+### Color Variation
+
+<Property type="range" min="0" max="1" />
+
+Sets how much colors should be allowed in the flakes shown.
+
+### Smoothness {/* #smoothness-glints */}
+
+<Property type="range" min="0" max="1" />
+
+Sets the overall smoothness of the flakes.
+
+### Density
+
+<Property type="float" default="2000" />
+
+Configures the overall amount of flakes to show.
+
+### Flake Roughness
+
+<Property type="range" min="0.002" max="0.2" />
+
+Sets the overall Roughness of each flake.
+
+### Flake Size
+
+<Property type="range" min="0" max="1" />
+
+Sets the overall basis size of each flake.
+
+### VR Eye Blend
+
+<Property type="range" min="0" max="1" />
+
+Sets the overall blending of the flakes to each eye in VR.
+
+### Ambient Sparkle
+
+<Property type="range" min="0" max="2" />
+
+Sets how much ambience that sparkles on each glint.
+
+### Vertex Light Sparkles
+
+<Property type="toggle" />
+
+Uses the Vertex pass for each light sparkle.
+
+## Specular Anti-Aliasing
+
+<Property type="toggle" />
+
+Enables the ability to use Anti-Aliasing pass on the speculars. Recommended to be enabled by default.
+
+### Variance
+
+<Property type="range" min="0" max="1" />
+
+How much variance to use for Anti-Aliasing.
+
+### Threshold
+
+<Property type="range" min="0" max="1" />
+
+Threshold to use for the Anti-Aliasing.
+
+## Probe Fallback
+
+### Fallback
+
+<Property type="dropdown" options={['Off', 'Ambient', 'Cubemap']} />
+
+Sets what reflections show when the world has no reflection probe or one that is black.
+
+`Ambient` reads the world's light probes in the reflected direction, while `Cubemap` uses a custom cubemap texture as the fallback.
+
+### Cubemap
+
+<Property type="texture" texture="cubemap">
+[Fallback](#fallback) is set to `Cubemap`
+</Property>
+
+Cubemap texture used for the fallback.
+
+### Intensity
+
+<Property type="float" default="1">
+[Fallback](#fallback) is set to `Cubemap`
+</Property>
+
+Sets the default intensity for the fallback cubemap.
+
+### Match Lighting
+
+<Property type="toggle" default="On">
+[Fallback](#fallback) is set to `Cubemap`
+</Property>
+
+Scales the cubemap by the light around the avatar, the ambient and realtime lights, so it follows the world's brightness and color. Doesn't glow in dark worlds.

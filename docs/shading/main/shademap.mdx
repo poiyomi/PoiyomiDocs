@@ -1,0 +1,88 @@
+---
+sidebar_position: 5
+title: ShadeMap
+description: ShadeMap
+keywords: [poiyomi, shader]
+---
+
+ShadeMap lighting uses textures to determine the lighting level. Options are available for using specific ShadeMap images, or to use the base color map as the ShadeMap, with a specific ShadeColor tint added.
+
+ShadeMap lighting is useful for creating highly stylized lighting effects. [It's similar to UnityChan Toon Shader 2's](https://github.com/unity3d-jp/UnityChanToonShaderVer2_Project/blob/release/legacy/2.1/Documentation%7E/UTS2_Manual_en.md#2-basic-three-colors-and-control-maps-setups-menu) three-color shading system.
+
+For a basic ShadeMap shading setup, you can enable *Use BaseMap as 1st ShadeMap* and *Use BaseMap as 2nd ShadeMap*, set the *1st ShadeColor* and *2nd ShadeColor* to a lighter and darker tone respectively, and set the BaseColor Step and ShadeColor Step to a larger (`0.4 - 0.6`) and smaller (`0.1 - 0.3`), respectively.
+
+<ReactVideo src='/vid/shading/Shading_ShadeMap.mp4'/>
+
+*Demonstration of ShadeMap and it's properties.*
+
+## 1st ShadeColor
+
+<Property type="color" default="#FFFFFF" />
+
+Primary tint applied to the 1st ShadeMap. If ShadeMap texture is defined, this color will be mixed with the ShadeMap texture. If not, it should generally be set lighter than the 2nd ShadeColor.
+
+## 1st ShadeMap
+
+<Property type="texture" texture="color" />
+
+Shading map used for the 1st ShadeColor. If this is not defined, the 1st ShadeColor alone will be used. Shading maps define what the shadow should look like in this area.
+
+## Use BaseMap as 1st ShadeMap
+
+<Property type="toggle" />
+
+Whether to use the BaseColor map as the 1st ShadeMap. With no 1st ShadeMap defined, this should generally be enabled.
+
+## 2nd ShadeColor
+
+<Property type="color" default="#FFFFFF" />
+
+Primary tint applied to the 1st ShadeMap. If ShadeMap texture is defined, this color will be mixed with the ShadeMap texture. If not, it should generally be set lighter than the 2nd ShadeColor.
+
+## 2nd ShadeMap
+
+<Property type="texture" texture="color" />
+
+Shading map used for the 1st ShadeColor. If this is not defined, the 1st ShadeColor alone will be used.
+
+## Use BaseMap as 2nd ShadeMap
+
+<Property type="toggle" />
+
+Whether to use the BaseColor map as the 2nd ShadeMap. With no 2nd ShadeMap defined, this should generally be enabled.
+
+## BaseColor_Step
+
+<Property type="range" min="0.01" max="1" default="0.5" />
+
+Defines where the edge should lie between the base lit color and the 1st shadow. A value of `0.0` will result in a completely lit area, and a value of `1.0` will result in a completely shadowed area.
+
+## Base/Shade_Feather
+
+<Property type="range" min="0.0001" max="1" default="0.0001" />
+
+How much to feather the edge of the base color and shading. A value of `0.0` will result in a sharp edge, and a value of `1.0` will result in a very smooth edge.
+
+## ShadeColor_Step
+
+<Property type="range" min="0" max="1" default="0" />
+
+Defines where the edge should lie between the 1st shadow and the 2nd shadow. A value of `0.0` will result in no 2nd shadow, and a value of `1.0` will make the 2nd shadow dominate the overall shadow. This value is dependent on the BaseColor_Step value.
+
+## 1st/2nd_Shades_Feather
+
+<Property type="range" min="0.0001" max="1" default="0.0001" />
+
+How much to feather the edge of the 1st shadow and the 2nd shadow. A value of `0.0` will result in a sharp edge, and a value of `1.0` will result in a very smooth edge.
+
+## Blend Mode
+
+<Property type="dropdown" options={['Replace', 'Multiply']} />
+
+Defines how the shadow should blend with the base color. Replace will replace the base color with the shadow, creating a more straightforward effect. Multiply will multiply the base color with the shadow, creating a more stylized effect.
+
+## Shadow Strength
+
+<Property type="range" min="0" max="1" default="1" />
+
+How much to apply the shadow. A value of `0.0` will not apply any shadow, and a value of `1.0` will apply the shadow fully.
