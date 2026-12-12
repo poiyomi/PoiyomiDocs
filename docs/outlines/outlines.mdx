@@ -457,6 +457,38 @@ Keep your Max Distance value at a small number in order to ensure they scale cor
 
 Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for the Fixed Size Over Distance.
 
+{/*-------- Line Boil Section --------*/}
+
+## Line Boil
+
+<Property type="toggle" />
+
+Enables Line Boil, which continuously redraws the outline with a slightly different thickness every few seconds like a hand-drawn animation.
+
+### Redraws Per Second
+
+<Property type="range" min="1" max="24" default="8" />
+
+Sets how many redraws occurs (in seconds) in a continuous duration.
+
+### Width Variation
+
+<Property type="range" min="0" max="1" default="0.3" />
+
+Sets the variation of outline widths that will be used with the Line Boil.
+
+### Wobble Size
+
+<Property type="range" min="0.005" max="0.5" />
+
+Configures how large each boiled wobble will look like.
+
+### Line Boil Mask
+
+<Property type="dropdown" options={['Off', 'R', 'G', 'B', 'A']} />
+
+Sets which [RGBA Outline Mask](#rgba-outline-mask) to use for the Line Boil.
+
 {/*-------- Lighting Section --------*/}
 
 ## Lighting
@@ -613,6 +645,14 @@ Sets which Motion method the Chronotensity should react as.
 <Property type="float2" />
 
 How much Panning to use for the Chronotensity.
+
+### Line Boil Redraw Band
+
+<Property type="dropdown" options={['Bass', 'Low Mid', 'High Mid', 'Treble', 'Volume']} />
+
+If [Line Boil](#line-boil) is enabled, setting this to a Band will make the Line Boil get redrawn with the music instead of at a steady pace. The Outline holds still when there's no music.
+
+Use [Redraws Per Second](#redraws-per-second) to set what the pace will be at full volume.
 
 ### Color Override
 
