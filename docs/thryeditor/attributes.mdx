@@ -409,11 +409,17 @@ Choosing "Everything" is normalized to exactly the bits the enum defines rather 
   - `[Helpbox(messageType, minLines)]`
   - `[Helpbox(messageType, minLines, iconType)]`
 
-A boxed message with an icon, using the property's display name as the text. The box grows to fit the wrapped text.
+A boxed message with an icon, using the property's display name as the text. The box grows to fit the wrapped text. If the property carries an `onClick` option, clicking the box runs it. 
 
-**Icon (Third Argument):** 0 default help, 1 Help, 2 Warning, 3 Danger, 4 Pass, 5 Fail. An unknown index falls back to 0. **Second Argument** sets a minimum height in lines. If the property carries an `onClick` option, clicking the box runs it.
+- **First Argument `messageType`** is stored but never read while drawing, so it does not change the appearance today. You can leave this set to `1`.
+- **Second Argument `minLines`** sets a minimum height in lines.
+- **Third Argument `iconType`:** `0` Default Help, `1` Help, `2` Warning, `3` Danger, `4` Pass, `5` Fail. An unknown index falls back to `0`.
 
-The first argument is stored but never read while drawing, so it does not change the appearance today.
+:::warning
+In recent versions, Helpboxes are now correctly sized to fit wrapped text. Therefore, it is best to leave `minLines` set to `1`.
+
+Using a large number for `minLines` will make the UI have too much white space, which won't look good.
+:::
 
 *Example:*
 ```hlsl
