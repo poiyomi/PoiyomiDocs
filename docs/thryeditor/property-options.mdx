@@ -19,7 +19,7 @@ _ToonRamp ("Lighting Ramp--{texture:{width:512,height:4},force_texture_options:t
 
 | Option | Value | Works On | What it Does | Example |
 | :--- | :--- | :--- | :--- | :--- |
-| `tooltip` | text | Properties, Headers | Text shown when hovering the label or header title. | `{tooltip:Left edge is darkest}` |
+| `tooltip` | text | Properties, Headers | Text shown when hovering the label or header title. Surround text body with `''` in place of quotation marks if doing full sentences. | `{tooltip:Left edge is darkest}` |
 | `condition_show` | [Condition](#conditions) | Properties, Headers | Hides the property or the whole section while the condition is false. | `{condition_show:_GlitterMode==0}` |
 | `condition_showS` | [Condition](#conditions) | Properties, Headers | Same as `condition_show`. Older name, still supported. | `{condition_showS:(_LightingMode==0)}` |
 | `condition_enable` | [Condition](#conditions) | Properties, Headers | Greys out the property or the section header while the condition is false. | `{condition_enable:_PoiPBRSheen>0}` |
@@ -31,8 +31,8 @@ _ToonRamp ("Lighting Ramp--{texture:{width:512,height:4},force_texture_options:t
 | `default_expand` | `true/false` (default `false`) | Headers with `persistent_expand:false` | Starts the section opened. | `{persistent_expand:false,default_expand:true}` |
 | `button_help` | [Button](#button) | Headers, Enum Dropdowns | Adds a help icon that runs the button's action. On an enum (`Enum`, `KeywordEnum`, `ThryWideEnum`) the icon sits after the dropdown, and `values` can give each choice its own link. | `{button_help:{hover:Documentation,action:{type:URL,data:https://www.poiyomi.com/shading/main}}}` |
 | `button_video` | [Button](#button) | Headers | Adds a video icon. Clicking it plays the video at `action.data` in an editor window titled with `text`. | `{button_video:{text:Video Tutorial,action:{type:URL,data:https://example.com/tutorial.mp4},hover:Watch Video}}` |
-| `button_author` | [Button](#button) | Headers | Adds an author icon that runs the button's action. | `{button_author:{action:{type:URL,data:https://github.com/pimaker},hover:GitHub}}` |
-| `onClick` | [Action](#actions) | `[Helpbox]`, `[ThryHeader]`, `[ThryRichLabel]`, `[ThryDescription]` | Runs the action when the text is clicked. | `{onClick:{type:URL,data:https://github.com/pimaker/ltcgi}}` |
+| `button_author` | [Button](#button) | Headers | Adds an author icon that runs the button's action. | `{button_author:{action:{type:URL,data:https://github.com/poiyomi},hover:GitHub}}` |
+| `onClick` | [Action](#actions) | `[Helpbox]`, `[ThryHeader]`, `[ThryRichLabel]`, `[ThryDescription]` | Runs the action when the text is clicked. | `{onClick:{type:URL,data:https://github.com/poiyomi/PoiyomiToonShader}}` |
 | `on_value_actions` | list of [Value actions](#value-actions) | Properties | Runs actions when the property is set to a given value. Enums with value actions always show as a dropdown, never as a row of buttons. | `{on_value_actions:[{value:1,actions:[{type:SET_PROPERTY,data:_AlphaToCoverage=1}]}]}` |
 | `on_value` | text | Properties | Short text form of `on_value_actions`. See [Value Actions](#value-actions). | `{on_value:0=>_ZWrite=1;1=>_ZWrite=0}` |
 | `actions` | list of [Actions](#actions) | `shader_on_swap_to` Only | Runs once when a material is switched to this shader. | `[HideInInspector] shader_on_swap_to ("--{actions:[{type:SET_PROPERTY,data:render_queue=3000}]}", Float) = 0` |
