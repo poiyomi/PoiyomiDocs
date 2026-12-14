@@ -671,7 +671,7 @@
    "vinstr": 0,
    "depth_us": 0.0,
    "n": 157,
-   "doc": "/special-fx/stats-overlay"
+   "doc": "/special-fx/text"
   },
   {
    "id": "TextFPS",
@@ -686,7 +686,7 @@
    "vinstr": 0,
    "depth_us": 0.0,
    "n": 152,
-   "doc": "/special-fx/stats-overlay"
+   "doc": "/special-fx/text"
   },
   {
    "id": "TextPosition",
@@ -701,7 +701,7 @@
    "vinstr": 0,
    "depth_us": 0.0,
    "n": 152,
-   "doc": "/special-fx/stats-overlay"
+   "doc": "/special-fx/text"
   },
   {
    "id": "TextInstanceTime",
@@ -716,7 +716,7 @@
    "vinstr": 0,
    "depth_us": 0.0,
    "n": 156,
-   "doc": "/special-fx/stats-overlay"
+   "doc": "/special-fx/text"
   },
   {
    "id": "TextUTCTime",
@@ -731,7 +731,7 @@
    "vinstr": 0,
    "depth_us": 0.0,
    "n": 155,
-   "doc": "/special-fx/stats-overlay"
+   "doc": "/special-fx/text"
   },
   {
    "id": "TextNumeric",
@@ -746,7 +746,7 @@
    "vinstr": 0,
    "depth_us": 0.0,
    "n": 158,
-   "doc": "/special-fx/stats-overlay"
+   "doc": "/special-fx/text"
   },
   {
    "id": "FXProximityColor",

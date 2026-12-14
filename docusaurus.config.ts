@@ -174,6 +174,11 @@ const config: Config = {
             // Changed Thry Editor Overview
             to: '/thryeditor/',
             from: '/thryeditor/enduser',
+          },
+          {
+            // Stats Overlay became Text in 11.0. The shader's Tutorial button still opens the old link.
+            to: '/special-fx/text',
+            from: '/special-fx/stats-overlay',
           }
           // Redirect from multiple old paths to the new path
           // {

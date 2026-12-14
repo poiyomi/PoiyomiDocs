@@ -1,0 +1,217 @@
+---
+sidebar_position: 10
+title: Text
+description: Text draws words, numbers and stats on a material. With Live Text and the Poi Live Text app you can type on your avatar in VRChat over OSC, show chatbox apps there and display system stats such as CPU and GPU use.
+keywords: [text, live text, poi live text, osc, chatbox, chat bubble, system stats, cpu, gpu, fps, clock, stats overlay, special fx, poiyomi, shader]
+---
+
+The Text section draws text on a material: words you type, or values such as the viewer's FPS, a clock or a number. It used to be called Stats Overlay.
+
+**Live Text** is typed text that can change while you wear the avatar. Every letter is an avatar parameter, so an app can send new text over OSC and the people around you see it. **Poi Live Text** is the free app for that. You type in it, and it can also show the text of chatbox apps you already use and live values such as CPU and GPU use, the time or the song you are playing.
+
+<img src="/img/special-fx/live-text-app.png" alt="The Poi Live Text app, with the letters on the avatar at the top, the message box and the live value buttons." width="420px"/>
+
+## Set Up Live Text in Unity
+
+Live Text needs Poiyomi Pro 11.0.52 or newer, and a VRChat avatar that has an FX controller and an Expression Parameters asset.
+
+1. Put the material on a mesh of your avatar. In the material, open **Special FX**, turn on **Text** and then **Custom Text**.
+2. Pick a **Font**. Live Text gives every letter the same width, so fixed-width fonts look best. `T_HomeVideo_FONT` comes with the shader, and **New Font** makes one from any font on your computer (set **Letter Widths** to Fixed).
+3. Turn on **Live Text**.
+4. Type into the **Text** box. This is the text the avatar starts with, and it sets how much room there is: each line holds as many letters as you typed on it, spaces included. For two lines of 16 letters, type two lines of 16 characters. The limit is 4 lines and 128 letters in total.
+5. Place the text with **Position**, **Rotation** and **Scale** under Positioning.
+6. Under the Live Text toggle, a line of text says how many synced bits the letters will use and how many your avatar has free. Pick a **Sync** option (see [Sync Speed and Parameter Cost](#sync-speed-and-parameter-cost)) and press **Set Up Anims**.
+7. Upload the avatar.
+
+**Set Up Anims** writes to the avatar's FX controller and Expression Parameters. It adds one parameter per letter (`PoiText0`, `PoiText1` and so on), `PoiTextLine0` and up with the number of letters on each line, `PoiTextShown`, which is on while there is text, and the layers that put the letters on the material. It also marks the letters as animated, so the material can be locked as usual.
+
+The box left of the button holds the parameter name. Change it before setting up if `PoiText` is taken, for example when a second material on the same avatar also uses Live Text.
+
+When you change the text, its line lengths or the Sync option later, an **Update Anims** button shows up. Press it and upload again. **Remove Anims** takes everything back out of the avatar.
+
+### Chat Bubble
+
+For a speech bubble that is ready to use, select your avatar and choose **GameObject > Poiyomi > Chat Bubble**. This adds a bubble under the head bone with its own Live Text material. Move and resize it, then press **Set Up Anims** in its material's Text section. The bubble turns to whoever looks at it, pops up while there is text and hides when the text is empty. You don't see it in first person, so check it in a mirror.
+
+## Install the App
+
+Download Poi Live Text from its [releases page <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://github.com/poiyomi/PoiLiveText/releases). The **OSC App** button next to Set Up Anims opens the same page. It runs on Windows and Linux and has no installer.
+
+- **Windows:** unzip it and run `PoiLiveText.exe`.
+- **Linux:** extract it and run `./PoiLiveText`.
+
+## Use the App
+
+1. In VRChat, turn on OSC: open the radial menu, then **Options > OSC > Enabled**.
+2. Switch to the avatar you set up.
+3. Start Poi Live Text. It finds VRChat by itself and reads the parameter name and the letters per line from the avatar. The top of the window then says **Connected to VRChat**, followed by something like `PoiText, 2 lines of 16 letters`.
+4. Type in the message box. Shift+Enter starts a new line.
+
+The grid at the top shows what is on the avatar right now. With **Show it while I type** on, the avatar follows every keystroke. With it off, the text is sent when you press **Show** or Enter. **Clear** empties the avatar.
+
+A message that doesn't fit is shown in pages that switch every 4 seconds. Settings can change the time per page or cut the message off instead. Lines are centered unless you turn that off in Settings.
+
+**Save** keeps a message in the list at the bottom, where **Show** sends it again. **Take turns** cycles through the saved messages. **Also send it to the VRChat chatbox** puts your message in the chatbox as well.
+
+## Show System Stats
+
+A message can hold live values. A live value is a tag in curly braces, and the app replaces it with the current value each time it sends the text. The buttons under **Insert a live value** add a tag where the cursor is, so you don't have to type them.
+
+For an avatar with two lines of 16 letters, this message:
+
+```
+CPU {cpu}%
+GPU {gpu}% {gputemp}°
+```
+
+shows up on the avatar as:
+
+```
+CPU 37%
+GPU 82% 64°
+```
+
+The numbers refresh once a second. More lines work the same way, for example `RAM {ramgb} GB` or `VRAM {vram}%`. All the tags are listed under [Live Values](#live-values).
+
+- Leave room for the longest value, such as 100 for `{cpu}`. A line that grows past the avatar's line wraps, and the message turns into pages.
+- `{gpu}`, `{gputemp}`, `{vram}` and `{vramgb}` need an NVIDIA graphics card. On Linux they also work with AMD cards. A value the app can't read shows as `--`.
+- Other players get the numbers as fast as the avatar syncs its letters. For stats that should look live to them, keep the text short or pick a faster Sync option.
+
+## Chatbox Apps
+
+Apps that write to the VRChat chatbox can show their text on your avatar too. They send to VRChat on port 9000. Poi Live Text listens on port 9020, puts the text on the avatar and passes everything on to VRChat.
+
+1. Keep Poi Live Text open. On its **Chatbox apps** tab, **Listen for chatbox apps** is on by default.
+2. In the other app's OSC settings, change the port it sends to from 9000 to 9020. Leave the address at 127.0.0.1.
+3. When the app sends a chatbox message, it appears on your avatar and next to **Last received** on the tab.
+
+The text still shows in the VRChat chatbox. Turn off **Keep showing their text in the VRChat chatbox** if you only want it on the avatar. Anything else the app sends, such as avatar parameters, reaches VRChat untouched.
+
+Text from an app stays on the avatar for 30 seconds after the app last sent it, like the chatbox. After that your own message comes back. Sending your own message brings it back right away.
+
+## Sync Speed and Parameter Cost
+
+You see your own text change right away. Other players get it through synced avatar parameters, and an avatar has 256 bits of those. One letter is 8 bits, so 32 letters that each sync on their own need 257 bits, more than the whole budget.
+
+The **Sync** option avoids that by sending the text a few letters at a time through a small set of synced parameters. Fewer letters at a time costs fewer bits and takes longer to reach other players. For a text of 32 letters:
+
+| Sync | Synced bits | Other players see a change within about |
+| :--- | :--- | :--- |
+| Every letter | 257, which doesn't fit | Right away |
+| 16 letters at a time | 131 | 1.1 s |
+| 8 letters at a time | 68 | 2.2 s |
+| 4 letters at a time (default) | 37 | 4.5 s |
+| 2 letters at a time | 22 | 9 s |
+| 1 letter at a time | 15 | 17.9 s |
+
+The line above the Sync dropdown shows these numbers for your own text. The times are for a text that fills every letter. Only the letters in use are sent, so a short message arrives sooner. Other players see a new text once all of it has arrived, so they never see half of one.
+
+A text with no more letters than the Sync option sends at a time syncs every letter on its own, at 8 bits per letter plus 1.
+
+## Live Values
+
+| Tag | Shows |
+| :--- | :--- |
+| `{time}` | The time, like `1:37 PM`. Settings has a 24-hour option. |
+| `{date}` | Today's date, like `Dec 2`. |
+| `{countdown}` | The time left until the time or date set in Settings. |
+| `{timer}` | The app's timer, which you start and reset under the buttons. |
+| `{session}` | How long the app has been open. |
+| `{song}` `{artist}` `{player}` | The song your media player is playing, who it is by, and which app is playing it. Empty while nothing is playing. |
+| `{cpu}` | Processor use, from 0 to 100. |
+| `{ram}` `{ramgb}` | Memory use in percent and in GB. |
+| `{gpu}` | Graphics card use, from 0 to 100. |
+| `{gputemp}` | The graphics card's temperature in Celsius. |
+| `{vram}` `{vramgb}` | Graphics card memory use in percent and in GB. |
+| `{window}` | The title of the window in front, up to 40 characters. |
+| `{world}` `{players}` | The VRChat world you are in, and how many players are in your instance, you included. |
+| `{bpm}` | Your heart rate. Settings picks the source: a Pulsoid token, or an OSC parameter that another app sends. |
+| `{osc:Name}` | The last value VRChat or another app sent for the avatar parameter `Name`. |
+| `{weather}` `{temp}` | The weather and temperature in the city set in Settings, from open-meteo.com. |
+
+The buttons add the unit for you: the CPU button inserts `{cpu}%` and the GPU temp button inserts `{gputemp}°`.
+
+If you are writing your own app, the app's [README <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://github.com/poiyomi/PoiLiveText#for-app-developers) describes the parameters to send.
+
+## Common Problems
+
+**The app says "Looking for VRChat".** VRChat isn't running or OSC is off. Turn it on in the radial menu under **Options > OSC**.
+
+**The app says "This avatar has no Live Text".** The avatar you are wearing was uploaded without the Live Text parameters. Press **Set Up Anims** in Unity and upload it again. If you did that and the message stays, VRChat may still be using the avatar's old parameter list: choose **Options > OSC > Reset Config** in the radial menu, then switch to another avatar and back.
+
+**Set Up Anims says the letters need more synced bits than the avatar has free.** Pick a Sync option that sends fewer letters at a time, shorten the text, or free up parameters on the avatar.
+
+**Set Up Anims says the avatar already has a parameter with that name.** Type another name in the box next to the button.
+
+**The letters sit far apart.** Every letter gets the width of the font's widest letter. Use a fixed-width font such as `T_HomeVideo_FONT`, or make one with **New Font** and set **Letter Widths** to Fixed.
+
+**Other players see the text late.** That is the Sync option. Choose one that sends more letters at a time and press **Update Anims**.
+
+**A `?` shows instead of a letter.** The fonts that come with the shader hold English and Western European characters. For other alphabets, make a font with **New Font** and pick its character set. Then choose that font's texture under **Font** in the app's Settings, so the app knows where each character is.
+
+**A chatbox app's text doesn't show up.** Check that the app sends to port 9020 and that the Chatbox apps tab says **Listening on port 9020**. If the tab says the port is already used, set another port there and in the app.
+
+**The text is mirrored in mirrors.** Turn on **Flip in Mirror** at the top of the Text section.
+
+## The Rest of the Text Section
+
+Text has six blocks, and each one can be turned on by itself.
+
+| Block | Shows |
+| :--- | :--- |
+| Custom Text | Text you type, up to 4 lines and 128 letters. |
+| FPS | The viewer's frame rate. |
+| World Position | The X, Y and Z position of the viewer's camera or of the mesh, chosen with **Position Source**. |
+| Instance Time | How long the viewer has been in the world. |
+| Clock (VRC) | The time of day in VRChat. **Time Zone** switches between each viewer's local time and one time that is the same for everyone. It can be 12 or 24 hour, with or without seconds. |
+| Number | The **Display Value**, a number you animate. It shows up to 4 whole and 4 decimal digits. |
+
+FPS, Instance Time and Clock show each viewer their own value. World Position does too when Position Source is Camera.
+
+Every block has its own UV, **Color**, **Emission Strength** and Positioning, which works like a decal: **Position**, **Rotation**, **Scale** and **Side Offset**. The stat blocks also have **Padding Reduction**, which removes padding from the edges of the text.
+
+### Font
+
+<Property type="texture" texture="data" />
+
+The font all text in the section uses. These come with the shader, in `_PoiyomiShaders/Textures/Fonts`:
+
+- `T_DigitalBold_FONT`
+- `T_HomeVideo_FONT`
+- `T_PolandCannedIntoKaito_FONT`
+- `T_RealizeMyPassion_FONT`
+- `T_RobotoBlack_FONT`
+- `T_RobotoMedium_FONT`
+- `T_RobotoRegular_FONT`
+
+**New Font** opens the Text Font window, which makes a font texture from a font installed on your computer or from a `.ttf`, `.otf` or `.ttc` file. Besides English it can hold Western European, Greek, Cyrillic, Hiragana or Katakana characters, and any others you add under **More Characters**.
+
+**Pixel Range** is the distance range the font texture was made with. Picking a font made with New Font sets it for you.
+
+### Section Settings
+
+| Setting | What it does |
+| :--- | :--- |
+| Apply Video Effects | Applies the screen effect and screen emission of [Video Effects](/special-fx/video-effects.mdx) to the text. Shown while Video Effects is on. |
+| Flip in Mirror | Flips the text in mirrors so it reads the right way round. |
+| Alpha Blend Mode | Lets the text and its shadow set the material's alpha. Replace leaves only the text visible. |
+
+### Text Style
+
+Text Style applies to all the text in the section.
+
+| Setting | What it does |
+| :--- | :--- |
+| Thickness | Makes the letters bolder or thinner. |
+| Stats Scale | Sizes the characters of FPS, World Position, Instance Time, Clock and Number inside their cells. |
+| Stats Spacing | Space between the characters of those blocks. Negative values pull them closer. |
+| Shadow / Glow | A drop shadow, outline or glow behind the letters. **Spread** pushes it out past the letter and **Offset** moves it. |
+| Bevel | Gives the letters a raised or pressed-in edge. |
+| Hollow | Draws the letters as outlines. |
+| Write to Global Mask | Writes the text's shape to a [Global Mask](/modifiers/global-masks.mdx) channel. Shadow / Glow, Bevel and Hollow each have their own. |
+
+### Custom Text
+
+Besides Live Text, Custom Text has **Alignment**, **Letter Spacing** and **Line Spacing**, a per-letter **Rainbow**, **Panning** and **Tile** to scroll and repeat the text, and **Letter Animation** with Hop, Wave, Bounce, Wiggle, Swing, Shake, Pop, Typewriter and Flash. With Audio Link on in the material, a band can drive the emission and the animation strength.
+
+**Text Toggles** switches between several typed texts from the avatar's menu, without OSC. Add the texts, pick Toggles or Radial for the menu and press **Set Up Anims**. With Live Text on, save your messages in the app instead.
