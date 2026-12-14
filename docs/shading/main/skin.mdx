@@ -1,13 +1,11 @@
 ---
 sidebar_position: 4
 title: Skin
-description: Skin
-keywords: [poiyomi, shader]
+description: Skin lighting is a semi-realistic lighting method that uses a Lookup table (LUT) to determine the lighting level.
+keywords: [skin, lighting, shading, shadows, lut, poiyomi, shader]
 ---
 
-Skin lighting is a semi-realistic lighting method that uses a Lookup table (LUT) to determine the lighting level. An example LUT (`SkinLUT.png`) is included in the shader package. The [details of this method](https://www.slideshare.net/leegoonz/penner-preintegrated-skin-rendering-siggraph-2011-advances-in-realtime-rendering-course) are more technical, but using skin lighting is simple. 
-
-Skin lighting is useful for achieving a realistic human skin lighting effect.
+Skin lighting is a semi-realistic lighting method that uses a Lookup table (LUT) to determine the lighting level. An example LUT (`SkinLUT.png`) is included in the shader package. The [details of this method](https://www.slideshare.net/leegoonz/penner-preintegrated-skin-rendering-siggraph-2011-advances-in-realtime-rendering-course) are more technical, but using skin lighting is simple. It is useful for achieving a realistic human skin lighting effect.
 
 :::note
 This lighting mode works best with a [Thickness Map](#thickness-map) set.
@@ -19,7 +17,7 @@ This lighting mode works best with a [Thickness Map](#thickness-map) set.
 
 ### Shadow Tint
 
-<Property type="color" default="#FFFFFF" />
+<Property type="color" default="#D1C2D9" />
 
 Shadow Tint will tint the shadow with a specific color, useful for creating a specific stylized shading effect. This color will be mixed with the Ambient Color (if enabled) to produce the final shading.
 
