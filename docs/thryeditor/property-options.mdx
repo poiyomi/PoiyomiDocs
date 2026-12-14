@@ -1,0 +1,144 @@
+---
+sidebar_position: 7
+title: Property Options
+description: Property Options are what goes in a property's display name, used to invoke certain actions when set.
+keywords: [property, options, tooltip, conditions, references, thry, editor, thryeditor, thryrallo, poiyomi, shader]
+---
+
+ThryEditor supports various Property Options that can be defined inside a Material Property's Display Name. Many sections, options and toggles, use this system to show or set specific conditions when invoked.
+
+Many of the Property Options found in the shader code may appear like this in some way, shape or form. They must be contained inside brackets following two dashes, starting with `--{` and ending with `}`:
+
+```hlsl
+_GlitterBias ("Glitter Bias--{condition_show:_GlitterMode==0}", Range(0, 1)) = 0.8
+_ToonRamp ("Lighting Ramp--{texture:{width:512,height:4},force_texture_options:true,tooltip:Ramp used by Texture Ramp lighting}", 2D) = "white" { }
+```
+*In the example above, Glitter Bias only shows when the Mode in Glitter is set to 0. For the Lighting Ramp (used in the Shadows Mode, Texture Ramp), it invokes a default texture to use for the Texture Ramp.*
+
+## Options
+
+| Option | Value | Works On | What it Does | Example |
+| :--- | :--- | :--- | :--- | :--- |
+| `tooltip` | text | Properties, Headers | Text shown when hovering the label or header title. | `{tooltip:Left edge is darkest}` |
+| `condition_show` | [Condition](#conditions) | Properties, Headers | Hides the property or the whole section while the condition is false. | `{condition_show:_GlitterMode==0}` |
+| `condition_showS` | [Condition](#conditions) | Properties, Headers | Same as `condition_show`. Older name, still supported. | `{condition_showS:(_LightingMode==0)}` |
+| `condition_enable` | [Condition](#conditions) | Properties, Headers | Greys out the property or the section header while the condition is false. | `{condition_enable:_PoiPBRSheen>0}` |
+| `condition_enable_children` | [Condition](#conditions) | Headers | Greys out everything inside the section while the condition is false. The header itself stays usable. | `{condition_enable_children:_EnableX==1}` |
+| `reference_property` | property name | Headers, Properties, Textures | Draws another property as part of this one. On a header it becomes the toggle in the header bar. On a property it sits at the right of the same row. On a texture it sits next to the texture slot. Declare the referenced property `[ThryHideInInspector]` so it isn't drawn twice. | `{reference_property:_ShadingEnabled}` |
+| `reference_properties` | list of property names | Textures, Headers | On a texture, these properties are drawn in the texture's expanded panel. Names ending in `UV` or `Pan` are placed next to tiling and offset. On a header, each one is drawn as a toggle in the header bar. | `{reference_properties:[_TruchetTexPan]}` |
+| `fps_property` | property name | `[TextureArray]` Textures | When a GIF is dropped on the slot, its frame rate is written to this property. The frame count goes to `reference_property`. | `{reference_property:_FlipbookTotalFrames,fps_property:_FlipbookFPS}` |
+| `persistent_expand` | `true/false` (default `true`) | Headers | When `true`, the section's open or closed state is saved on the material in the header's own property (1 = open). When `false`, it isn't saved on the material and starts from `default_expand`. | `{persistent_expand:false}` |
+| `default_expand` | `true/false` (default `false`) | Headers with `persistent_expand:false` | Starts the section opened. | `{persistent_expand:false,default_expand:true}` |
+| `button_help` | [Button](#button) | Headers, Enum Dropdowns | Adds a help icon that runs the button's action. On an enum (`Enum`, `KeywordEnum`, `ThryWideEnum`) the icon sits after the dropdown, and `values` can give each choice its own link. | `{button_help:{hover:Documentation,action:{type:URL,data:https://www.poiyomi.com/shading/main}}}` |
+| `button_video` | [Button](#button) | Headers | Adds a video icon. Clicking it plays the video at `action.data` in an editor window titled with `text`. | `{button_video:{text:Video Tutorial,action:{type:URL,data:https://example.com/tutorial.mp4},hover:Watch Video}}` |
+| `button_author` | [Button](#button) | Headers | Adds an author icon that runs the button's action. | `{button_author:{action:{type:URL,data:https://github.com/pimaker},hover:GitHub}}` |
+| `onClick` | [Action](#actions) | `[Helpbox]`, `[ThryHeader]`, `[ThryRichLabel]`, `[ThryDescription]` | Runs the action when the text is clicked. | `{onClick:{type:URL,data:https://github.com/pimaker/ltcgi}}` |
+| `on_value_actions` | list of [Value actions](#value-actions) | Properties | Runs actions when the property is set to a given value. Enums with value actions always show as a dropdown, never as a row of buttons. | `{on_value_actions:[{value:1,actions:[{type:SET_PROPERTY,data:_AlphaToCoverage=1}]}]}` |
+| `on_value` | text | Properties | Short text form of `on_value_actions`. See [Value Actions](#value-actions). | `{on_value:0=>_ZWrite=1;1=>_ZWrite=0}` |
+| `actions` | list of [Actions](#actions) | `shader_on_swap_to` Only | Runs once when a material is switched to this shader. | `[HideInInspector] shader_on_swap_to ("--{actions:[{type:SET_PROPERTY,data:render_queue=3000}]}", Float) = 0` |
+| `alts` | list of property names | Properties | Old names for this property. When a material is switched to this shader, the value is copied from the old name the material has, as long as this property is still at its default. If it has more than one, the last one listed wins. | `{alts:[_OldGlitterSpeed]}` |
+| `zero_label` | text | `[IntRange]` Sliders | Text shown in the number field when the value is 0. | `{zero_label:∞}` |
+| `texture` | [Texture Settings](#texture-settings) | `[Gradient]`, `[Curve]` Textures | Settings for the texture the gradient or curve editor creates. | `{texture:{width:512,height:4,filterMode:Bilinear,wrapMode:Clamp}}` |
+| `force_texture_options` | `true/false` | `[Gradient]` Textures | The gradient editor always uses the `texture` settings and hides the size controls. Without it, the editor starts from the last size used for this property, or from the settings of the assigned gradient. | `{force_texture_options:true}` |
+| `margin_top` | number (pixels) | `[ThryHeader]`, `[ThryDescription]` | Space above the text. | `{margin_top:10}` |
+| `margin_bottom` | number (pixels) | `[ThryHeader]`, `[ThryDescription]` | Space below the text. | `{margin_bottom:6}` |
+| `own_label` | `true/false` | Properties | Looks up the translation by this label's text instead of by the property name. Use it when the same property is declared in two places with different labels. | `{own_label:true}` |
+
+## Button
+
+| Field | Value | What it Does |
+| :--- | :--- | :--- |
+| `action` | [Action](#actions) | What clicking the button does. |
+| `hover` | text | Tooltip on the button. |
+| `text` | text | For `button_video`, the title of the video window. |
+| `condition_show` | [Condition](#conditions) | Hides the button while the condition is false. |
+| `values` | list of `{value:number,data:text}` | Enum `button_help` only. While the enum is set to `value`, `data` replaces `action.data`. Choices that aren't listed use `action.data`. If there's no link for the current choice, the icon is hidden. |
+
+## Actions
+
+| Type | `data` | What it Does |
+| :--- | :--- | :--- |
+| `URL` | A web address | Opens the link in the browser. |
+| `SET_PROPERTY` | `_Property=value` | Sets a property on the selected materials. Colors and vectors are written as `r,g,b,a`. `render_queue`, `render_type`, `preview_type` and `ignore_projector` can be used in place of a property name. |
+| `SET_PROPERTY_IF_DEFAULT` | `_Property=value` | Same as `SET_PROPERTY`, but only on materials where that property still has its default value. |
+| `SET_TAG` | `Tag=Value` | Sets a material override tag, like `RenderType=TransparentCutout`. |
+| `SET_SHADER` | shader name | Switches the selected materials to that shader. |
+| `OPEN_EDITOR` | full type name, like `MyNamespace.MyWindow` | Opens the editor window of that type. |
+
+## Value Actions
+
+Used by `on_value_actions`. Each entry is `{value:...,actions:[...]}`.
+
+| Field | Value | What it Does |
+| :--- | :--- | :--- |
+| `value` | text | The value that triggers the actions. Numbers are written plainly (`1`, `0.5`). For a texture, `0` means no texture, `1` means any texture, and any other text is matched against the texture's name. |
+| `actions` | list of [Actions](#actions) | Run in order when the property is set to `value`. |
+
+*Example:*
+```hlsl
+[ThryWideEnum(Cutout, 0, Transparent, 1)] _FurRenderingMode ("Fur Mode--{on_value_actions:[{value:0,actions:[{type:SET_PROPERTY,data:_FurZWrite=1}]},{value:1,actions:[{type:SET_PROPERTY,data:_FurZWrite=0}]}]}", Float) = 0
+```
+
+`on_value` is a shorter text form of the same thing: `value=>action;action;value=>action`. Each action is written as the following:
+
+| Written As | Becomes |
+| :--- | :--- |
+| `https://...` or `www...` | `URL` |
+| `_Property=value` | `SET_PROPERTY` |
+| `tag::Tag=Value` | `SET_TAG` |
+| `shader=Shader Name` | `SET_SHADER` |
+| `Namespace.TypeName` | `OPEN_EDITOR` |
+
+## Texture Settings
+
+Used by `texture`.
+
+| Field | Value | Default | Used by |
+| :--- | :--- | :--- | :--- |
+| `width` | number | 128 | `[Gradient]` |
+| `height` | number | 128 | `[Gradient]` |
+| `filterMode` | `Point`, `Bilinear`, `Trilinear` | `Bilinear` | `[Gradient]` |
+| `wrapMode` | `Repeat`, `Clamp`, `Mirror`, `MirrorOnce` | `Repeat` | `[Gradient]` |
+| `ansioLevel` | number | 1 | `[Gradient]` |
+| `channel` | `r`, `g`, `b`, `a` | `r` | `[Curve]`: the channel the curve is written to |
+
+`[Curve]` textures always use a fixed size, filter and wrap mode, so only `channel` applies to them.
+
+## Conditions
+
+Used by `condition_show`, `condition_enable`, `condition_enable_children` and a button's `condition_show`.
+
+| Write | Meaning |
+| :--- | :--- |
+| `_Prop==1` | Compare a property with a number. Supports all comparison operators in C# (`==`,`!=`, `>`, `<`, `>=`, `<=`). |
+| `_PropA==_PropB` | Compare two properties. |
+| `RenderQueue>=2500` | Compare the material's render queue. |
+| `isAnimated(_Prop)` | The property is marked Animated. `isNotAnimated(_Prop)` is the opposite. |
+| `true/false` | Always true or always false. |
+| `a&&b` | Both are true. `&` works too. |
+| `a\|\|b` | Either is true. `\|` works too. |
+| `!` | Placed before a comparison or bracket, inverts it: `!(_A==1&&_B==1)`. |
+| `(...)` | Groups part of a condition. |
+
+`&&` and `||` have no precedence over each other: a condition is split at its first `&&` or `||`, so `a&&b||c` reads as `a&&(b||c)`. Use brackets when mixing them.
+
+*Example:*
+```hlsl
+_ShadowStrength ("Shadow Strength--{condition_showS:(_LightingMode<=4 || _LightingMode==6 || _LightingMode==8)}", Range(0, 1)) = 1
+```
+
+## Options with No Effect
+
+:::danger
+These values are still accepted by older shaders, however they are no longer used in the current Shader Inspector versions. Please do not use them.
+:::
+
+| Option | Notes |
+| :--- | :--- |
+| `offset` | Indentation is no longer set per property. |
+| `altClick` | Alt + Click actions aren't supported. |
+| `is_visible_simple` | |
+| `file_name` | |
+| `never_lock` | |
+| `ref_float_toggles_expand` | |
+| `margin_top`, `margin_bottom` | Only on `[ThryHeader]` and `[ThryDescription]`. Ignored everywhere else, including headers. |
