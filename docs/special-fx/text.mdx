@@ -5,15 +5,833 @@ description: Text draws words, numbers and stats on a material. With Live Text a
 keywords: [text, live text, poi live text, osc, chatbox, chat bubble, system stats, cpu, gpu, fps, clock, stats overlay, special fx, poiyomi, shader]
 ---
 
-The Text section draws text on a material: words you type, or values such as the viewer's FPS, a clock or a number. It used to be called Stats Overlay.
+The Text section draws text on a material such as words you type, unique statistics about the viewer, including their FPS, world position, time, and custom text in realtime. These text elements can be placed and scaled like decals, anywhere on a material UV.
 
-Live Text is typed text that can change while you wear the avatar. Every letter is an avatar parameter, so an app can send new text over OSC and the people around you see it. Poi Live Text is a free app for that. You type in it and the text shows up on your avatar. It can also put your chatbox apps' text there, or values like CPU and GPU use, the time or the song you're playing.
+## Font
+
+<Property type="texture" texture="data" />
+
+The font all text in the section uses. These come with the shader, in `_PoiyomiShaders/Textures/Fonts`:
+
+- `T_DigitalBold_FONT`
+- `T_HomeVideo_FONT`
+- `T_PolandCannedIntoKaito_FONT`
+- `T_RealizeMyPassion_FONT`
+- `T_RobotoBlack_FONT`
+- `T_RobotoMedium_FONT`
+- `T_RobotoRegular_FONT`
+
+New Font opens the Text Font window, which makes a font texture from a font installed on your computer or from a `.ttf`, `.otf` or `.ttc` file. Besides English it can hold Western European, Greek, Cyrillic, Hiragana or Katakana characters, and any others you add under More Characters.
+
+## Pixel Range
+
+<Property type="float" default="4" />
+
+Pixel Range is the distance range the font texture was made with. Picking a font made with New Font will set it for you.
+
+## Apply Video Effects
+
+<Property type="toggle">
+[Video Effects](/special-fx/video-effects.mdx) is turned on
+</Property>
+
+Allows the Text to be rendered beneath [Video Effects](/special-fx/video-effects.mdx).
+
+## Flip in Mirror
+
+<Property type="toggle" />
+
+If enabled, flips the results of the text in the Mirror so that it's still readable in reverse.
+
+## Alpha Blend Mode
+
+<Property type="dropdown" options={['Off', 'Replace', 'Multiply', 'Add', 'Subtract', 'Min', 'Max']} />
+
+Sets the blending operator to use when displaying text against the Alpha. The text's shadow is included, and Replace leaves only the text visible.
+
+## Text Style
+
+### Thickness
+
+<Property type="range" min="-0.4" max="0.4" default="0" />
+
+Makes the letters bolder with positive values, or thinner with negative values.
+
+### Stats Scale
+
+<Property type="vector2" default={{X: 1, Y: 1}} />
+
+Sizes the characters of FPS, World Position, Instance Time, Clock and Number inside their cells. Custom Text has its own Scale.
+
+### Stats Spacing
+
+<Property type="range" min="-0.5" max="1" default="0" />
+
+Space between the characters of FPS, World Position, Instance Time, Clock and Number, as a fraction of one character cell. Negative values pull them closer. Custom Text has its own Letter Spacing.
+
+### Write to Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Writes the shape of the text to the chosen [Global Mask](/modifiers/global-masks.mdx) channel, using the selected blending.
+
+### Shadow / Glow
+
+<Property type="toggle" default="Off" />
+
+Draws a drop shadow, outline or glow behind the letters.
+
+#### Size
+
+<Property type="range" min="0" max="1" default="0.3" />
+
+Width of a thin rim around each letter. Use Spread for anything wider.
+
+#### Spread
+
+<Property type="range" min="0" max="1" default="0" />
+
+Pushes the shadow out past the letter, for outlines and wide glows.
+
+#### Softness
+
+<Property type="range" min="0" max="1" default="1" />
+
+How gradually the shadow fades out. At `0`, it has a hard edge.
+
+#### Offset
+
+<Property type="vector2" default={{X: 0, Y: 0}} />
+
+Moves the shadow away from the letters, as a fraction of one character cell. Leave it at `0` for a glow centered on the letters.
+
+#### Color
+
+<Property type="color" default="#000000" />
+
+Color of the shadow or glow.
+
+#### Emission Strength
+
+<Property type="range" min="0" max="20" default="0" />
+
+Emission strength of the shadow or glow. Draws from the color.
+
+#### Write to Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Writes the shape of the shadow or glow to the chosen [Global Mask](/modifiers/global-masks.mdx) channel, using the selected blending.
+
+### Bevel
+
+<Property type="toggle" default="Off" />
+
+Gives the letters a raised or pressed-in edge that catches the light.
+
+#### Depth
+
+<Property type="range" min="-1" max="1" default="1" />
+
+How deep the bevel is. Positive values raise the letters, and negative values press them in.
+
+#### Edge Width
+
+<Property type="range" min="0.01" max="1" default="0.25" />
+
+How far the sloped edge reaches in from the outside of each letter.
+
+#### Write to Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Writes the shape of the bevel to the chosen [Global Mask](/modifiers/global-masks.mdx) channel, using the selected blending.
+
+### Hollow
+
+<Property type="toggle" default="Off" />
+
+Draws the letters as outlines, leaving their insides empty.
+
+#### Width
+
+<Property type="range" min="0.01" max="0.5" default="0.15" />
+
+Thickness of the outline.
+
+#### Write to Global Mask
+
+<Property type="dropdown" options={['Off', '1R', '1G', '1B', '1A', '2R', '2G', '2B', '2A', '3R', '3G', '3B', '3A', '4R', '4G', '4B', '4A']} />
+
+Writes the shape of the hollow letters to the chosen [Global Mask](/modifiers/global-masks.mdx) channel, using the selected blending.
+
+## Custom Text
+
+<Property type="toggle" default="Off" />
+
+Enables or Disables the Custom Text, which shows text you type on the material.
+
+### Custom Text UV
+
+<Property type="dropdown" options={['UV0', 'UV1', 'UV2', 'UV3', 'Panosphere', 'World Pos', 'Local Pos', 'Polar UV', 'Distorted UV', 'Matcap', 'Screen Space']} default="UV0" />
+
+UV Map to use for the Custom Text.
+
+### Text
+
+<Property type="text" label="Text Field" />
+
+The text to show. It can have up to 4 lines and 128 letters in total.
+
+### Live Text
+
+<Property type="toggle" default="Off" />
+
+Gives every letter the same width and stores it as a character code, so an animation or OSC can change one letter at a time. Fixed-width fonts such as `T_HomeVideo_FONT` look best.
 
 <img src="/img/special-fx/live-text-app.png" alt="The Poi Live Text app, with the letters on the avatar at the top, the message box and the live value buttons." width="420px"/>
 
+To set it up on your avatar, see [Set Up Live Text in Unity](#set-up-live-text-in-unity).
+
+#### Sync
+
+<Property type="dropdown" options={['Every letter', '16 letters at a time', '8 letters at a time', '4 letters at a time', '2 letters at a time', '1 letter at a time']} default="4 letters at a time">
+[Live Text](#live-text) is turned on
+</Property>
+
+How many letters are sent to other players at a time. Sending fewer letters at a time uses fewer synced bits, and other players see a change later. See [Sync Speed and Parameter Cost](#sync-speed-and-parameter-cost).
+
+### Alignment
+
+<Property type="dropdown" options={['Left', 'Center', 'Right']} default="Center" />
+
+Lines up each line of text to the left, center or right.
+
+### Letter Spacing
+
+<Property type="range" min="0.5" max="3" default="1" />
+
+Space between the letters.
+
+### Line Spacing
+
+<Property type="range" min="0.5" max="3" default="1" />
+
+Space between the lines.
+
+### Color
+
+#### Color
+
+<Property type="color" default="#FFFFFF" />
+
+Color of the Custom Text.
+
+#### Emission Strength
+
+<Property type="range" min="0" max="20" default="0" />
+
+Emission strength of the Custom Text. Draws from the color.
+
+#### Rainbow
+
+<Property type="range" min="0" max="1" default="0" />
+
+How much the letters cycle through the colors of the rainbow.
+
+#### Rainbow Spread
+
+<Property type="range" min="0" max="1" default="0.15" />
+
+How far along the color wheel each letter is from the one before it.
+
+#### Rainbow Speed
+
+<Property type="range" min="-2" max="2" default="0.25" />
+
+How fast the colors move along the text. Negative values move them the other way.
+
+### Positioning
+
+#### Position
+
+<Property type="vector2" default={{X: 0.5, Y: 0.5}} />
+
+Where on the UV the center of the Custom Text should be.
+
+#### Rotation
+
+<Property type="range" min="0" max="360" default="0" />
+
+How much rotation to apply to the Custom Text, around its center position.
+
+#### Scale
+
+<Property type="vector2" default={{X: 1, Y: 1}} />
+
+How large the text should be, in UV space. `1.0, 1.0` would map the text to the entire UV square.
+
+#### Side Offset
+
+<Property type="vector4" default={{L: 0, R: 0, D: 0, U: 0}} />
+
+How much to move each side of the text's box, in the order left, right, down and up.
+
+#### Panning
+
+<Property type="vector2" default={{X: 0, Y: 0}} />
+
+Scrolls the text. It leaves one edge of the UV and comes back in from the other.
+
+#### Tile
+
+<Property type="dropdown" options={['Off', 'X', 'Y', 'X and Y']} default="Off" />
+
+Repeats the text along X, Y, or both.
+
+#### Tile Gap
+
+<Property type="vector2" default={{X: 0, Y: 0}} />
+
+Space between repeats, as a part of the text's width and height.
+
+### Letter Animation
+
+#### Animation
+
+<Property type="dropdown" options={['Off', 'Hop', 'Wave', 'Bounce', 'Wiggle', 'Swing', 'Shake', 'Pop', 'Typewriter', 'Flash']} default="Off" />
+
+Animates each letter of the Custom Text.
+
+| Animation | What it does |
+| --- | --- |
+| Hop | A hop runs along the text, lifting each letter as it passes. |
+| Wave | The letters rise and fall one after another, like a wave. |
+| Bounce | The letters bounce up and down. |
+| Wiggle | The letters tilt back and forth around their centers. |
+| Swing | The letters swing back and forth, hanging from their tops. |
+| Shake | The letters jitter in random directions. |
+| Pop | A pop runs along the text, growing each letter as it passes. |
+| Typewriter | The text appears one letter at a time, holds for a moment, then starts over. |
+| Flash | A flash runs along the text, lighting each letter up with the Highlight Color. |
+
+#### Strength
+
+<Property type="range" min="0" max="1" default="0.5">
+[Animation](#animation) is set to Hop, Wave, Bounce, Wiggle, Swing, Shake or Pop
+</Property>
+
+How far the letters move, turn or grow.
+
+#### Speed
+
+<Property type="range" min="0" max="5" default="1">
+[Animation](#animation) is not Off
+</Property>
+
+How fast the animation plays.
+
+#### Stagger
+
+<Property type="range" min="0" max="1" default="0.25">
+[Animation](#animation) is set to Wave, Bounce, Wiggle or Swing
+</Property>
+
+How far each letter runs behind the one before it, as a part of one cycle.
+
+#### Count
+
+<Property type="int" min="1" max="16" default="1">
+[Animation](#animation) is set to Hop, Pop or Flash
+</Property>
+
+How many hops, pops or flashes run along the text at once, spaced evenly.
+
+#### Size
+
+<Property type="range" min="1" max="16" default="2">
+[Animation](#animation) is set to Hop, Pop or Flash
+</Property>
+
+How many letters each hop, pop or flash covers. At `1`, they go one letter at a time.
+
+#### Highlight Color
+
+<Property type="color" default="#FFFFFF">
+[Animation](#animation) is not Off
+</Property>
+
+The color a letter turns to while it moves.
+
+#### Highlight Strength
+
+<Property type="range" min="0" max="1" default="1">
+[Animation](#animation) is not Off
+</Property>
+
+How far a letter turns to the Highlight Color while it moves.
+
+#### Highlight Emission
+
+<Property type="range" min="0" max="20" default="0">
+[Animation](#animation) is not Off
+</Property>
+
+Emission strength of the Highlight Color.
+
+### Audio Link
+
+<Property type="toggle" default="Off">
+[Audio Link](/audio-link/audio-link.mdx) is turned on in the material
+</Property>
+
+Lets an Audio Link band change the Custom Text's emission and animation strength.
+
+:::info
+The settings in this section will only be visible when [Audio Link](/audio-link/audio-link.mdx) is activated on the Material.
+:::
+
+#### Band
+
+<Property type="dropdown" options={['Bass', 'Low Mid', 'High Mid', 'Treble', 'Volume']} default="Bass" />
+
+Which Band to use for the Custom Text.
+
+#### Emission Mod
+
+<Property type="float2" />
+
+How much to add to or subtract from the Custom Text's Emission Strength with Audio.
+
+| Modifier | Function |
+| --- | --- |
+| Min | Amount changed to Emission Strength with No Audio in the Band |
+| Max | Amount changed to Emission Strength with Max Audio in the Band |
+
+#### Animation Strength Mod
+
+<Property type="float2" />
+
+How much to add to or subtract from the Letter Animation [Strength](#strength) with Audio.
+
+| Modifier | Function |
+| --- | --- |
+| Min | Amount changed to Strength with No Audio in the Band |
+| Max | Amount changed to Strength with Max Audio in the Band |
+
+### Text Toggles
+
+Switches between several texts from your avatar's menu, without OSC. The text typed in [Text](#text) is the first one. Add more with **+ Add Text**, then press **Set Up Anims** to put them on the avatar.
+
+With [Live Text](#live-text) on, save your messages in the Poi Live Text app instead.
+
+#### Menu
+
+<Property type="dropdown" options={['Toggles', 'Radial']} default="Toggles" />
+
+Toggles puts one entry for each text in a submenu. Radial is a single dial that steps through the texts as it turns.
+
+#### Type It Out
+
+<Property type="toggle" default="Off" />
+
+Makes a text appear one letter at a time when it's picked.
+
+#### Letters per Second
+
+<Property type="float" min="1" max="60" default="12">
+[Type It Out](#type-it-out) is turned on
+</Property>
+
+How fast the letters appear with Type It Out.
+
+#### Seconds per Text
+
+<Property type="float" min="0" max="600" default="0" />
+
+Above `0`, adds a Slideshow that shows the texts one after another, each for this many seconds. It's the last entry in the menu, or the end of the dial.
+
+#### Menu Name
+
+<Property type="text" label="Text Field" default="Text" />
+
+The entry's name in the avatar's menu, and the name of the parameter behind it. Slashes put it in submenus, so `Text/Shirt` is a Shirt entry inside a Text submenu.
+
+## FPS
+
+<Property type="toggle" default="Off" />
+
+Enables or Disables the FPS counter.
+
+### FPS UV
+
+<Property type="dropdown" options={['UV0', 'UV1', 'UV2', 'UV3', 'Panosphere', 'World Pos', 'Local Pos', 'Polar UV', 'Distorted UV', 'Matcap', 'Screen Space']} default="UV0" />
+
+UV Map to use for the FPS counter.
+
+### Color
+
+#### Color
+
+<Property type="color" default="#FFFFFF" />
+
+Color of the FPS Counter text.
+
+#### Emission Strength
+
+<Property type="range" min="0" max="20" default="0" />
+
+Emission strength of the FPS Counter text. Draws from the color.
+
+### Positioning
+
+#### Position
+
+<Property type="vector2" default={{X: 0.5, Y: 0.5}} />
+
+Where on the UV the center of the FPS Counter text should be.
+
+#### Rotation
+
+<Property type="range" min="0" max="360" default="0" />
+
+How much rotation to apply to the FPS Counter text, around its center position.
+
+#### Scale
+
+<Property type="vector2" default={{X: 1, Y: 1}} />
+
+How large the text should be, in UV space. `1.0, 1.0` would map the text to the entire UV square. Generally, the Y Value should be a fraction of the X value, as the text is much wider than it is tall.
+
+#### Side Offset
+
+<Property type="vector4" default={{L: 0, R: 0, D: 0, U: 0}} />
+
+How much to move each side of the text's box, in the order left, right, down and up.
+
+#### Padding Reduction
+
+<Property type="vector4" default={{L: 0, D: 0, R: 0, U: 0}} />
+
+How much additional padding to remove from the edges of each character of the FPS Counter text, in the order left, down, right and up.
+
+## World Position
+
+<Property type="toggle" default="Off" />
+
+Enables or Disables the World Position display.
+
+### Position Source
+
+<Property type="dropdown" options={['Camera', 'Object']} default="Object" />
+
+Tells the shader where the World Position readings should come from. Camera shows where each viewer is looking from, so everyone sees their own position. Object shows this mesh's world position, which is the same for everyone. On Skinned Meshes, Object uses the Root Bone, usually the Hips.
+
+### Position UV
+
+<Property type="dropdown" options={['UV0', 'UV1', 'UV2', 'UV3', 'Panosphere', 'World Pos', 'Local Pos', 'Polar UV', 'Distorted UV', 'Matcap', 'Screen Space']} default="UV0" />
+
+UV Map to use for the World Position text.
+
+### Whole Digits
+
+<Property type="int" min="1" max="5" default="3" />
+
+How many digits to show before the decimal point. A value too large to fit stops at the largest one that does, like `999.9` with `3`.
+
+### Position per Line
+
+<Property type="toggle" default="Off" />
+
+Shows X, Y and Z from top to bottom, each on its own line starting with its axis label.
+
+### Trim Leading Zeroes
+
+<Property type="toggle" default="Off" />
+
+Turns the zeroes in front of each number into spaces, and moves the sign up to its first digit.
+
+### Line Spacing
+
+<Property type="range" min="-0.4" max="1" default="0">
+[Position per Line](#position-per-line) is turned on
+</Property>
+
+Space between the lines, as a fraction of one line. Negative values pull them closer.
+
+### Color
+
+#### Color
+
+<Property type="color" default="#FF00FF" />
+
+Color of the World Position text.
+
+#### Emission Strength
+
+<Property type="range" min="0" max="20" default="0" />
+
+Emission strength of the World Position text. Draws from the color.
+
+### Positioning
+
+#### Position
+
+<Property type="vector2" default={{X: 0.5, Y: 0.5}} />
+
+Where on the UV the center of the World Position text should be.
+
+#### Rotation
+
+<Property type="range" min="0" max="360" default="0" />
+
+How much rotation to apply to the World Position text, around its center position.
+
+#### Scale
+
+<Property type="vector2" default={{X: 1, Y: 1}} />
+
+How large the text should be, in UV space. `1.0, 1.0` would map the text to the entire UV square. Generally, the Y Value should be a fraction of the X value, as the text is much wider than it is tall.
+
+#### Side Offset
+
+<Property type="vector4" default={{L: 0, R: 0, D: 0, U: 0}} />
+
+How much to move each side of the text's box, in the order left, right, down and up.
+
+#### Padding Reduction
+
+<Property type="vector4" default={{L: 0, D: 0, R: 0, U: 0}} />
+
+How much additional padding to remove from the edges of each character of the World Position text, in the order left, down, right and up.
+
+## Instance Time
+
+<Property type="toggle" default="Off" />
+
+Enables or Disables display of the time in the instance.
+
+### Time UV
+
+<Property type="dropdown" options={['UV0', 'UV1', 'UV2', 'UV3', 'Panosphere', 'World Pos', 'Local Pos', 'Polar UV', 'Distorted UV', 'Matcap', 'Screen Space']} default="UV0" />
+
+UV Map to use for the Instance Time text.
+
+### Color
+
+#### Color
+
+<Property type="color" default="#FF00FF" />
+
+Color of the Instance Time text.
+
+#### Emission Strength
+
+<Property type="range" min="0" max="20" default="0" />
+
+Emission strength of the Instance Time text. Draws from the color.
+
+### Positioning
+
+#### Position
+
+<Property type="vector2" default={{X: 0.5, Y: 0.5}} />
+
+Where on the UV the center of the Instance Time text should be.
+
+#### Rotation
+
+<Property type="range" min="0" max="360" default="0" />
+
+How much rotation to apply to the Instance Time text, around its center position.
+
+#### Scale
+
+<Property type="vector2" default={{X: 1, Y: 1}} />
+
+How large the text should be, in UV space. `1.0, 1.0` would map the text to the entire UV square. Generally, the Y Value should be a fraction of the X value, as the text is much wider than it is tall.
+
+#### Side Offset
+
+<Property type="vector4" default={{L: 0, R: 0, D: 0, U: 0}} />
+
+How much to move each side of the text's box, in the order left, right, down and up.
+
+#### Padding Reduction
+
+<Property type="vector4" default={{L: 0, D: 0, R: 0, U: 0}} />
+
+How much additional padding to remove from the edges of each character of the Instance Time text, in the order left, down, right and up.
+
+## Clock (VRC)
+
+<Property type="toggle" default="Off" />
+
+Enables or Disables display of the time of day in VRChat.
+
+### Clock UV
+
+<Property type="dropdown" options={['UV0', 'UV1', 'UV2', 'UV3', 'Panosphere', 'World Pos', 'Local Pos', 'Polar UV', 'Distorted UV', 'Matcap', 'Screen Space']} default="UV0" />
+
+UV Map to use for the Clock text.
+
+### Format
+
+<Property type="dropdown" options={['24 Hour', '12 Hour']} default="24 Hour" />
+
+Shows the time in 24-hour or 12-hour format.
+
+### Show Seconds
+
+<Property type="toggle" default="On" />
+
+Shows the seconds after the hours and minutes.
+
+### Time Zone
+
+<Property type="dropdown" options={['Local', 'Global (Synced)']} default="Local" />
+
+Local shows each viewer their own local time. Global (Synced) shows the same time to everyone, at UTC+0.
+
+### Offset (Seconds)
+
+<Property type="float" default="0" />
+
+How many seconds to add to or subtract from the time, to match the time zone you want. Use `3600` for one hour ahead, or `-18000` for five hours behind.
+
+### Color
+
+#### Color
+
+<Property type="color" default="#FFFFFF" />
+
+Color of the Clock text.
+
+#### Emission Strength
+
+<Property type="range" min="0" max="20" default="0" />
+
+Emission strength of the Clock text. Draws from the color.
+
+### Positioning
+
+#### Position
+
+<Property type="vector2" default={{X: 0.5, Y: 0.5}} />
+
+Where on the UV the center of the Clock text should be.
+
+#### Rotation
+
+<Property type="range" min="0" max="360" default="0" />
+
+How much rotation to apply to the Clock text, around its center position.
+
+#### Scale
+
+<Property type="vector2" default={{X: 1, Y: 1}} />
+
+How large the text should be, in UV space. `1.0, 1.0` would map the text to the entire UV square. Generally, the Y Value should be a fraction of the X value, as the text is much wider than it is tall.
+
+#### Side Offset
+
+<Property type="vector4" default={{L: 0, R: 0, D: 0, U: 0}} />
+
+How much to move each side of the text's box, in the order left, right, down and up.
+
+#### Padding Reduction
+
+<Property type="vector4" default={{L: 0, D: 0, R: 0, U: 0}} />
+
+How much additional padding to remove from the edges of each character of the Clock text, in the order left, down, right and up.
+
+## Number
+
+<Property type="toggle" default="Off" />
+
+Enables or Disables display of a number you can animate.
+
+### Number UV
+
+<Property type="dropdown" options={['UV0', 'UV1', 'UV2', 'UV3', 'Panosphere', 'World Pos', 'Local Pos', 'Polar UV', 'Distorted UV', 'Matcap', 'Screen Space']} default="UV0" />
+
+UV Map to use for the Number text.
+
+### Value
+
+#### Display Value
+
+<Property type="float" default="0" />
+
+The number to show. Animate it to change the number on the material.
+
+#### Whole Digits
+
+<Property type="int" min="0" max="4" default="4" />
+
+How many digits to show before the decimal point.
+
+#### Decimal Digits
+
+<Property type="int" min="0" max="4" default="0" />
+
+How many digits to show after the decimal point.
+
+#### Trim Leading Zeroes
+
+<Property type="toggle" default="Off" />
+
+Turns the zeroes in front of the number into spaces.
+
+### Color
+
+#### Color
+
+<Property type="color" default="#FFFFFF" />
+
+Color of the Number text.
+
+#### Emission Strength
+
+<Property type="range" min="0" max="20" default="0" />
+
+Emission strength of the Number text. Draws from the color.
+
+### Positioning
+
+#### Position
+
+<Property type="vector2" default={{X: 0.5, Y: 0.5}} />
+
+Where on the UV the center of the Number text should be.
+
+#### Rotation
+
+<Property type="range" min="0" max="360" default="0" />
+
+How much rotation to apply to the Number text, around its center position.
+
+#### Scale
+
+<Property type="vector2" default={{X: 1, Y: 1}} />
+
+How large the text should be, in UV space. `1.0, 1.0` would map the text to the entire UV square. Generally, the Y Value should be a fraction of the X value, as the text is much wider than it is tall.
+
+#### Side Offset
+
+<Property type="vector4" default={{L: 0, R: 0, D: 0, U: 0}} />
+
+How much to move each side of the text's box, in the order left, right, down and up.
+
+#### Padding Reduction
+
+<Property type="vector4" default={{L: 0, D: 0, R: 0, U: 0}} />
+
+How much additional padding to remove from the edges of each character of the Number text, in the order left, down, right and up.
+
 ## Set Up Live Text in Unity
 
-Live Text needs Poiyomi Pro 11.0.52 or newer, and a VRChat avatar that has an FX controller and an Expression Parameters asset.
+Using [Live Text](#live-text) needs Poiyomi 11.0.52 or newer, and a VRChat avatar that has an FX controller and an Expression Parameters asset.
 
 1. Put the material on a mesh of your avatar. In the material, open **Special FX**, turn on **Text** and then **Custom Text**.
 2. Pick a **Font**. Live Text gives every letter the same width, so fixed-width fonts look best. `T_HomeVideo_FONT` comes with the shader. **New Font** makes one from any font on your computer if you set Letter Widths to Fixed.
@@ -29,17 +847,17 @@ The box left of the button holds the parameter name. Change it before setting up
 
 If you change the text, its line lengths or the Sync option later, an Update Anims button shows up. Press it and upload again. Remove Anims takes everything back out of the avatar.
 
-### Chat Bubble
+#### Chat Bubble
 
 If you just want a speech bubble, select your avatar and choose **GameObject > Poiyomi > Chat Bubble**. It adds a bubble under the head bone with its own Live Text material. Move and resize it, then press Set Up Anims in its material's Text section. The bubble turns to whoever looks at it, pops up while there is text and hides when there is none. You can't see it in first person, so check it in a mirror.
 
-## Install the App
+### Install the App
 
 Download Poi Live Text from its [releases page <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://github.com/poiyomi/PoiLiveText/releases). The OSC App button next to Set Up Anims opens the same page.
 
 There is no installer. On Windows, unzip it and run `PoiLiveText.exe`. On Linux, extract it and run `./PoiLiveText`.
 
-## Use the App
+### Use the App
 
 1. In VRChat, turn on OSC: open the radial menu, then **Options > OSC > Enabled**.
 2. Switch to the avatar you set up.
@@ -52,7 +870,7 @@ A message that doesn't fit is shown in pages that switch every 4 seconds. In Set
 
 Messages you save are listed at the bottom, each with a Show button to send it again. "Take turns" cycles through them. "Also send it to the VRChat chatbox" does what it says.
 
-## Show System Stats
+### Show System Stats
 
 A message can hold live values. These are tags in curly braces that the app swaps for the current value every time it sends the text. You don't have to type them. The buttons under "Insert a live value" add one at the cursor.
 
@@ -76,7 +894,7 @@ The numbers refresh once a second. More lines work the same way, for example `RA
 - `{gpu}`, `{gputemp}`, `{vram}` and `{vramgb}` need an NVIDIA graphics card. On Linux they also work with AMD cards. A value the app can't read shows as `--`.
 - Other players get the numbers as fast as the avatar syncs its letters. If the stats should look live to them, keep the text short or pick a faster Sync option.
 
-## Chatbox Apps
+### Chatbox Apps
 
 Apps that write to the VRChat chatbox can show their text on your avatar too. They normally send to VRChat on port 9000. Poi Live Text listens on port 9020, puts the text on the avatar and passes everything on to VRChat.
 
@@ -88,7 +906,7 @@ The text still shows in the VRChat chatbox. Turn off "Keep showing their text in
 
 Text from an app stays on the avatar for 30 seconds after the app last sent it, like the chatbox. After that your own message comes back. Sending your own message brings it back right away.
 
-## Sync Speed and Parameter Cost
+### Sync Speed and Parameter Cost
 
 You see your own text change right away. Other players get it through synced avatar parameters, and an avatar has 256 bits of those. One letter is 8 bits, so 32 letters that each sync on their own need 257 bits, more than the whole budget.
 
@@ -107,7 +925,7 @@ The line above the Sync dropdown shows these numbers for your own text. The time
 
 A text with no more letters than the Sync option sends at a time syncs every letter on its own, at 8 bits per letter plus 1.
 
-## Live Values
+### Live Values
 
 | Tag | Shows |
 | :--- | :--- |
@@ -132,105 +950,105 @@ The buttons add the unit for you. CPU inserts `{cpu}%` and GPU temp inserts `{gp
 
 If you are writing your own app, the app's [README <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://github.com/poiyomi/PoiLiveText#for-app-developers) describes the parameters to send.
 
-## Common Problems
+### Common Problems
 
-### The app says "Looking for VRChat"
+<details>
+<summary>
 
-VRChat isn't running, or OSC is off. Turn it on in the radial menu under Options > OSC.
+#### The app says "Looking for VRChat"
 
-### The app says "This avatar has no Live Text"
+</summary>
 
-The avatar you are wearing was uploaded without the Live Text parameters. Press Set Up Anims in Unity and upload it again.
+VRChat isn't running, or OSC is off. Turn it on in the radial menu under `Options > OSC`.
+
+</details>
+
+<details>
+<summary>
+
+#### The app says "This avatar has no Live Text"
+
+</summary>
+
+The avatar you are wearing was uploaded without the Live Text parameters. Press `Set Up Anims` in Unity and upload it again.
 
 If you did that and the message stays, VRChat may still be using the avatar's old parameter list. Choose Options > OSC > Reset Config in the radial menu, then switch to another avatar and back.
 
-### Set Up Anims says the letters need more synced bits than the avatar has free
+</details>
 
-Pick a Sync option that sends fewer letters at a time, shorten the text, or free up parameters on the avatar.
+<details>
+<summary>
 
-### Set Up Anims says the avatar already has a parameter with that name
+#### Set Up Anims says the letters need more synced bits than the avatar has free
+
+</summary>
+
+Pick a [Sync](#sync) option that sends fewer letters at a time, shorten the text, or free up parameters on the avatar.
+
+</details>
+
+<details>
+<summary>
+
+#### Set Up Anims says the avatar already has a parameter with that name
+
+</summary>
 
 Type another name in the box next to the button.
 
-### The letters sit far apart
+</details>
+
+<details>
+<summary>
+
+#### The letters sit far apart
+
+</summary>
 
 Every letter gets the width of the font's widest letter. Use a fixed-width font such as `T_HomeVideo_FONT`, or make one with New Font and set Letter Widths to Fixed.
 
-### Other players see the text late
+</details>
 
-That is the Sync option. Choose one that sends more letters at a time and press Update Anims.
+<details>
+<summary>
 
-### A ? shows instead of a letter
+#### Other players see the text late
+
+</summary>
+
+That is the [Sync](#sync) option. Choose one that sends more letters at a time and press `Update Anims`.
+
+</details>
+
+<details>
+<summary>
+
+#### A ? shows instead of a letter
+
+</summary>
 
 The fonts that come with the shader hold English and Western European characters. For other alphabets, make a font with New Font and pick its character set. Then choose that font's texture under Font in the app's Settings, so the app knows where each character is.
 
-### A chatbox app's text doesn't show up
+</details>
+
+<details>
+<summary>
+
+#### A chatbox app's text doesn't show up
+
+</summary>
 
 Check that the app sends to port 9020 and that the Chatbox apps tab says "Listening on port 9020". If the tab says the port is already used, set another port there and in the app.
 
-### The text is mirrored in mirrors
+</details>
 
-Turn on Flip in Mirror at the top of the Text section.
+<details>
+<summary>
 
-## The Rest of the Text Section
+#### The text is mirrored in mirrors
 
-Text has six blocks. Turn on the ones you want.
+</summary>
 
-| Block | Shows |
-| :--- | :--- |
-| Custom Text | Text you type, up to 4 lines and 128 letters. |
-| FPS | The viewer's frame rate. |
-| World Position | The X, Y and Z position of the viewer's camera or of the mesh, chosen with Position Source. |
-| Instance Time | How long the viewer has been in the world. |
-| Clock (VRC) | The time of day in VRChat. Time Zone switches between each viewer's local time and one time that is the same for everyone. It can be 12 or 24 hour, with or without seconds. |
-| Number | The Display Value, a number you animate. It shows up to 4 whole and 4 decimal digits. |
+Turn on [Flip in Mirror](#flip-in-mirror) at the top of the Text section.
 
-FPS, Instance Time and Clock show each viewer their own value. World Position does too when Position Source is Camera.
-
-Every block has its own UV, Color, Emission Strength and Positioning, which works like a decal (Position, Rotation, Scale and Side Offset). The stat blocks also have Padding Reduction, which removes padding from the edges of the text.
-
-### Font
-
-<Property type="texture" texture="data" />
-
-The font all text in the section uses. These come with the shader, in `_PoiyomiShaders/Textures/Fonts`:
-
-- `T_DigitalBold_FONT`
-- `T_HomeVideo_FONT`
-- `T_PolandCannedIntoKaito_FONT`
-- `T_RealizeMyPassion_FONT`
-- `T_RobotoBlack_FONT`
-- `T_RobotoMedium_FONT`
-- `T_RobotoRegular_FONT`
-
-New Font opens the Text Font window, which makes a font texture from a font installed on your computer or from a `.ttf`, `.otf` or `.ttc` file. Besides English it can hold Western European, Greek, Cyrillic, Hiragana or Katakana characters, and any others you add under More Characters.
-
-Pixel Range is the distance range the font texture was made with. Picking a font made with New Font sets it for you.
-
-### Section Settings
-
-| Setting | What it does |
-| :--- | :--- |
-| Apply Video Effects | Applies the screen effect and screen emission of [Video Effects](/special-fx/video-effects.mdx) to the text. Shown while Video Effects is on. |
-| Flip in Mirror | Flips the text in mirrors so it reads the right way round. |
-| Alpha Blend Mode | Lets the text and its shadow set the material's alpha. Replace leaves only the text visible. |
-
-### Text Style
-
-Text Style applies to all the text in the section.
-
-| Setting | What it does |
-| :--- | :--- |
-| Thickness | Makes the letters bolder or thinner. |
-| Stats Scale | Sizes the characters of FPS, World Position, Instance Time, Clock and Number inside their cells. |
-| Stats Spacing | Space between the characters of those blocks. Negative values pull them closer. |
-| Shadow / Glow | A drop shadow, outline or glow behind the letters. Spread pushes it out past the letter and Offset moves it. |
-| Bevel | Gives the letters a raised or pressed-in edge. |
-| Hollow | Draws the letters as outlines. |
-| Write to Global Mask | Writes the text's shape to a [Global Mask](/modifiers/global-masks.mdx) channel. Shadow / Glow, Bevel and Hollow each have their own. |
-
-### Custom Text
-
-Besides Live Text, Custom Text has Alignment, Letter Spacing and Line Spacing, a per-letter Rainbow, Panning and Tile to scroll and repeat the text, and Letter Animation with Hop, Wave, Bounce, Wiggle, Swing, Shake, Pop, Typewriter and Flash. With Audio Link on in the material, a band can drive the emission and the animation strength.
-
-Text Toggles switches between several typed texts from the avatar's menu, without OSC. Add the texts, pick Toggles or Radial for the menu and press Set Up Anims. With Live Text on, save your messages in the app instead.
+</details>
