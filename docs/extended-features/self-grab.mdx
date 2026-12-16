@@ -16,6 +16,6 @@ To use this special version of Grab Pass, set the shader variant `.poiyomi/Poiyo
 
 Keep in mind that the depth buffer may be needed on certain features in order to control the Outline'd Grab Pass effect on both the model and the surrounding environment.
 
-:::warning[Performance Warning]
-Because it's the same Grab Pass rendered on the outline, it is an expensive feature - it has to take a screenshot every frame. This will always cause some amount of performance hit, so use it judiciously!
+:::danger[Expensive Performance Warning]
+Self Grab uses an unnamed Grab Pass, which is very expensive! Please keep it to one per Avatar.
 :::
