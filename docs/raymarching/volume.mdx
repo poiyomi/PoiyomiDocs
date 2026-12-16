@@ -1,0 +1,42 @@
+---
+sidebar_position: 0
+title: SDF Volume & Bind Data
+description: Configuration panel used for special effects used modules that use Raymarching.
+keywords: [raymarching, sdf, volume, data, special effect, special fx]
+---
+
+This section is solely used to define SDF and Mesh Volumes for Raymarching. It is a mandatory configuration in order for features like [Lava Lamp](/raymarching/lava-lamp.mdx) to function correctly.
+
+## Bake SDF + Bind Data
+
+This button bakes the mesh with an Signed Distance Field Volume so that Raymarching features can effectively work. A separate 3D .asset is created with a representation of the SDF Volume of your mesh for the shader to use.
+
+In order to use this function, you must edit the Material directly from the Mesh in your Scene.
+
+## SDF Volume
+
+<Property type="texture" texture="volume" />
+
+Defines the Signed Distance Field 3D Volume to use for Lava Lamp.
+
+This texture is generated upon using the `Bake SDF + Bind Data` option.
+
+## Min Thickness
+
+<Property type="range" min="0" max="1" />
+
+Defines the minimum thickness of the 3D Volume's gradients.
+
+## Bind Data
+
+### Use Mesh Bind Data
+
+<Property type="dropdown" options={['Disabled', 'Enabled', 'Auto']} default="Auto" />
+
+Selects which Mesh Bind Data to use. By default, this is automatic.
+
+### World Rescale
+
+<Property type="float" />
+
+Sets the scale value for the binding data reference.

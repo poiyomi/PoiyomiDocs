@@ -1,11 +1,11 @@
 ---
-sidebar_position: 0
+sidebar_position: 1
 title: Lava Lamp
 description: Shader effect that replicates the look of a physical Lava Lamp.
-keywords: [lava, lamp, raymarching, special effect, special fx]
+keywords: [lava, lamp, raymarching, grab pass, special effect, special fx]
 ---
 
-Lava Lamp is a raymarching shader effect that creates a physically-based representation of a Lava Lamp. It is based off of [normalizedcrow's Lava Lamp <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://github.com/normalizedcrow/LavaLamp) shader.
+Lava Lamp is a raymarched shader effect that creates a physically-based representation of a Lava Lamp. It is based off of [normalizedcrow's Lava Lamp <FAIcon icon="fa-solid fa-square-arrow-up-right"/>](https://github.com/normalizedcrow/LavaLamp) shader.
 
 {/* POIYOMI PRO LABEL */}
 <a target="_blank" href="https://www.patreon.com/poiyomi">
@@ -19,27 +19,23 @@ You must use the Poiyomi Pro version of [Grab Pass](/extended-features/grabpass.
 <ReactVideo src='/vid/raymarching/lava-lamp-demo.webm'/>
 <em>Basic demonstration of the Lava Lamp raymarching effect.</em>
 
-## Volume Bounds
-
-### Bake SDF + Bind Data
-
-This button bakes the mesh with an Signed Distance Field Volume so that the Lava Lamp effect can effectively work. A separate 3D .asset is created with a representation of the SDF Volume of your mesh for the shader to use.
-
-In order to use this function, you must edit the Material directly from the Mesh in your Scene.
-
-### SDF Volume
-
-<Property type="texture" texture="volume" />
-
-Defines the Signed Distance Field 3D Volume to use for Lava Lamp.
-
-This texture is generated upon using the `Bake SDF + Bind Data` option.
-
-### Min Thickness
+## Scale
 
 <Property type="range" min="0" max="1" />
 
-Defines the minimum thickness of the 3D Volume's gradients.
+This can set the TOTAL amount of blobs appearing all at once. Lower values are smaller blobs, while higher values are larger blobs.
+
+## Padding
+
+<Property type="range" min="0.01" max="0.2" />
+
+This determines how much padding (or spacing) surrounding each blob.
+
+## Step Count
+
+<Property type="int" min="8" max="11" default="64" />
+
+Determines how much steps done to each blob during the render.
 
 ## Refraction
 
@@ -55,38 +51,6 @@ Defines how the refractive effect appears from the surface, dependent on the mes
 
 Sets an intensity level on how much Lava Lamp should affect Normals.
 
-## Bind Data
-
-### Use Mesh Bind Data
-
-<Property type="dropdown" options={['Disabled', 'Enabled', 'Auto']} default="Auto" />
-
-Selects which Mesh Bind Data to use. By default, this is automatic.
-
-### Bind Positions UV Channel
-
-<Property type="dropdown" options={['UV2', 'UV3', 'UV4', 'UV5', 'UV6', 'UV7', 'UV8']} default="UV6" />
-
-Selects the Positions UV Channel to bind to.
-
-### Bind Normals UV Channel
-
-<Property type="dropdown" options={['UV2', 'UV3', 'UV4', 'UV5', 'UV6', 'UV7', 'UV8']} default="UV7" />
-
-Selects the Normals UV channel to bind to.
-
-### Bind Tangents UV Channel
-
-<Property type="dropdown" options={['UV2', 'UV3', 'UV4', 'UV5', 'UV6', 'UV7', 'UV8']} default="UV8" />
-
-Selects the Tangents UV channel to bind to.
-
-### World Rescale
-
-<Property type="float" />
-
-Sets the scale value for the binding data reference.
-
 ## Mask
 
 ### Mask
@@ -99,15 +63,9 @@ Mask Texture to isolate which area on your UV the Lava Lamp effect should only a
 
 ### Shape
 
-<Property type="dropdown" options={['Blob', 'X Snd O', 'Stars', 'Hearts']} />
+<Property type="dropdown" options={['Blob', 'X and O', 'Stars', 'Hearts']} />
 
 Configures what physical shape of each Lava Blob should look like.
-
-### Padding
-
-<Property type="range" min="0.01" max="0.2" />
-
-This determines how much padding (or spacing) surrounding each blob.
 
 ### Smoothing
 
@@ -207,6 +165,12 @@ How far toward the edge the Matcap texture should be applied. At `0.0`, it would
 
 The Border value should be chosen based on how your Matcap texture appears. This is because there can be arbitrary cases depending on the UV. By default, `0.5` should be what you use as it shows the whole Matcap as-is.
 
+### Intensity
+
+<Property type="range" min="0" max="5" />
+
+Sets how much brightness the Matcap appears.
+
 ### Alpha
 
 <Property type="range" min="0" max="1" />
@@ -220,12 +184,6 @@ Sets how much the Matcap should appear.
 Sets the blending operator to use for the Matcap.
 
 ## Region
-
-### Scale
-
-<Property type="range" min="0" max="1" />
-
-This can set the TOTAL amount of blobs appearing all at once. Lower values are smaller blobs, while higher values are larger blobs.
 
 ### Top Reservoir Height
 
@@ -304,3 +262,37 @@ Sets how much to blend the colors from the top reservoir to the bottom reservoir
 <Property type="vector4" />
 
 Configures the absolute direction of flow to use on the X, Y, Z, and W axis.
+
+## Audio Link
+
+<Property type="toggle" />
+
+Enables Audio Link functionality on Lava Lamp.
+
+:::info
+The settings in this section will only be visible when [Audio Link](/audio-link/audio-link.mdx) is activated on the Material.
+:::
+
+### Band
+
+<Property type="dropdown" options={['Bass', 'Low Mid', 'High Mid', 'Treble', 'Volume']} />
+
+Which audio band to use to pick up Audio Link feedback from.
+
+### Blob Pulse
+
+<Property type="vector2" />
+
+Sets the minimum and maximum pulse amount that the Blobs should pulse at in reaction to audio.
+
+### Flow Speed
+
+<Property type="vector2" />
+
+Sets how much to change the Flow Speed in reaction to audio.
+
+### Emission
+
+<Property type="vector2" />
+
+Sets how much Emission to change in reaction to audio.
